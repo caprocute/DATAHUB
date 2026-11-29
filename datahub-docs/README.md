@@ -52,6 +52,7 @@ Thư mục này là **bộ tài liệu độc lập**. Nó tham khảo nội dun
 | D03-10 | Thiết kế đa tenant | `03-thiet-ke/` | Bản 0.1 |
 | D04-01 | Coding convention | `04-lap-trinh/` | Đợt 3 |
 | D04-02 | Quy trình kỹ thuật | `04-lap-trinh/` | Đợt 3 |
+| D04-03 | Kế hoạch phát triển hệ thống theo phase và lane (kèm phụ lục D04-03-01 danh sách task, bảng `ke-hoach/D04-03-task.csv`, `.xlsx`) | `04-lap-trinh/` | Bản 0.1 (29/11/2026) |
 | D05-01 | Master Test Plan | `05-kiem-thu/` | Đợt 3 |
 | D05-02 | Kịch bản và test case, 20 tập | `05-kiem-thu/test-case/` | Đợt 2–4 |
 | D05-03 | Kế hoạch kiểm thử hiệu năng | `05-kiem-thu/` | Đợt 5 |
