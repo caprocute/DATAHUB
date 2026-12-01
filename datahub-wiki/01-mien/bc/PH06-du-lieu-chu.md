@@ -9,7 +9,7 @@ cap_nhat: 2026-12-01
 
 # PH-06 · Dữ liệu chủ (bounded context `MasterData`)
 
-> Trang điều hướng. Nguồn sự thật: FRS (`datahub-docs/02-yeu-cau/frs/D02-03-PH06-frs-du-lieu-chu.md`) · SDD (`datahub-docs/03-thiet-ke/sdd/D03-02-PH06-sdd-du-lieu-chu.md`) · CSDL (`datahub-docs/03-thiet-ke/csdl/D03-03-PH06-csdl-du-lieu-chu.md`) · API (`datahub-docs/03-thiet-ke/api/D03-04-PH06-api-du-lieu-chu.md`) · [OpenAPI](../../03-hop-dong/ph06/openapi-mdm.yaml) · [AsyncAPI](../../03-hop-dong/ph06/asyncapi-mdm.yaml). Khi lệch, tài liệu gốc đúng.
+> Trang điều hướng. Nguồn sự thật: [FRS](../../tai-lieu-goc/02-yeu-cau/frs/D02-03-PH06-frs-du-lieu-chu.md) · [SDD](../../tai-lieu-goc/03-thiet-ke/sdd/D03-02-PH06-sdd-du-lieu-chu.md) · [CSDL](../../tai-lieu-goc/03-thiet-ke/csdl/D03-03-PH06-csdl-du-lieu-chu.md) · [API](../../tai-lieu-goc/03-thiet-ke/api/D03-04-PH06-api-du-lieu-chu.md) · [OpenAPI](../../tai-lieu-goc/03-thiet-ke/api/ph06/openapi-mdm.yaml) · [AsyncAPI](../../tai-lieu-goc/03-thiet-ke/api/ph06/asyncapi-mdm.yaml). Khi lệch, tài liệu gốc đúng.
 
 ## 1. Tóm tắt
 
@@ -236,8 +236,8 @@ Xem [bản đồ ngữ cảnh](../02-ban-do-ngu-canh.md).
 
 ## 6. Hợp đồng
 
-- OpenAPI 3.1: [`ph06/openapi-mdm.yaml`](../../03-hop-dong/ph06/openapi-mdm.yaml); gốc `/api/mdm/v1` (người dùng qua BFF, HTTT, PH-04, PH-08, PH-14 bằng token máy); `/internal` chỉ trong mạng nội bộ.
-- AsyncAPI 3.0: [`ph06/asyncapi-mdm.yaml`](../../03-hop-dong/ph06/asyncapi-mdm.yaml), 15 kênh, CloudEvents.
+- OpenAPI 3.1: [`ph06/openapi-mdm.yaml`](../../tai-lieu-goc/03-thiet-ke/api/ph06/openapi-mdm.yaml); gốc `/api/mdm/v1` (người dùng qua BFF, HTTT, PH-04, PH-08, PH-14 bằng token máy); `/internal` chỉ trong mạng nội bộ.
+- AsyncAPI 3.0: [`ph06/asyncapi-mdm.yaml`](../../tai-lieu-goc/03-thiet-ke/api/ph06/asyncapi-mdm.yaml), 15 kênh, CloudEvents.
 - Dải lỗi ERR-06-001…114: 001 đến 099 trả người gọi, 101 đến 199 chỉ ghi nhật ký xử lý (SDD §8.5).
 - Quy tắc riêng: `Idempotency-Key` hiệu lực 24 giờ, tầng hai là chỉ mục duy nhất `(tenant, source, key, source_version)`; cùng khóa khác thân trả ERR-06-015. Lệnh sửa dùng `If-Match`. Phân trang `page`, `size`. Tiêu đề `X-Purpose` bắt buộc cho lượt đọc dữ liệu chủ. Thao tác rủi ro cao qua duyệt bốn mắt.
 - Phân quyền: PERM-06-read, update, merge, config, approve, steward, ingest, export (D02-08).
@@ -302,7 +302,7 @@ Tính năng: Bản ghi vàng giữ bất biến khi nạp và hợp nhất
 
 ### 7.3. Kịch bản sẵn có
 
-[`05-kiem-thu/test-case/ph06/gherkin/`](../../04-kiem-thu-mien/gherkin/ph06): 35 tệp TS-06-01…35 và một tệp nghiệm thu người dùng. Tiêu biểu: TS-06-05 (nạp ứng viên, TC-06-020…022), TS-06-10 (đối sánh tự động), TS-06-11 (job Splink), TS-06-14 (bốn mắt), TS-06-20 (hoàn tác), TS-06-22 (resolve), TS-06-29 (cô lập tenant), TS-06-33 (độ chính xác đối sánh). Dữ liệu sinh ở tenant T90 đến T99.
+[`05-kiem-thu/test-case/ph06/gherkin/`](../../tai-lieu-goc/05-kiem-thu/test-case/ph06/gherkin): 35 tệp TS-06-01…35 và một tệp nghiệm thu người dùng. Tiêu biểu: TS-06-05 (nạp ứng viên, TC-06-020…022), TS-06-10 (đối sánh tự động), TS-06-11 (job Splink), TS-06-14 (bốn mắt), TS-06-20 (hoàn tác), TS-06-22 (resolve), TS-06-29 (cô lập tenant), TS-06-33 (độ chính xác đối sánh). Dữ liệu sinh ở tenant T90 đến T99.
 
 ## 8. Bắt đầu phát triển
 
@@ -317,7 +317,7 @@ Ba luật ArchUnit riêng: chỉ `GoldenWriter` ghi bản ghi vàng; chỉ `inte
 
 ADR liên quan: ADR-001 (Spring Modulith), ADR-003 (PostgreSQL, RLS), ADR-004 (Kafka), ADR-032 (mã hóa), ADR-041, ADR-042 (idempotency, inbox). Lộ trình SDD §13.1: M1 model, crypto, persistence → M2 ingest, normalize, đối sánh xác định, `GoldenWriter` → M3 xác suất, steward, hợp nhất, tách, hoàn tác → M4 serve, che → M5 Splink → M6 sync, ops.
 
-Task đầu tiên (D04-03): TK-SPEC-06-001 (`datahub-docs/04-lap-trinh/D04-03-01-danh-sach-task.md`) gói đặc tả PH-06, TK-SPEC-06-002 khóa hợp đồng, TK-DB-06-001 khung schema, TK-BE-06-000 khung module, rồi TK-BE-06-001 (FR-06-001) trở đi, TK-SEC-06-001 chính sách PERM-06. Cổng CI-1…9 (D04-02) áp dụng; kiểm thử Testcontainers cần PostgreSQL có `pg_trgm`, RLS, Kafka, OpenBao dev.
+Task đầu tiên (D04-03): [TK-SPEC-06-001](../../tai-lieu-goc/04-lap-trinh/D04-03-01-danh-sach-task.md) gói đặc tả PH-06, TK-SPEC-06-002 khóa hợp đồng, TK-DB-06-001 khung schema, TK-BE-06-000 khung module, rồi TK-BE-06-001 (FR-06-001) trở đi, TK-SEC-06-001 chính sách PERM-06. Cổng CI-1…9 (D04-02) áp dụng; kiểm thử Testcontainers cần PostgreSQL có `pg_trgm`, RLS, Kafka, OpenBao dev.
 
 ## 9. Giả định và điểm cần đồng bộ
 

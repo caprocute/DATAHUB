@@ -239,11 +239,11 @@ Cổng CI: CI-1…9 (D04-02) và RG-1…5 (D05-01). Bộ Gherkin hiện có củ
 
 ## 8. Nguồn và trang liên quan
 
-- D02-06 §6.4 (`datahub-docs/02-yeu-cau/D02-06-dfd-phan-loai-du-lieu.md`) DFD mức 2 đồng bộ danh mục
-- D03-02-PH07 SDD (`datahub-docs/03-thiet-ke/sdd/D03-02-PH07-sdd-danh-muc.md`) §4.4.3, §4.5, §4.11, §4.14, §5.6, §5.9
-- D02-03-PH07 FRS (`datahub-docs/02-yeu-cau/frs/D02-03-PH07-frs-danh-muc.md`) FR-07-035…039
-- D03-04-PH07 API (`datahub-docs/03-thiet-ke/api/D03-04-PH07-api-danh-muc.md`), `asyncapi-rdm.yaml`
-- D03-04-PH14 API (`datahub-docs/03-thiet-ke/api/D03-04-PH14-api-ket-noi-quoc-gia.md`) (`API-14-079…083`)
+- [D02-06 §6.4](../tai-lieu-goc/02-yeu-cau/D02-06-dfd-phan-loai-du-lieu.md) DFD mức 2 đồng bộ danh mục
+- [D03-02-PH07 SDD](../tai-lieu-goc/03-thiet-ke/sdd/D03-02-PH07-sdd-danh-muc.md) §4.4.3, §4.5, §4.11, §4.14, §5.6, §5.9
+- [D02-03-PH07 FRS](../tai-lieu-goc/02-yeu-cau/frs/D02-03-PH07-frs-danh-muc.md) FR-07-035…039
+- [D03-04-PH07 API](../tai-lieu-goc/03-thiet-ke/api/D03-04-PH07-api-danh-muc.md), `asyncapi-rdm.yaml`
+- [D03-04-PH14 API](../tai-lieu-goc/03-thiet-ke/api/D03-04-PH14-api-ket-noi-quoc-gia.md) (`API-14-079…083`)
 - Trang bc: [PH-07](../01-mien/bc/PH07-danh-muc.md), [PH-14](../01-mien/bc/PH14-ket-noi-quoc-gia.md), [PH-10](../01-mien/bc/PH10-su-kien.md), [PH-08](../01-mien/bc/PH08-chat-luong-du-lieu.md), [PH-16](../01-mien/bc/PH16-bao-cao-chi-tieu.md)
 - Luồng liên quan: [L07 Phát nhận sự kiện](L07-phat-nhan-su-kien.md), [L09 Dữ liệu chủ và chất lượng](L09-du-lieu-chu-va-chat-luong.md), [L14 Báo cáo chỉ tiêu](L14-bao-cao-chi-tieu.md)
 - [Bản đồ ngữ cảnh](../01-mien/02-ban-do-ngu-canh.md), [Nguyên tắc hợp đồng](../03-hop-dong/01-nguyen-tac.md), [Chiến lược kiểm thử](../04-kiem-thu-mien/01-chien-luoc.md)

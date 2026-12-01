@@ -7,14 +7,14 @@ Datahub có ba lớp tài liệu, mỗi lớp một mục đích. Wiki là lớp
 | Lớp | Thư mục | Viết cho | Vai trò |
 |---|---|---|---|
 | Thiết kế (nguồn sự thật) | `datahub-docs/` | Hội đồng thẩm định, kiến trúc sư, mọi đội | FRS, UC, SDD, CSDL, API, màn hình, test case của 20 phân hệ, cộng D00–D05 dùng chung |
-| Wiki phát triển | `datahub-wiki/` | Lập trình viên, kiểm thử viên | Mô hình miền DDD, luồng liên phân hệ, hợp đồng, kiểm thử hướng miền; tự chứa, có bản chép hợp đồng và Gherkin |
-| Gói đặc tả máy đọc | `datahub/spec/PHnn/` | Người và tác nhân AI viết mã | Lát cắt OpenAPI, Gherkin chạy được, kiểm DDL, quyết định sẵn sàng `SS-nn-nn` (khuôn K-GOI-DAC-TA (`datahub-docs/00-chung/khuon/K-GOI-DAC-TA.md`)) |
+| Wiki phát triển | `datahub-wiki/` | Lập trình viên, kiểm thử viên | Mô hình miền DDD, luồng liên phân hệ, hợp đồng, kiểm thử hướng miền; chứa bản chép toàn bộ tài liệu thiết kế ở `tai-lieu-goc/` |
+| Gói đặc tả máy đọc | `datahub/spec/PHnn/` | Người và tác nhân AI viết mã | Lát cắt OpenAPI, Gherkin chạy được, kiểm DDL, quyết định sẵn sàng `SS-nn-nn` (khuôn [K-GOI-DAC-TA](../tai-lieu-goc/00-chung/khuon/K-GOI-DAC-TA.md)) |
 
 : Ba lớp tài liệu và vai trò của wiki
 
 ```mermaid
 flowchart LR
-  D["datahub-docs/<br/>thiết kế, nguồn sự thật"] -->|tóm tắt, chép hợp đồng bằng script| W["datahub-wiki/<br/>miền, luồng, hợp đồng, kiểm thử"]
+  D["datahub-docs/<br/>thiết kế, nguồn sự thật"] -->|tóm tắt, chép nguyên bằng script| W["datahub-wiki/<br/>miền, luồng, hợp đồng, kiểm thử"]
   D -->|sinh, lint, cắt lát| S["datahub/spec/PHnn/<br/>gói đặc tả máy đọc"]
   W -->|định hướng| S
   S -->|tác nhân và người viết mã| C["datahub/services, datahub/web<br/>mã nguồn"]
@@ -25,8 +25,8 @@ Hình cho thấy wiki không nằm trên đường sinh mã: gói đặc tả đ
 
 ## 2. Ba quy tắc khi đọc và sửa wiki
 
-1. **Không tạo mã mới.** Mọi mã (FR, BR, API, EVT, ERR, EN, ADR, SEC, PERM, TS, TC, UI, DD, TK…) phải có sẵn trong `datahub-docs/`. Script `tools/kiem_tra_wiki.py` báo "mã lạ" và CI đỏ nếu vi phạm. Cần mã mới thì thêm ở tài liệu gốc trước, theo dải trong D00-04 §3 (`datahub-docs/00-chung/D00-04-so-tra-cuu-gon.md`).
-2. **Không sửa tay bản chép.** Hợp đồng OpenAPI, AsyncAPI ở `03-hop-dong/phNN/` và Gherkin ở `04-kiem-thu-mien/gherkin/phNN/` là bản chép do `tools/sinh_wiki.py` sinh từ `datahub-docs/`; muốn đổi thì sửa nguồn rồi chạy lại script. Trang viết tay không chép schema, chỉ liên kết tới bản chép. Liên kết luôn nằm trong wiki; tài liệu gốc (FRS, SDD, CSDL…) nhắc bằng đường dẫn dạng mã.
+1. **Không tạo mã mới.** Mọi mã (FR, BR, API, EVT, ERR, EN, ADR, SEC, PERM, TS, TC, UI, DD, TK…) phải có sẵn trong `datahub-docs/`. Script `tools/kiem_tra_wiki.py` báo "mã lạ" và CI đỏ nếu vi phạm. Cần mã mới thì thêm ở tài liệu gốc trước, theo dải trong [D00-04 §3](../tai-lieu-goc/00-chung/D00-04-so-tra-cuu-gon.md).
+2. **Không sửa tay bản chép.** [`tai-lieu-goc/`](../tai-lieu-goc/README.md) là bản chép nguyên cấu trúc `datahub-docs/` do `tools/sinh_wiki.py` sinh; muốn đổi thì sửa nguồn rồi chạy lại script, CI báo đỏ khi lệch. Trang viết tay không chép schema hay đoạn tài liệu gốc, chỉ tóm tắt và liên kết tới bản chép. Mọi liên kết nằm trong wiki.
 3. **Lệch thì tài liệu gốc đúng.** Mỗi trang có mục "Giả định và điểm cần đồng bộ" ghi chỗ lệch giữa các tài liệu gốc mà người viết trang phát hiện. Chỗ lệch được xử lý ở tài liệu gốc, rồi trang wiki cập nhật theo.
 
 ## 3. Đọc một trang bounded context
@@ -58,7 +58,7 @@ Trang `02-luong/Lnn-*.md` theo [khuôn K-LUONG](../khuon/K-LUONG.md). Sơ đồ 
 | Aggregate | Cụm thực thể thay đổi cùng nhau trong một giao dịch, có một gốc. Mọi bất biến (BR) của cụm được kiểm trong gốc; aggregate khác chỉ tham chiếu bằng ID. Khóa lạc quan bằng cột `version` và header `If-Match` (D04-01 CC-TX-04) |
 | Sự kiện miền | Điều đã xảy ra trong aggregate, ghi vào `outbox` cùng giao dịch (DD-11) rồi Debezium đưa lên Kafka. Mã `EVT-{PH}-nn`, hợp đồng AsyncAPI |
 | Context map | Quan hệ giữa các bounded context: thượng nguồn hay hạ nguồn và kiểu quan hệ (Open Host Service, Published Language, Customer–Supplier, Conformist, Anticorruption Layer, Shared Kernel) |
-| Shared kernel | Ở Datahub là các thực thể dùng chung DD-01…DD-14 trong D02-07 (`datahub-docs/02-yeu-cau/D02-07-tu-dien-du-lieu.md`) và nhân `dh-kernel-*` (tenant, kiểm toán, lỗi, outbox) |
+| Shared kernel | Ở Datahub là các thực thể dùng chung DD-01…DD-14 trong [D02-07](../tai-lieu-goc/02-yeu-cau/D02-07-tu-dien-du-lieu.md) và nhân `dh-kernel-*` (tenant, kiểm toán, lỗi, outbox) |
 
 : Thuật ngữ Domain-Driven Design và cách hiểu trong Datahub
 

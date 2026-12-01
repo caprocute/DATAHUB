@@ -9,7 +9,7 @@ cap_nhat: 2026-12-01
 
 # PH-13 · Giám sát và kiểm toán (bounded context `ObservabilityAudit`)
 
-> Trang điều hướng. Nguồn sự thật: FRS (`datahub-docs/02-yeu-cau/frs/D02-03-PH13-frs-giam-sat-kiem-toan.md`) · SDD (`datahub-docs/03-thiet-ke/sdd/D03-02-PH13-sdd-giam-sat-kiem-toan.md`) · CSDL (`datahub-docs/03-thiet-ke/csdl/D03-03-PH13-csdl-giam-sat-kiem-toan.md`) · API (`datahub-docs/03-thiet-ke/api/D03-04-PH13-api-giam-sat-kiem-toan.md`) · [OpenAPI](../../03-hop-dong/ph13/openapi-giam-sat-kiem-toan.yaml) · [AsyncAPI](../../03-hop-dong/ph13/asyncapi-giam-sat-kiem-toan.yaml). Khi lệch, tài liệu gốc đúng.
+> Trang điều hướng. Nguồn sự thật: [FRS](../../tai-lieu-goc/02-yeu-cau/frs/D02-03-PH13-frs-giam-sat-kiem-toan.md) · [SDD](../../tai-lieu-goc/03-thiet-ke/sdd/D03-02-PH13-sdd-giam-sat-kiem-toan.md) · [CSDL](../../tai-lieu-goc/03-thiet-ke/csdl/D03-03-PH13-csdl-giam-sat-kiem-toan.md) · [API](../../tai-lieu-goc/03-thiet-ke/api/D03-04-PH13-api-giam-sat-kiem-toan.md) · [OpenAPI](../../tai-lieu-goc/03-thiet-ke/api/ph13/openapi-giam-sat-kiem-toan.yaml) · [AsyncAPI](../../tai-lieu-goc/03-thiet-ke/api/ph13/asyncapi-giam-sat-kiem-toan.yaml). Khi lệch, tài liệu gốc đúng.
 
 ## 1. Tóm tắt
 
@@ -241,8 +241,8 @@ Xem [bản đồ ngữ cảnh](../02-ban-do-ngu-canh.md).
 
 ## 6. Hợp đồng
 
-- OpenAPI: [`openapi-giam-sat-kiem-toan.yaml`](../../03-hop-dong/ph13/openapi-giam-sat-kiem-toan.yaml). Ba nhóm đường: `/api/audit/v1`, `/api/observability/v1`, `/api/platform/v1/tenants/…`.
-- AsyncAPI: [`asyncapi-giam-sat-kiem-toan.yaml`](../../03-hop-dong/ph13/asyncapi-giam-sat-kiem-toan.yaml): 14 sự kiện cộng hai topic đầu vào.
+- OpenAPI: [`openapi-giam-sat-kiem-toan.yaml`](../../tai-lieu-goc/03-thiet-ke/api/ph13/openapi-giam-sat-kiem-toan.yaml). Ba nhóm đường: `/api/audit/v1`, `/api/observability/v1`, `/api/platform/v1/tenants/…`.
+- AsyncAPI: [`asyncapi-giam-sat-kiem-toan.yaml`](../../tai-lieu-goc/03-thiet-ke/api/ph13/asyncapi-giam-sat-kiem-toan.yaml): 14 sự kiện cộng hai topic đầu vào.
 - ERR: dải `ERR-13-001…044` trả qua API; `ERR-13-101…126` là lỗi runtime (cách ly, ký, đứt chuỗi, cảnh báo hệ thống) hiện ở chỉ số và UI-13-13, UI-13-14. `ERR-13-007` (412) cho `If-Match`; `ERR-13-037` cho `Idempotency-Key` khác nội dung.
 - Scope máy: `obs:metrics-read` (PH-16), `obs:diagnostics-read` (PH-18), `obs:tenant-provision` (PH-20), `audit:write`; 8 `PERM-13-*` cho người dùng (D02-08).
 - Quy tắc riêng: truy vấn kiểm toán bắt buộc lý do 10 đến 500 ký tự (BR-13-007); xuất bằng chứng cần xác thực lại phiên (ERR-13-028), liên kết tải hết hạn sau 15 phút (BR-13-029); `size` tối đa 200 (ERR-13-038); lệnh người dùng mang `If-Match`, tạo mang `Idempotency-Key`.
@@ -313,7 +313,7 @@ Tính năng: Giám sát và kiểm toán (mức aggregate)
 
 ### 7.3. Kịch bản sẵn có
 
-[`test-case/ph13/gherkin`](../../04-kiem-thu-mien/gherkin/ph13) có 42 tệp. Tiêu biểu: TS-13-01 thu thập chỉ số, log, trace và lấy mẫu; TS-13-10 lưu giữ, lưu trữ phân vùng và tự kiểm toán; TS-13-14 báo cáo truy cập liên tenant; TS-13-15 tra log tập trung; TS-13-24 luật cảnh báo, runbook và bộ luật chuẩn; TS-13-30 phát hiện bất thường và xử lý cảnh báo an ninh; TS-13-38 hiệu năng, tải và quy mô.
+[`test-case/ph13/gherkin`](../../tai-lieu-goc/05-kiem-thu/test-case/ph13/gherkin) có 42 tệp. Tiêu biểu: TS-13-01 thu thập chỉ số, log, trace và lấy mẫu; TS-13-10 lưu giữ, lưu trữ phân vùng và tự kiểm toán; TS-13-14 báo cáo truy cập liên tenant; TS-13-15 tra log tập trung; TS-13-24 luật cảnh báo, runbook và bộ luật chuẩn; TS-13-30 phát hiện bất thường và xử lý cảnh báo an ninh; TS-13-38 hiệu năng, tải và quy mô.
 
 ## 8. Bắt đầu phát triển
 

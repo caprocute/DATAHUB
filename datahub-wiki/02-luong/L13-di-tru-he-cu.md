@@ -259,9 +259,9 @@ Cổng CI-1…9 (D04-02), RG-1…5 (D05-01). Kiểm thử "tương đương hệ
 
 ## 8. Nguồn và trang liên quan
 
-- D02-06 §6.8 (`datahub-docs/02-yeu-cau/D02-06-dfd-phan-loai-du-lieu.md`) DFD mức 2 di trú từ hệ cũ
-- D03-02-PH18 SDD (`datahub-docs/03-thiet-ke/sdd/D03-02-PH18-sdd-van-hanh.md`) §4.22, §4.23, §5.13, §5.14, §5.15
-- D02-03-PH18 FRS (`datahub-docs/02-yeu-cau/frs/D02-03-PH18-frs-van-hanh.md`) nhóm I; D02-03-PH10 FRS (`datahub-docs/02-yeu-cau/frs/D02-03-PH10-frs-su-kien.md`) FR-10-072…076; D02-03-PH19 FRS (`datahub-docs/02-yeu-cau/frs/D02-03-PH19-frs-thanh-toan.md`) FR-19-065…068
+- [D02-06 §6.8](../tai-lieu-goc/02-yeu-cau/D02-06-dfd-phan-loai-du-lieu.md) DFD mức 2 di trú từ hệ cũ
+- [D03-02-PH18 SDD](../tai-lieu-goc/03-thiet-ke/sdd/D03-02-PH18-sdd-van-hanh.md) §4.22, §4.23, §5.13, §5.14, §5.15
+- [D02-03-PH18 FRS](../tai-lieu-goc/02-yeu-cau/frs/D02-03-PH18-frs-van-hanh.md) nhóm I; [D02-03-PH10 FRS](../tai-lieu-goc/02-yeu-cau/frs/D02-03-PH10-frs-su-kien.md) FR-10-072…076; [D02-03-PH19 FRS](../tai-lieu-goc/02-yeu-cau/frs/D02-03-PH19-frs-thanh-toan.md) FR-19-065…068
 - Trang bc: [PH-18](../01-mien/bc/PH18-van-hanh.md), [PH-01](../01-mien/bc/PH01-ket-nap-httt.md), [PH-02](../01-mien/bc/PH02-danh-muc-dich-vu.md), [PH-03](../01-mien/bc/PH03-cong-api.md), [PH-07](../01-mien/bc/PH07-danh-muc.md), [PH-10](../01-mien/bc/PH10-su-kien.md)
 - Luồng liên quan: [L02 Kết nạp HTTT](L02-ket-nap-httt.md), [L08 Đồng bộ danh mục](L08-dong-bo-danh-muc.md), [L10 Thanh toán, đối soát](L10-thanh-toan-doi-soat.md), [L11 Xử lý bản tin lỗi](L11-xu-ly-ban-tin-loi.md)
 - [Bản đồ ngữ cảnh](../01-mien/02-ban-do-ngu-canh.md), [Nguyên tắc hợp đồng](../03-hop-dong/01-nguyen-tac.md), [Chiến lược kiểm thử](../04-kiem-thu-mien/01-chien-luoc.md)

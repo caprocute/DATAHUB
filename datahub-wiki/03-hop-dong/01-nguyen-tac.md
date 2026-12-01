@@ -7,7 +7,7 @@ Datahub phát triển theo **hợp đồng trước, mã sau** (D04-01 CC-GEN-02
 | Lớp | Đường dẫn | Ai sửa | Ghi chú |
 |---|---|---|---|
 | Hợp đồng thiết kế (nguồn) | `datahub-docs/03-thiet-ke/api/phNN/openapi-*.yaml`, `asyncapi-*.yaml` | Người viết tập API của phân hệ | 25 tệp OpenAPI, 20 tệp AsyncAPI; thuyết minh ở `D03-04-PHnn-api-*.md` |
-| Bản chép trong wiki | [`03-hop-dong/phNN/`](ph07/openapi-rdm.yaml) (thư mục cạnh trang này) | Sinh bằng `datahub-wiki/tools/sinh_wiki.py`, không sửa tay | Để wiki tự chứa; CI `datahub-wiki` báo đỏ khi lệch nguồn |
+| Bản chép trong wiki | [`tai-lieu-goc/03-thiet-ke/api/phNN/`](../tai-lieu-goc/03-thiet-ke/api/ph07/openapi-rdm.yaml) | Sinh bằng `datahub-wiki/tools/sinh_wiki.py`, không sửa tay | Để wiki tự chứa; CI `datahub-wiki` báo đỏ khi lệch nguồn |
 | Vá chờ đồng bộ | `datahub/spec/PHnn/va-openapi.yaml` | Người dựng gói đặc tả | Mỗi mục vá có mã quyết định sẵn sàng `SS-nn-nn`, chép về nguồn ở đợt đồng bộ |
 | Lát cắt theo tính năng | `datahub/spec/PHnn/lat-cat/F-nn-nnn.openapi.yaml` | Sinh bằng `datahub/tools/cat_lat_openapi.py`, không sửa tay | Tác nhân và người viết mã chỉ đọc lát cắt của tính năng đang làm |
 | Danh mục tra cứu | [Danh mục OpenAPI](02-danh-muc-openapi.md), [Danh mục sự kiện](03-danh-muc-su-kien.md) | Sinh bằng `datahub-wiki/tools/sinh_wiki.py` | Để tìm nhanh, không phải nguồn |

@@ -247,9 +247,9 @@ Tập nhãn kiểm chứng ≥ 1.000 cặp (precision ≥ 99,9%, recall ≥ 98%,
 
 ## 8. Nguồn và trang liên quan
 
-- D02-06 §4.4 (`datahub-docs/02-yeu-cau/D02-06-dfd-phan-loai-du-lieu.md`) DFD mức 1 miền 3.0, §2.3 quy tắc gán nhóm
-- D03-02-PH06 SDD (`datahub-docs/03-thiet-ke/sdd/D03-02-PH06-sdd-du-lieu-chu.md`) §2.3, §5.1, §5.3, §5.6, §5.7, §8
-- D02-03-PH06 FRS (`datahub-docs/02-yeu-cau/frs/D02-03-PH06-frs-du-lieu-chu.md`), D02-03-PH08 FRS (`datahub-docs/02-yeu-cau/frs/D02-03-PH08-frs-chat-luong-du-lieu.md`), D02-03-PH09 FRS (`datahub-docs/02-yeu-cau/frs/D02-03-PH09-frs-quyen-rieng-tu.md`)
+- [D02-06 §4.4](../tai-lieu-goc/02-yeu-cau/D02-06-dfd-phan-loai-du-lieu.md) DFD mức 1 miền 3.0, §2.3 quy tắc gán nhóm
+- [D03-02-PH06 SDD](../tai-lieu-goc/03-thiet-ke/sdd/D03-02-PH06-sdd-du-lieu-chu.md) §2.3, §5.1, §5.3, §5.6, §5.7, §8
+- [D02-03-PH06 FRS](../tai-lieu-goc/02-yeu-cau/frs/D02-03-PH06-frs-du-lieu-chu.md), [D02-03-PH08 FRS](../tai-lieu-goc/02-yeu-cau/frs/D02-03-PH08-frs-chat-luong-du-lieu.md), [D02-03-PH09 FRS](../tai-lieu-goc/02-yeu-cau/frs/D02-03-PH09-frs-quyen-rieng-tu.md)
 - Trang bc: [PH-06](../01-mien/bc/PH06-du-lieu-chu.md), [PH-07](../01-mien/bc/PH07-danh-muc.md), [PH-08](../01-mien/bc/PH08-chat-luong-du-lieu.md), [PH-09](../01-mien/bc/PH09-quyen-rieng-tu.md)
 - Luồng liên quan: [L08 Đồng bộ danh mục](L08-dong-bo-danh-muc.md), [L11 Xử lý bản tin lỗi](L11-xu-ly-ban-tin-loi.md), [L12 Yêu cầu chủ thể dữ liệu](L12-yeu-cau-chu-the-du-lieu.md), [L14 Báo cáo chỉ tiêu](L14-bao-cao-chi-tieu.md)
 - [Bản đồ ngữ cảnh](../01-mien/02-ban-do-ngu-canh.md), [Nguyên tắc hợp đồng](../03-hop-dong/01-nguyen-tac.md), [Chiến lược kiểm thử](../04-kiem-thu-mien/01-chien-luoc.md)

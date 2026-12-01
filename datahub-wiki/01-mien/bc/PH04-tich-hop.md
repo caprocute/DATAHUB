@@ -9,7 +9,7 @@ cap_nhat: 2026-12-01
 
 # PH-04 · Lõi tích hợp và trình thiết kế luồng (bounded context `Integration`)
 
-> Trang điều hướng. Nguồn sự thật: FRS (`datahub-docs/02-yeu-cau/frs/D02-03-PH04-frs-tich-hop.md`) · SDD (`datahub-docs/03-thiet-ke/sdd/D03-02-PH04-sdd-tich-hop.md`) · CSDL (`datahub-docs/03-thiet-ke/csdl/D03-03-PH04-csdl-tich-hop.md`) · API (`datahub-docs/03-thiet-ke/api/D03-04-PH04-api-tich-hop.md`) · [OpenAPI](../../03-hop-dong/ph04/openapi-integration.yaml) · [OpenAPI nội bộ](../../03-hop-dong/ph04/openapi-integration-internal.yaml) · [AsyncAPI](../../03-hop-dong/ph04/asyncapi-integration.yaml). Khi lệch, tài liệu gốc đúng.
+> Trang điều hướng. Nguồn sự thật: [FRS](../../tai-lieu-goc/02-yeu-cau/frs/D02-03-PH04-frs-tich-hop.md) · [SDD](../../tai-lieu-goc/03-thiet-ke/sdd/D03-02-PH04-sdd-tich-hop.md) · [CSDL](../../tai-lieu-goc/03-thiet-ke/csdl/D03-03-PH04-csdl-tich-hop.md) · [API](../../tai-lieu-goc/03-thiet-ke/api/D03-04-PH04-api-tich-hop.md) · [OpenAPI](../../tai-lieu-goc/03-thiet-ke/api/ph04/openapi-integration.yaml) · [OpenAPI nội bộ](../../tai-lieu-goc/03-thiet-ke/api/ph04/openapi-integration-internal.yaml) · [AsyncAPI](../../tai-lieu-goc/03-thiet-ke/api/ph04/asyncapi-integration.yaml). Khi lệch, tài liệu gốc đúng.
 
 ## 1. Tóm tắt
 
@@ -241,8 +241,8 @@ Xem [bản đồ ngữ cảnh](../02-ban-do-ngu-canh.md). Luồng: [L06 Thiết 
 
 ## 6. Hợp đồng
 
-- OpenAPI: [openapi-integration.yaml](../../03-hop-dong/ph04/openapi-integration.yaml), đường gốc `https://console.{tenantHost}.datahub.example.vn/api/integration/v1`; [openapi-integration-internal.yaml](../../03-hop-dong/ph04/openapi-integration-internal.yaml), `https://dh-integration.dh-control.svc/internal/v1` (mTLS, trong cụm).
-- AsyncAPI: [asyncapi-integration.yaml](../../03-hop-dong/ph04/asyncapi-integration.yaml), EVT-04-01…14.
+- OpenAPI: [openapi-integration.yaml](../../tai-lieu-goc/03-thiet-ke/api/ph04/openapi-integration.yaml), đường gốc `https://console.{tenantHost}.datahub.example.vn/api/integration/v1`; [openapi-integration-internal.yaml](../../tai-lieu-goc/03-thiet-ke/api/ph04/openapi-integration-internal.yaml), `https://dh-integration.dh-control.svc/internal/v1` (mTLS, trong cụm).
+- AsyncAPI: [asyncapi-integration.yaml](../../tai-lieu-goc/03-thiet-ke/api/ph04/asyncapi-integration.yaml), EVT-04-01…14.
 - Dải lỗi: `ERR-04-001…049` ở control plane; `ERR-04-101…112` ở runtime (như ERR-04-101 sai lược đồ bản tin, ERR-04-108 vượt giới hạn SQL).
 - Quy tắc riêng: `Idempotency-Key` cho lệnh tạo, phát hành (ERR-04-018); `If-Match` cho lưu nháp, ETag là `version` (ERR-04-006, 007); trang tối đa 100 dòng (ERR-04-026); lệnh điều khiển ký Ed25519, hạn ngắn, trùng bị bỏ; chuyển trạng thái trái bảng trả ERR-04-005.
 
@@ -311,7 +311,7 @@ Tính năng: Vòng đời FlowVersion, Deployment, RuntimeCommand (mức aggrega
 
 ### 7.3. Kịch bản sẵn có
 
-[Thư mục Gherkin PH-04](../../04-kiem-thu-mien/gherkin/ph04): 33 tệp (32 TS `ts-04-01…32` và một tệp nghiệm thu tương đương Bus tích hợp và Productivity Tooling), 214 kịch bản. Tiêu biểu: TS-04-07 quay vòng YAML, TS-04-11 VR-01…20, TS-04-12 chạy thử sandbox, TS-04-15 duyệt bốn mắt, TS-04-16 phát hành GitOps, TS-04-18 lệnh runtime có ký, TS-04-22 truy cập CSDL có kiểm soát (Q359), TS-04-23 rò rỉ chéo tenant.
+[Thư mục Gherkin PH-04](../../tai-lieu-goc/05-kiem-thu/test-case/ph04/gherkin): 33 tệp (32 TS `ts-04-01…32` và một tệp nghiệm thu tương đương Bus tích hợp và Productivity Tooling), 214 kịch bản. Tiêu biểu: TS-04-07 quay vòng YAML, TS-04-11 VR-01…20, TS-04-12 chạy thử sandbox, TS-04-15 duyệt bốn mắt, TS-04-16 phát hành GitOps, TS-04-18 lệnh runtime có ký, TS-04-22 truy cập CSDL có kiểm soát (Q359), TS-04-23 rò rỉ chéo tenant.
 
 ## 8. Bắt đầu phát triển
 

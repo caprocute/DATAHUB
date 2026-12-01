@@ -9,7 +9,7 @@ cap_nhat: 2026-12-01
 
 # PH-19 · Thanh toán điện tử (bounded context `Payment`)
 
-> Trang điều hướng. Nguồn sự thật: FRS (`datahub-docs/02-yeu-cau/frs/D02-03-PH19-frs-thanh-toan.md`) · SDD (`datahub-docs/03-thiet-ke/sdd/D03-02-PH19-sdd-thanh-toan.md`) · CSDL (`datahub-docs/03-thiet-ke/csdl/D03-03-PH19-csdl-thanh-toan.md`) · API (`datahub-docs/03-thiet-ke/api/D03-04-PH19-api-thanh-toan.md`) · OpenAPI [admin](../../03-hop-dong/ph19/openapi-payment-admin.yaml), [partner](../../03-hop-dong/ph19/openapi-payment-partner.yaml), [callback](../../03-hop-dong/ph19/openapi-payment-callback.yaml) · [AsyncAPI](../../03-hop-dong/ph19/asyncapi-payment.yaml). Khi lệch, tài liệu gốc đúng.
+> Trang điều hướng. Nguồn sự thật: [FRS](../../tai-lieu-goc/02-yeu-cau/frs/D02-03-PH19-frs-thanh-toan.md) · [SDD](../../tai-lieu-goc/03-thiet-ke/sdd/D03-02-PH19-sdd-thanh-toan.md) · [CSDL](../../tai-lieu-goc/03-thiet-ke/csdl/D03-03-PH19-csdl-thanh-toan.md) · [API](../../tai-lieu-goc/03-thiet-ke/api/D03-04-PH19-api-thanh-toan.md) · OpenAPI [admin](../../tai-lieu-goc/03-thiet-ke/api/ph19/openapi-payment-admin.yaml), [partner](../../tai-lieu-goc/03-thiet-ke/api/ph19/openapi-payment-partner.yaml), [callback](../../tai-lieu-goc/03-thiet-ke/api/ph19/openapi-payment-callback.yaml) · [AsyncAPI](../../tai-lieu-goc/03-thiet-ke/api/ph19/asyncapi-payment.yaml). Khi lệch, tài liệu gốc đúng.
 
 ## 1. Tóm tắt
 
@@ -220,8 +220,8 @@ Xem [bản đồ ngữ cảnh](../02-ban-do-ngu-canh.md).
 
 ## 6. Hợp đồng
 
-- Ba tệp OpenAPI: [admin](../../03-hop-dong/ph19/openapi-payment-admin.yaml) gốc `https://{host}/api/payment/v1`; [partner](../../03-hop-dong/ph19/openapi-payment-partner.yaml) gốc `/api/payment-partner/v1`; [callback](../../03-hop-dong/ph19/openapi-payment-callback.yaml) gốc `/api/payment-callback/v1`.
-- AsyncAPI: [`asyncapi-payment.yaml`](../../03-hop-dong/ph19/asyncapi-payment.yaml), EVT-19-01…18.
+- Ba tệp OpenAPI: [admin](../../tai-lieu-goc/03-thiet-ke/api/ph19/openapi-payment-admin.yaml) gốc `https://{host}/api/payment/v1`; [partner](../../tai-lieu-goc/03-thiet-ke/api/ph19/openapi-payment-partner.yaml) gốc `/api/payment-partner/v1`; [callback](../../tai-lieu-goc/03-thiet-ke/api/ph19/openapi-payment-callback.yaml) gốc `/api/payment-callback/v1`.
+- AsyncAPI: [`asyncapi-payment.yaml`](../../tai-lieu-goc/03-thiet-ke/api/ph19/asyncapi-payment.yaml), EVT-19-01…18.
 - Dải lỗi: ERR-19-001…099 (RFC 9457); callback hợp lệ nhưng bị cách ly vẫn trả `200` (ERR-19-028).
 - Quy tắc riêng: `Idempotency-Key` bắt buộc cho API ghi của đối tác (BR-19-006; thiếu: ERR-19-002; khác nội dung: ERR-19-003; đang xử lý: ERR-19-004); webhook ký HMAC-SHA256 dạng `t=,v1=` và xoay bí mật có chuyển tiếp (ADR-044); callback không dùng token, tenant theo `connectionKey` 160 bit, kiểm chữ ký, nonce, lệch thời gian ±5 phút, IP hoặc mTLS (ERR-19-024…027); lệnh phê duyệt dùng `approval_request`.
 
@@ -284,7 +284,7 @@ Tính năng: Aggregate PaymentTransaction, RefundRequest và PaymentProvider c�
 
 ### 7.3. Kịch bản sẵn có
 
-Thư mục [`gherkin`](../../04-kiem-thu-mien/gherkin/ph19): 35 tệp. Ma trận ca trong thư mục `ph19` (`datahub-docs/05-kiem-thu/test-case/ph19`).
+Thư mục [`gherkin`](../../tai-lieu-goc/05-kiem-thu/test-case/ph19/gherkin): 35 tệp. Ma trận ca trong thư mục [`ph19`](../../tai-lieu-goc/05-kiem-thu/test-case/ph19).
 
 ## 8. Bắt đầu phát triển
 

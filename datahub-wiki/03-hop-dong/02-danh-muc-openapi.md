@@ -8,31 +8,31 @@ Toàn hệ có **2516 operation** trong 25 tệp OpenAPI của 20 phân hệ. B�
 
 | PH | Tệp | Đường gốc | GET | POST | PUT | PATCH | DELETE | Cộng |
 |---|---|---|---|---|---|---|---|---|
-| [PH-01](../01-mien/bc/PH01-ket-nap-httt.md) | [openapi-onboarding.yaml](ph01/openapi-onboarding.yaml) | `/api/onboarding/v1` | 33 | 47 | 4 | 2 | 3 | 89 |
-| [PH-02](../01-mien/bc/PH02-danh-muc-dich-vu.md) | [openapi-catalog.yaml](ph02/openapi-catalog.yaml) | `/api/catalog/v1` | 41 | 41 | 7 | 5 | 4 | 98 |
-| [PH-03](../01-mien/bc/PH03-cong-api.md) | [openapi-gateway.yaml](ph03/openapi-gateway.yaml) | `/api/gateway/v1` | 47 | 35 | 12 | 0 | 4 | 98 |
-| [PH-04](../01-mien/bc/PH04-tich-hop.md) | [openapi-integration-internal.yaml](ph04/openapi-integration-internal.yaml) | `/internal/v1` | 1 | 1 | 0 | 0 | 0 | 2 |
-| [PH-04](../01-mien/bc/PH04-tich-hop.md) | [openapi-integration.yaml](ph04/openapi-integration.yaml) | `/api/integration/v1` | 32 | 28 | 5 | 3 | 2 | 70 |
-| [PH-05](../01-mien/bc/PH05-bo-dieu-hop.md) | [openapi-adapter.yaml](ph05/openapi-adapter.yaml) | `/api/adapter/v1` | 37 | 45 | 6 | 2 | 2 | 92 |
-| [PH-06](../01-mien/bc/PH06-du-lieu-chu.md) | [openapi-mdm.yaml](ph06/openapi-mdm.yaml) | `/api/mdm/v1` | 38 | 80 | 6 | 2 | 0 | 126 |
-| [PH-07](../01-mien/bc/PH07-danh-muc.md) | [openapi-rdm.yaml](ph07/openapi-rdm.yaml) | `/api/rdm/v1` | 31 | 30 | 2 | 7 | 7 | 77 |
-| [PH-08](../01-mien/bc/PH08-chat-luong-du-lieu.md) | [openapi-dq.yaml](ph08/openapi-dq.yaml) | `/api/dq/v1` | 50 | 70 | 6 | 4 | 2 | 132 |
-| [PH-09](../01-mien/bc/PH09-quyen-rieng-tu.md) | [openapi-privacy.yaml](ph09/openapi-privacy.yaml) | `/api/privacy/v1` | 95 | 127 | 15 | 7 | 1 | 245 |
-| [PH-10](../01-mien/bc/PH10-su-kien.md) | [openapi-event.yaml](ph10/openapi-event.yaml) | `/api/event/v1` | 44 | 66 | 2 | 9 | 0 | 121 |
-| [PH-11](../01-mien/bc/PH11-quy-trinh.md) | [openapi-bpm.yaml](ph11/openapi-bpm.yaml) | `/api/bpm/v1` | 53 | 71 | 12 | 1 | 0 | 137 |
-| [PH-12](../01-mien/bc/PH12-dinh-danh-phan-quyen.md) | [openapi-iam.yaml](ph12/openapi-iam.yaml) | `/api/iam/v1` | 39 | 60 | 7 | 5 | 2 | 113 |
-| [PH-13](../01-mien/bc/PH13-giam-sat-kiem-toan.md) | [openapi-giam-sat-kiem-toan.yaml](ph13/openapi-giam-sat-kiem-toan.yaml) | `/` | 53 | 29 | 0 | 7 | 1 | 90 |
-| [PH-14](../01-mien/bc/PH14-ket-noi-quoc-gia.md) | [openapi-national.yaml](ph14/openapi-national.yaml) | `/` | 35 | 50 | 4 | 4 | 1 | 94 |
-| [PH-15](../01-mien/bc/PH15-cong-nha-phat-trien.md) | [openapi-portal.yaml](ph15/openapi-portal.yaml) | `/api/portal/v1` | 75 | 51 | 9 | 1 | 6 | 142 |
-| [PH-16](../01-mien/bc/PH16-bao-cao-chi-tieu.md) | [openapi-kpi.yaml](ph16/openapi-kpi.yaml) | `/api/kpi/v1` | 54 | 64 | 3 | 9 | 0 | 130 |
-| [PH-17](../01-mien/bc/PH17-tro-ly-ai.md) | [openapi-assist.yaml](ph17/openapi-assist.yaml) | `/api/assist/v1` | 83 | 86 | 11 | 8 | 6 | 194 |
-| [PH-18](../01-mien/bc/PH18-van-hanh.md) | [openapi-ops.yaml](ph18/openapi-ops.yaml) | `/` | 77 | 94 | 8 | 7 | 2 | 188 |
-| [PH-19](../01-mien/bc/PH19-thanh-toan.md) | [openapi-payment-admin.yaml](ph19/openapi-payment-admin.yaml) | `/api/payment/v1` | 40 | 39 | 2 | 6 | 5 | 92 |
-| [PH-19](../01-mien/bc/PH19-thanh-toan.md) | [openapi-payment-callback.yaml](ph19/openapi-payment-callback.yaml) | `/api/payment-callback/v1` | 2 | 3 | 0 | 0 | 0 | 5 |
-| [PH-19](../01-mien/bc/PH19-thanh-toan.md) | [openapi-payment-partner.yaml](ph19/openapi-payment-partner.yaml) | `/api/payment-partner/v1` | 6 | 4 | 0 | 0 | 0 | 10 |
-| [PH-20](../01-mien/bc/PH20-quan-tri-tenant.md) | [openapi-internal.yaml](ph20/openapi-internal.yaml) | `/` | 6 | 4 | 0 | 0 | 0 | 10 |
-| [PH-20](../01-mien/bc/PH20-quan-tri-tenant.md) | [openapi-platform.yaml](ph20/openapi-platform.yaml) | `/` | 47 | 75 | 5 | 7 | 0 | 134 |
-| [PH-20](../01-mien/bc/PH20-quan-tri-tenant.md) | [openapi-tenant.yaml](ph20/openapi-tenant.yaml) | `/` | 14 | 8 | 4 | 1 | 0 | 27 |
+| [PH-01](../01-mien/bc/PH01-ket-nap-httt.md) | [openapi-onboarding.yaml](../tai-lieu-goc/03-thiet-ke/api/ph01/openapi-onboarding.yaml) | `/api/onboarding/v1` | 33 | 47 | 4 | 2 | 3 | 89 |
+| [PH-02](../01-mien/bc/PH02-danh-muc-dich-vu.md) | [openapi-catalog.yaml](../tai-lieu-goc/03-thiet-ke/api/ph02/openapi-catalog.yaml) | `/api/catalog/v1` | 41 | 41 | 7 | 5 | 4 | 98 |
+| [PH-03](../01-mien/bc/PH03-cong-api.md) | [openapi-gateway.yaml](../tai-lieu-goc/03-thiet-ke/api/ph03/openapi-gateway.yaml) | `/api/gateway/v1` | 47 | 35 | 12 | 0 | 4 | 98 |
+| [PH-04](../01-mien/bc/PH04-tich-hop.md) | [openapi-integration-internal.yaml](../tai-lieu-goc/03-thiet-ke/api/ph04/openapi-integration-internal.yaml) | `/internal/v1` | 1 | 1 | 0 | 0 | 0 | 2 |
+| [PH-04](../01-mien/bc/PH04-tich-hop.md) | [openapi-integration.yaml](../tai-lieu-goc/03-thiet-ke/api/ph04/openapi-integration.yaml) | `/api/integration/v1` | 32 | 28 | 5 | 3 | 2 | 70 |
+| [PH-05](../01-mien/bc/PH05-bo-dieu-hop.md) | [openapi-adapter.yaml](../tai-lieu-goc/03-thiet-ke/api/ph05/openapi-adapter.yaml) | `/api/adapter/v1` | 37 | 45 | 6 | 2 | 2 | 92 |
+| [PH-06](../01-mien/bc/PH06-du-lieu-chu.md) | [openapi-mdm.yaml](../tai-lieu-goc/03-thiet-ke/api/ph06/openapi-mdm.yaml) | `/api/mdm/v1` | 38 | 80 | 6 | 2 | 0 | 126 |
+| [PH-07](../01-mien/bc/PH07-danh-muc.md) | [openapi-rdm.yaml](../tai-lieu-goc/03-thiet-ke/api/ph07/openapi-rdm.yaml) | `/api/rdm/v1` | 31 | 30 | 2 | 7 | 7 | 77 |
+| [PH-08](../01-mien/bc/PH08-chat-luong-du-lieu.md) | [openapi-dq.yaml](../tai-lieu-goc/03-thiet-ke/api/ph08/openapi-dq.yaml) | `/api/dq/v1` | 50 | 70 | 6 | 4 | 2 | 132 |
+| [PH-09](../01-mien/bc/PH09-quyen-rieng-tu.md) | [openapi-privacy.yaml](../tai-lieu-goc/03-thiet-ke/api/ph09/openapi-privacy.yaml) | `/api/privacy/v1` | 95 | 127 | 15 | 7 | 1 | 245 |
+| [PH-10](../01-mien/bc/PH10-su-kien.md) | [openapi-event.yaml](../tai-lieu-goc/03-thiet-ke/api/ph10/openapi-event.yaml) | `/api/event/v1` | 44 | 66 | 2 | 9 | 0 | 121 |
+| [PH-11](../01-mien/bc/PH11-quy-trinh.md) | [openapi-bpm.yaml](../tai-lieu-goc/03-thiet-ke/api/ph11/openapi-bpm.yaml) | `/api/bpm/v1` | 53 | 71 | 12 | 1 | 0 | 137 |
+| [PH-12](../01-mien/bc/PH12-dinh-danh-phan-quyen.md) | [openapi-iam.yaml](../tai-lieu-goc/03-thiet-ke/api/ph12/openapi-iam.yaml) | `/api/iam/v1` | 39 | 60 | 7 | 5 | 2 | 113 |
+| [PH-13](../01-mien/bc/PH13-giam-sat-kiem-toan.md) | [openapi-giam-sat-kiem-toan.yaml](../tai-lieu-goc/03-thiet-ke/api/ph13/openapi-giam-sat-kiem-toan.yaml) | `/` | 53 | 29 | 0 | 7 | 1 | 90 |
+| [PH-14](../01-mien/bc/PH14-ket-noi-quoc-gia.md) | [openapi-national.yaml](../tai-lieu-goc/03-thiet-ke/api/ph14/openapi-national.yaml) | `/` | 35 | 50 | 4 | 4 | 1 | 94 |
+| [PH-15](../01-mien/bc/PH15-cong-nha-phat-trien.md) | [openapi-portal.yaml](../tai-lieu-goc/03-thiet-ke/api/ph15/openapi-portal.yaml) | `/api/portal/v1` | 75 | 51 | 9 | 1 | 6 | 142 |
+| [PH-16](../01-mien/bc/PH16-bao-cao-chi-tieu.md) | [openapi-kpi.yaml](../tai-lieu-goc/03-thiet-ke/api/ph16/openapi-kpi.yaml) | `/api/kpi/v1` | 54 | 64 | 3 | 9 | 0 | 130 |
+| [PH-17](../01-mien/bc/PH17-tro-ly-ai.md) | [openapi-assist.yaml](../tai-lieu-goc/03-thiet-ke/api/ph17/openapi-assist.yaml) | `/api/assist/v1` | 83 | 86 | 11 | 8 | 6 | 194 |
+| [PH-18](../01-mien/bc/PH18-van-hanh.md) | [openapi-ops.yaml](../tai-lieu-goc/03-thiet-ke/api/ph18/openapi-ops.yaml) | `/` | 77 | 94 | 8 | 7 | 2 | 188 |
+| [PH-19](../01-mien/bc/PH19-thanh-toan.md) | [openapi-payment-admin.yaml](../tai-lieu-goc/03-thiet-ke/api/ph19/openapi-payment-admin.yaml) | `/api/payment/v1` | 40 | 39 | 2 | 6 | 5 | 92 |
+| [PH-19](../01-mien/bc/PH19-thanh-toan.md) | [openapi-payment-callback.yaml](../tai-lieu-goc/03-thiet-ke/api/ph19/openapi-payment-callback.yaml) | `/api/payment-callback/v1` | 2 | 3 | 0 | 0 | 0 | 5 |
+| [PH-19](../01-mien/bc/PH19-thanh-toan.md) | [openapi-payment-partner.yaml](../tai-lieu-goc/03-thiet-ke/api/ph19/openapi-payment-partner.yaml) | `/api/payment-partner/v1` | 6 | 4 | 0 | 0 | 0 | 10 |
+| [PH-20](../01-mien/bc/PH20-quan-tri-tenant.md) | [openapi-internal.yaml](../tai-lieu-goc/03-thiet-ke/api/ph20/openapi-internal.yaml) | `/` | 6 | 4 | 0 | 0 | 0 | 10 |
+| [PH-20](../01-mien/bc/PH20-quan-tri-tenant.md) | [openapi-platform.yaml](../tai-lieu-goc/03-thiet-ke/api/ph20/openapi-platform.yaml) | `/` | 47 | 75 | 5 | 7 | 0 | 134 |
+| [PH-20](../01-mien/bc/PH20-quan-tri-tenant.md) | [openapi-tenant.yaml](../tai-lieu-goc/03-thiet-ke/api/ph20/openapi-tenant.yaml) | `/` | 14 | 8 | 4 | 1 | 0 | 27 |
 
 : Số operation theo phân hệ, tệp và phương thức HTTP
 

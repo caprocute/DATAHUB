@@ -35,7 +35,7 @@ Datahub là nền tảng tích hợp và chia sẻ dữ liệu cấp tỉnh (LGS
 
 ## 3. Nhóm miền theo DFD
 
-Sáu nhóm của D02-06 §4.1 (`datahub-docs/02-yeu-cau/D02-06-dfd-phan-loai-du-lieu.md`) gom bounded context theo dòng dữ liệu, hữu ích khi xét phân loại dữ liệu và vùng mạng.
+Sáu nhóm của [D02-06 §4.1](../tai-lieu-goc/02-yeu-cau/D02-06-dfd-phan-loai-du-lieu.md) gom bounded context theo dòng dữ liệu, hữu ích khi xét phân loại dữ liệu và vùng mạng.
 
 ```mermaid
 flowchart TB

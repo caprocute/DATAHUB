@@ -8,7 +8,7 @@ cap_nhat: 2026-12-01
 
 # L02 · Kết nạp hệ thống thông tin (HTTT)
 
-> Trang điều hướng. Nguồn sự thật: FRS PH-01 (`datahub-docs/02-yeu-cau/frs/D02-03-PH01-frs-ket-nap-httt.md`), SDD PH-01 (`datahub-docs/03-thiet-ke/sdd/D03-02-PH01-sdd-ket-nap-httt.md`), D02-06 §6.7 (`datahub-docs/02-yeu-cau/D02-06-dfd-phan-loai-du-lieu.md`). Khi lệch, tài liệu gốc đúng.
+> Trang điều hướng. Nguồn sự thật: [FRS PH-01](../tai-lieu-goc/02-yeu-cau/frs/D02-03-PH01-frs-ket-nap-httt.md), [SDD PH-01](../tai-lieu-goc/03-thiet-ke/sdd/D03-02-PH01-sdd-ket-nap-httt.md), [D02-06 §6.7](../tai-lieu-goc/02-yeu-cau/D02-06-dfd-phan-loai-du-lieu.md). Khi lệch, tài liệu gốc đúng.
 
 ## 1. Mục tiêu và phạm vi
 
@@ -180,13 +180,13 @@ Tính năng: Kết nạp HTTT thành viên
 | PH-13 ↔ PH-01 | API-13-060 đề xuất tạm ngừng, API-01-089, EVT-01-03, EVT-01-15 | Pact, Apicurio | PH-13, PH-01 |
 | Người dùng console → PH-01 | `ph01/openapi-onboarding.yaml` API-01-004…061 | Spectral, oasdiff | PH-01 |
 
-Kiểm thử miền: TC-01-052 (saga thành công), TC-01-053 (PH-12, OpenBao ngừng, client trùng, thử lại), TC-01-054 (callback bất đồng bộ), TC-01-132 (khởi động lại giữa saga), TC-01-137 (trang bàn giao không làm rò bí mật) trong D05-02-PH01 (`datahub-docs/05-kiem-thu/test-case/D05-02-PH01-test-case.md`). Giả lập PH-12, PH-03, OpenBao bằng WireMock, hạ tầng thật bằng Testcontainers.
+Kiểm thử miền: TC-01-052 (saga thành công), TC-01-053 (PH-12, OpenBao ngừng, client trùng, thử lại), TC-01-054 (callback bất đồng bộ), TC-01-132 (khởi động lại giữa saga), TC-01-137 (trang bàn giao không làm rò bí mật) trong [D05-02-PH01](../tai-lieu-goc/05-kiem-thu/test-case/D05-02-PH01-test-case.md). Giả lập PH-12, PH-03, OpenBao bằng WireMock, hạ tầng thật bằng Testcontainers.
 
 ## 8. Nguồn và trang liên quan
 
-- D02-06 §6.7 (`datahub-docs/02-yeu-cau/D02-06-dfd-phan-loai-du-lieu.md`), D03-01 §7.3 (`datahub-docs/03-thiet-ke/D03-01-sad.md`)
-- FRS PH-01 (`datahub-docs/02-yeu-cau/frs/D02-03-PH01-frs-ket-nap-httt.md`) FR-01-012…024; SDD PH-01 (`datahub-docs/03-thiet-ke/sdd/D03-02-PH01-sdd-ket-nap-httt.md`) §2.3, §4.6, §4.7
-- SDD PH-10 (`datahub-docs/03-thiet-ke/sdd/D03-02-PH10-sdd-su-kien.md`) `PartySyncConsumer`; SDD PH-12 (`datahub-docs/03-thiet-ke/sdd/D03-02-PH12-sdd-dinh-danh-phan-quyen.md`) `RealmProvisioner`
+- [D02-06 §6.7](../tai-lieu-goc/02-yeu-cau/D02-06-dfd-phan-loai-du-lieu.md), [D03-01 §7.3](../tai-lieu-goc/03-thiet-ke/D03-01-sad.md)
+- [FRS PH-01](../tai-lieu-goc/02-yeu-cau/frs/D02-03-PH01-frs-ket-nap-httt.md) FR-01-012…024; [SDD PH-01](../tai-lieu-goc/03-thiet-ke/sdd/D03-02-PH01-sdd-ket-nap-httt.md) §2.3, §4.6, §4.7
+- [SDD PH-10](../tai-lieu-goc/03-thiet-ke/sdd/D03-02-PH10-sdd-su-kien.md) `PartySyncConsumer`; [SDD PH-12](../tai-lieu-goc/03-thiet-ke/sdd/D03-02-PH12-sdd-dinh-danh-phan-quyen.md) `RealmProvisioner`
 - Trang bc: [PH-01](../01-mien/bc/PH01-ket-nap-httt.md), [PH-12](../01-mien/bc/PH12-dinh-danh-phan-quyen.md), [PH-03](../01-mien/bc/PH03-cong-api.md), [PH-13](../01-mien/bc/PH13-giam-sat-kiem-toan.md)
 - Luồng liên quan: [L01 Khởi tạo tenant](L01-khoi-tao-tenant.md) (tạo trước realm và hai TA), [L03 Công bố và đăng ký API](L03-cong-bo-va-dang-ky-api.md) (đăng ký sử dụng sau khi HTTT `ACTIVE`)
 

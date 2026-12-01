@@ -8,7 +8,7 @@ cap_nhat: 2026-12-01
 
 # L01 · Khởi tạo tenant tỉnh mới
 
-> Trang điều hướng. Nguồn sự thật: FRS PH-20 (`datahub-docs/02-yeu-cau/frs/D02-03-PH20-frs-quan-tri-tenant.md`), SDD PH-20 (`datahub-docs/03-thiet-ke/sdd/D03-02-PH20-sdd-quan-tri-tenant.md`) và hợp đồng ở `datahub-docs/03-thiet-ke/api/ph20/`. Khi lệch, tài liệu gốc đúng.
+> Trang điều hướng. Nguồn sự thật: [FRS PH-20](../tai-lieu-goc/02-yeu-cau/frs/D02-03-PH20-frs-quan-tri-tenant.md), [SDD PH-20](../tai-lieu-goc/03-thiet-ke/sdd/D03-02-PH20-sdd-quan-tri-tenant.md) và hợp đồng ở `datahub-docs/03-thiet-ke/api/ph20/`. Khi lệch, tài liệu gốc đúng.
 
 ## 1. Mục tiêu và phạm vi
 
@@ -187,14 +187,14 @@ Tính năng: Khởi tạo tenant tỉnh mới
 | Phân hệ được bật → PH-20 | `ph20/asyncapi-ph20.yaml` EVT-20-07, EVT-20-08 | Apicurio BACKWARD | PH-20 |
 | Người dùng console → PH-20 | `ph20/openapi-platform.yaml` API-20-002, 013, 017, 020, 021, 022, 023 | Spectral, oasdiff | PH-20 |
 
-Kiểm thử miền: TC-20-022 (17 bước), TC-20-025 (báo tiến độ), TC-20-030 (bù trừ), TC-20-033 và TC-20-034 (khói, kích hoạt) trong D05-02-PH20 (`datahub-docs/05-kiem-thu/test-case/D05-02-PH20-test-case.md`). Giả lập PH-12 và Git bằng WireMock, hạ tầng thật bằng Testcontainers.
+Kiểm thử miền: TC-20-022 (17 bước), TC-20-025 (báo tiến độ), TC-20-030 (bù trừ), TC-20-033 và TC-20-034 (khói, kích hoạt) trong [D05-02-PH20](../tai-lieu-goc/05-kiem-thu/test-case/D05-02-PH20-test-case.md). Giả lập PH-12 và Git bằng WireMock, hạ tầng thật bằng Testcontainers.
 
 ## 8. Nguồn và trang liên quan
 
-- FRS PH-20 (`datahub-docs/02-yeu-cau/frs/D02-03-PH20-frs-quan-tri-tenant.md`): FR-20-001…014, mục 4.4 mười bảy bước
-- SDD PH-20 (`datahub-docs/03-thiet-ke/sdd/D03-02-PH20-sdd-quan-tri-tenant.md`): §4.4 bảng 17 bước, §4.5 kiểm tra khói, §8.4 thời gian chờ
-- SAD §7.3 (`datahub-docs/03-thiet-ke/D03-01-sad.md`): outbox và saga
-- SDD PH-10 (`datahub-docs/03-thiet-ke/sdd/D03-02-PH10-sdd-su-kien.md`) `TenantBootstrapper`; SDD PH-18 (`datahub-docs/03-thiet-ke/sdd/D03-02-PH18-sdd-van-hanh.md`) `TenantDefaultSeeder`; SDD PH-12 (`datahub-docs/03-thiet-ke/sdd/D03-02-PH12-sdd-dinh-danh-phan-quyen.md`) `RealmProvisioner`
+- [FRS PH-20](../tai-lieu-goc/02-yeu-cau/frs/D02-03-PH20-frs-quan-tri-tenant.md): FR-20-001…014, mục 4.4 mười bảy bước
+- [SDD PH-20](../tai-lieu-goc/03-thiet-ke/sdd/D03-02-PH20-sdd-quan-tri-tenant.md): §4.4 bảng 17 bước, §4.5 kiểm tra khói, §8.4 thời gian chờ
+- [SAD §7.3](../tai-lieu-goc/03-thiet-ke/D03-01-sad.md): outbox và saga
+- [SDD PH-10](../tai-lieu-goc/03-thiet-ke/sdd/D03-02-PH10-sdd-su-kien.md) `TenantBootstrapper`; [SDD PH-18](../tai-lieu-goc/03-thiet-ke/sdd/D03-02-PH18-sdd-van-hanh.md) `TenantDefaultSeeder`; [SDD PH-12](../tai-lieu-goc/03-thiet-ke/sdd/D03-02-PH12-sdd-dinh-danh-phan-quyen.md) `RealmProvisioner`
 - Trang bc: [PH-20](../01-mien/bc/PH20-quan-tri-tenant.md), [PH-12](../01-mien/bc/PH12-dinh-danh-phan-quyen.md), [PH-13](../01-mien/bc/PH13-giam-sat-kiem-toan.md), [PH-10](../01-mien/bc/PH10-su-kien.md), [PH-03](../01-mien/bc/PH03-cong-api.md), [PH-18](../01-mien/bc/PH18-van-hanh.md)
 - Luồng kế tiếp: [L02 Kết nạp HTTT](L02-ket-nap-httt.md). Bản đồ ngữ cảnh: [02-ban-do-ngu-canh](../01-mien/02-ban-do-ngu-canh.md)
 

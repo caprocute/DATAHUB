@@ -1,6 +1,6 @@
 # Quy trình phát triển: hợp đồng trước, miền ở giữa, kiểm thử dẫn đường
 
-Trang này nối wiki với kế hoạch phát triển D04-03 (`datahub-docs/04-lap-trinh/D04-03-ke-hoach-phat-trien-theo-lane.md`) (phase PD0…PD8, lane, task `TK-*`), quy trình kỹ thuật D04-02 (cổng CI-1…9) và quy ước mã D04-01. Nó trả lời câu hỏi: nhận một tính năng (một FR) thì làm theo thứ tự nào.
+Trang này nối wiki với kế hoạch phát triển [D04-03](../tai-lieu-goc/04-lap-trinh/D04-03-ke-hoach-phat-trien-theo-lane.md) (phase PD0…PD8, lane, task `TK-*`), quy trình kỹ thuật D04-02 (cổng CI-1…9) và quy ước mã D04-01. Nó trả lời câu hỏi: nhận một tính năng (một FR) thì làm theo thứ tự nào.
 
 ## 1. Vòng đời một tính năng
 

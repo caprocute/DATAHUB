@@ -9,7 +9,7 @@ cap_nhat: 2026-12-01
 
 # PH-17 · Trợ lý AI và quản trị AI (bounded context `AiAssist`)
 
-> Trang điều hướng. Nguồn sự thật: FRS (`datahub-docs/02-yeu-cau/frs/D02-03-PH17-frs-tro-ly-ai.md`) · SDD (`datahub-docs/03-thiet-ke/sdd/D03-02-PH17-sdd-tro-ly-ai.md`) · CSDL (`datahub-docs/03-thiet-ke/csdl/D03-03-PH17-csdl-tro-ly-ai.md`) · API (`datahub-docs/03-thiet-ke/api/D03-04-PH17-api-tro-ly-ai.md`) · [OpenAPI](../../03-hop-dong/ph17/openapi-assist.yaml) · [AsyncAPI](../../03-hop-dong/ph17/asyncapi-assist.yaml). Khi lệch, tài liệu gốc đúng.
+> Trang điều hướng. Nguồn sự thật: [FRS](../../tai-lieu-goc/02-yeu-cau/frs/D02-03-PH17-frs-tro-ly-ai.md) · [SDD](../../tai-lieu-goc/03-thiet-ke/sdd/D03-02-PH17-sdd-tro-ly-ai.md) · [CSDL](../../tai-lieu-goc/03-thiet-ke/csdl/D03-03-PH17-csdl-tro-ly-ai.md) · [API](../../tai-lieu-goc/03-thiet-ke/api/D03-04-PH17-api-tro-ly-ai.md) · [OpenAPI](../../tai-lieu-goc/03-thiet-ke/api/ph17/openapi-assist.yaml) · [AsyncAPI](../../tai-lieu-goc/03-thiet-ke/api/ph17/asyncapi-assist.yaml). Khi lệch, tài liệu gốc đúng.
 
 ## 1. Tóm tắt
 
@@ -217,8 +217,8 @@ Xem [bản đồ ngữ cảnh](../02-ban-do-ngu-canh.md).
 
 ## 6. Hợp đồng
 
-- OpenAPI: [`openapi-assist.yaml`](../../03-hop-dong/ph17/openapi-assist.yaml); máy chủ `https://api.{tenantHost}.datahub.example.vn/api/assist/v1`, nội bộ `http://dh-assist.dh-assist.svc:8080/api/assist/v1`; data plane `https://assist-infer.dh-assist.svc:8443`.
-- AsyncAPI: [`asyncapi-assist.yaml`](../../03-hop-dong/ph17/asyncapi-assist.yaml), EVT-17-01…28.
+- OpenAPI: [`openapi-assist.yaml`](../../tai-lieu-goc/03-thiet-ke/api/ph17/openapi-assist.yaml); máy chủ `https://api.{tenantHost}.datahub.example.vn/api/assist/v1`, nội bộ `http://dh-assist.dh-assist.svc:8080/api/assist/v1`; data plane `https://assist-infer.dh-assist.svc:8443`.
+- AsyncAPI: [`asyncapi-assist.yaml`](../../tai-lieu-goc/03-thiet-ke/api/ph17/asyncapi-assist.yaml), EVT-17-01…28.
 - Dải lỗi: ERR-17-001…087 (control plane) và ERR-17-101…118 (data plane, chỉ cho người vận hành DU gọi). Lỗi theo RFC 9457 qua `AssistExceptionHandler`.
 - Quy tắc riêng: mọi `POST` đổi dữ liệu nhận `Idempotency-Key`; `PUT`, `PATCH` và chuyển trạng thái nhận `If-Match` (BR-17-087); SSE `text/event-stream` cho hội thoại; hủy giữa chừng vẫn tính token (BR-17-038). Data plane yêu cầu mTLS, `tenant`, `purpose`, `dataClass` (BR-17-080).
 
@@ -282,7 +282,7 @@ Tính năng: Aggregate TenantPolicy, ModelVersion và Suggestion của PH-17
 
 ### 7.3. Kịch bản sẵn có
 
-Thư mục [`gherkin`](../../04-kiem-thu-mien/gherkin/ph17) gồm 46 tệp (`ts-17-01…44` và tệp bổ sung); ma trận ca ở D05-02-PH17 (`datahub-docs/05-kiem-thu/test-case/ph17/D05-02-PH17-test-case.xlsx`). Ca cô lập tenant cho mọi API đọc là bắt buộc (BR-17-086).
+Thư mục [`gherkin`](../../tai-lieu-goc/05-kiem-thu/test-case/ph17/gherkin) gồm 46 tệp (`ts-17-01…44` và tệp bổ sung); ma trận ca ở [D05-02-PH17](../../tai-lieu-goc/05-kiem-thu/test-case/ph17/D05-02-PH17-test-case.xlsx). Ca cô lập tenant cho mọi API đọc là bắt buộc (BR-17-086).
 
 ## 8. Bắt đầu phát triển
 

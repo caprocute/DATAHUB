@@ -6,9 +6,9 @@ Wiki này là **cửa vào cho người viết mã và kiểm thử** Datahub (L
 2. **Luồng end-to-end liên phân hệ**: 14 hành trình nghiệp vụ chính, vẽ bằng sơ đồ trình tự có mã API và EVT, kèm điểm bù trừ và ranh giới tenant, để mọi đội hiểu giống nhau.
 3. **Hợp đồng và kiểm thử hướng miền**: OpenAPI 3.1 cho REST, AsyncAPI 3.0 cho sự kiện, kiểm thử hợp đồng (Spectral, oasdiff, Apicurio, Pact, Microcks) và đặc tả Given/When/Then ở mức aggregate và mức luồng.
 
-> **Wiki tự chứa trong một thư mục.** Mọi thứ cần để phát triển nằm trong `datahub-wiki/`: trang miền, luồng, nguyên tắc, cùng bản chép toàn bộ hợp đồng OpenAPI, AsyncAPI (`03-hop-dong/phNN/`) và Gherkin (`04-kiem-thu-mien/gherkin/phNN/`). Mọi liên kết chỉ trỏ trong wiki; tài liệu thiết kế gốc được nhắc bằng đường dẫn dạng mã, không phải liên kết.
+> **Wiki thống nhất trong một thư mục.** Mọi thứ để phát triển nằm trong `datahub-wiki/`: trang miền, luồng, hợp đồng, kiểm thử viết cho lập trình viên, cùng **bản chép toàn bộ bộ tài liệu thiết kế** ở [`tai-lieu-goc/`](tai-lieu-goc/README.md) (FRS, UC, SDD, CSDL và DDL, API kèm OpenAPI, AsyncAPI, màn hình kèm hi-fi, test case kèm Gherkin, D00–D05). Mọi liên kết chỉ trỏ trong wiki.
 >
-> **Nguồn sự thật vẫn là `datahub-docs/`.** Bản chép hợp đồng và Gherkin do `tools/sinh_wiki.py` sinh, không sửa tay; CI báo đỏ khi bản chép lệch nguồn. Wiki không định nghĩa mã mới. Khi wiki lệch tài liệu gốc thì tài liệu gốc đúng, chỗ lệch ghi ở mục cuối mỗi trang và ở [sổ điểm cần đồng bộ](00-nhap-mon/04-diem-can-dong-bo.md).
+> **Nguồn sự thật vẫn là `datahub-docs/`.** `tai-lieu-goc/` do `tools/sinh_wiki.py` chép nguyên cấu trúc, không sửa tay; CI báo đỏ khi bản chép lệch nguồn. Wiki không định nghĩa mã mới. Khi trang wiki lệch tài liệu gốc thì tài liệu gốc đúng; chỗ lệch ghi ở mục cuối mỗi trang và ở [sổ điểm cần đồng bộ](00-nhap-mon/04-diem-can-dong-bo.md).
 
 ## Bắt đầu từ đâu
 
@@ -31,9 +31,8 @@ Wiki này là **cửa vào cho người viết mã và kiểm thử** Datahub (L
 | [03 Hợp đồng](03-hop-dong/01-nguyen-tac.md) | Nguyên tắc, danh mục OpenAPI và sự kiện (sinh tự động), kiểm thử hợp đồng |
 | [04 Kiểm thử hướng miền](04-kiem-thu-mien/01-chien-luoc.md) | Chiến lược, khuôn đặc tả, bản đồ kịch bản sẵn có (sinh tự động) |
 | [Khuôn](khuon/K-BC.md) | Khuôn trang bounded context và [khuôn trang luồng](khuon/K-LUONG.md) |
-| [03-hop-dong/phNN/](03-hop-dong/ph07/openapi-rdm.yaml) | Bản chép 45 tệp OpenAPI, AsyncAPI của 20 phân hệ (sinh) |
-| `04-kiem-thu-mien/gherkin/phNN/` | Bản chép Gherkin của 20 phân hệ (sinh); `04-kiem-thu-mien/mau/` có tệp Gherkin chạy được mẫu |
-| `tools/` | `sinh_wiki.py` chép bản sao và sinh trang tra cứu, `kiem_tra_wiki.py` soát mã, liên kết (không cho trỏ ra ngoài wiki) |
+| [Tài liệu gốc](tai-lieu-goc/README.md) | Bản chép toàn bộ `datahub-docs/` (sinh, không sửa tay): D00 chung, D01 khởi tạo, D02 yêu cầu, D03 thiết kế (OpenAPI, AsyncAPI ở `03-thiet-ke/api/phNN/`), D04 lập trình, D05 kiểm thử (Gherkin ở `05-kiem-thu/test-case/phNN/gherkin/`) |
+| `tools/` | `sinh_wiki.py` chép tài liệu gốc và sinh trang tra cứu, `kiem_tra_wiki.py` soát mã, liên kết (không cho trỏ ra ngoài wiki) |
 
 : Các phần của wiki
 
@@ -88,7 +87,7 @@ Wiki này là **cửa vào cho người viết mã và kiểm thử** Datahub (L
 ## Giữ wiki đúng
 
 ```bash
-python3 datahub-wiki/tools/sinh_wiki.py        # chép lại hợp đồng, Gherkin; sinh danh mục OpenAPI, sự kiện, kịch bản, bản đồ ngữ cảnh
+python3 datahub-wiki/tools/sinh_wiki.py        # chép lại tai-lieu-goc/; sinh danh mục OpenAPI, sự kiện, kịch bản, bản đồ ngữ cảnh
 python3 datahub-wiki/tools/kiem_tra_wiki.py    # soát mã lạ, liên kết hỏng, dấu ';' trong sequence
 ```
 

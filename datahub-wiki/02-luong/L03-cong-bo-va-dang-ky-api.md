@@ -8,7 +8,7 @@ cap_nhat: 2026-12-01
 
 # L03 · Công bố API và đăng ký sử dụng
 
-> Trang điều hướng. Nguồn sự thật: FRS PH-02 (`datahub-docs/02-yeu-cau/frs/D02-03-PH02-frs-danh-muc-dich-vu.md`), SDD PH-02 (`datahub-docs/03-thiet-ke/sdd/D03-02-PH02-sdd-danh-muc-dich-vu.md`), SDD PH-03 (`datahub-docs/03-thiet-ke/sdd/D03-02-PH03-sdd-cong-api.md`). Khi lệch, tài liệu gốc đúng.
+> Trang điều hướng. Nguồn sự thật: [FRS PH-02](../tai-lieu-goc/02-yeu-cau/frs/D02-03-PH02-frs-danh-muc-dich-vu.md), [SDD PH-02](../tai-lieu-goc/03-thiet-ke/sdd/D03-02-PH02-sdd-danh-muc-dich-vu.md), [SDD PH-03](../tai-lieu-goc/03-thiet-ke/sdd/D03-02-PH03-sdd-cong-api.md). Khi lệch, tài liệu gốc đúng.
 
 ## 1. Mục tiêu và phạm vi
 
@@ -187,14 +187,14 @@ Tính năng: Công bố API và đăng ký sử dụng
 | PH-02, PH-15, PH-13 → sự kiện | `ph02/asyncapi-catalog.yaml` EVT-02-01…16; `ph03/asyncapi-gateway.yaml` EVT-03-01, 03, 07, 12 | Apicurio BACKWARD | PH-02, PH-03 |
 | PH-03 → APISIX | Ảnh chụp cấu hình (`manifest.json`, `manifest.sig`) | Kiểm lược đồ ảnh chụp, test nạp nguyên tử | PH-03 |
 
-Kiểm thử miền: TC-02-039 (gửi duyệt, duyệt, công bố), TC-02-041 (gateway không nhận cấu hình) trong D05-02-PH02 (`datahub-docs/05-kiem-thu/test-case/D05-02-PH02-test-case.md`). Giả lập APISIX và PH-12 bằng WireMock; Testcontainers cho PostgreSQL và Kafka.
+Kiểm thử miền: TC-02-039 (gửi duyệt, duyệt, công bố), TC-02-041 (gateway không nhận cấu hình) trong [D05-02-PH02](../tai-lieu-goc/05-kiem-thu/test-case/D05-02-PH02-test-case.md). Giả lập APISIX và PH-12 bằng WireMock; Testcontainers cho PostgreSQL và Kafka.
 
 ## 8. Nguồn và trang liên quan
 
-- FRS PH-02 (`datahub-docs/02-yeu-cau/frs/D02-03-PH02-frs-danh-muc-dich-vu.md`): FR-02-010…036, FR-02-046…048, FR-02-059, FR-02-060
-- SDD PH-02 (`datahub-docs/03-thiet-ke/sdd/D03-02-PH02-sdd-danh-muc-dich-vu.md`): §4.9, §4.10, §5.1, §5.3, §8.4
-- SDD PH-03 (`datahub-docs/03-thiet-ke/sdd/D03-02-PH03-sdd-cong-api.md`): ảnh chụp cấu hình, `dh-sync`, đường bền và đường nhanh
-- SDD PH-15 (`datahub-docs/03-thiet-ke/sdd/D03-02-PH15-sdd-cong-nha-phat-trien.md`): §4.12 ủy thác đăng ký
+- [FRS PH-02](../tai-lieu-goc/02-yeu-cau/frs/D02-03-PH02-frs-danh-muc-dich-vu.md): FR-02-010…036, FR-02-046…048, FR-02-059, FR-02-060
+- [SDD PH-02](../tai-lieu-goc/03-thiet-ke/sdd/D03-02-PH02-sdd-danh-muc-dich-vu.md): §4.9, §4.10, §5.1, §5.3, §8.4
+- [SDD PH-03](../tai-lieu-goc/03-thiet-ke/sdd/D03-02-PH03-sdd-cong-api.md): ảnh chụp cấu hình, `dh-sync`, đường bền và đường nhanh
+- [SDD PH-15](../tai-lieu-goc/03-thiet-ke/sdd/D03-02-PH15-sdd-cong-nha-phat-trien.md): §4.12 ủy thác đăng ký
 - Trang bc: [PH-02](../01-mien/bc/PH02-danh-muc-dich-vu.md), [PH-03](../01-mien/bc/PH03-cong-api.md), [PH-15](../01-mien/bc/PH15-cong-nha-phat-trien.md), [PH-12](../01-mien/bc/PH12-dinh-danh-phan-quyen.md)
 - Luồng liên quan: [L02](L02-ket-nap-httt.md) (điều kiện đầu vào), [L04](L04-tra-cuu-dong-bo-qua-cong.md) (gọi API sau khi cấp quyền)
 

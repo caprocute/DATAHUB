@@ -9,7 +9,7 @@ cap_nhat: 2026-12-01
 
 # PH-02 · Danh mục dịch vụ (bounded context `ServiceCatalog`)
 
-> Trang điều hướng. Nguồn sự thật: FRS (`datahub-docs/02-yeu-cau/frs/D02-03-PH02-frs-danh-muc-dich-vu.md`) · SDD (`datahub-docs/03-thiet-ke/sdd/D03-02-PH02-sdd-danh-muc-dich-vu.md`) · CSDL (`datahub-docs/03-thiet-ke/csdl/D03-03-PH02-csdl-danh-muc-dich-vu.md`) · API (`datahub-docs/03-thiet-ke/api/D03-04-PH02-api-danh-muc-dich-vu.md`) · [OpenAPI](../../03-hop-dong/ph02/openapi-catalog.yaml) · [AsyncAPI](../../03-hop-dong/ph02/asyncapi-catalog.yaml). Khi lệch, tài liệu gốc đúng.
+> Trang điều hướng. Nguồn sự thật: [FRS](../../tai-lieu-goc/02-yeu-cau/frs/D02-03-PH02-frs-danh-muc-dich-vu.md) · [SDD](../../tai-lieu-goc/03-thiet-ke/sdd/D03-02-PH02-sdd-danh-muc-dich-vu.md) · [CSDL](../../tai-lieu-goc/03-thiet-ke/csdl/D03-03-PH02-csdl-danh-muc-dich-vu.md) · [API](../../tai-lieu-goc/03-thiet-ke/api/D03-04-PH02-api-danh-muc-dich-vu.md) · [OpenAPI](../../tai-lieu-goc/03-thiet-ke/api/ph02/openapi-catalog.yaml) · [AsyncAPI](../../tai-lieu-goc/03-thiet-ke/api/ph02/asyncapi-catalog.yaml). Khi lệch, tài liệu gốc đúng.
 
 ## 1. Tóm tắt
 
@@ -225,8 +225,8 @@ Xem [bản đồ ngữ cảnh](../02-ban-do-ngu-canh.md). Luồng: [L03 Công b�
 
 ## 6. Hợp đồng
 
-- OpenAPI: [openapi-catalog.yaml](../../03-hop-dong/ph02/openapi-catalog.yaml); đường gốc `https://console.{tenantHost}.datahub.example.vn/api/catalog/v1`; `/internal/*` cho PH-03, PH-04, PH-15 bằng danh tính dịch vụ (`ServiceCallerFilter`).
-- AsyncAPI: [asyncapi-catalog.yaml](../../03-hop-dong/ph02/asyncapi-catalog.yaml), EVT-02-01…16.
+- OpenAPI: [openapi-catalog.yaml](../../tai-lieu-goc/03-thiet-ke/api/ph02/openapi-catalog.yaml); đường gốc `https://console.{tenantHost}.datahub.example.vn/api/catalog/v1`; `/internal/*` cho PH-03, PH-04, PH-15 bằng danh tính dịch vụ (`ServiceCallerFilter`).
+- AsyncAPI: [asyncapi-catalog.yaml](../../tai-lieu-goc/03-thiet-ke/api/ph02/asyncapi-catalog.yaml), EVT-02-01…16.
 - Dải lỗi `ERR-02-001…045`.
 - Quy tắc riêng: lệnh tạo nhận `Idempotency-Key` (trùng thân khác trả ERR-02-042); sửa dùng `If-Match` (ERR-02-015); hậu tố `:{hành-động}`; mọi chuyển trạng thái kèm `reason`; `ETag`, `304` ở giao diện cấu hình; đối tượng tenant khác trả `404` (BR-02-033); môi trường thật đóng băng thì ERR-02-039.
 
@@ -287,7 +287,7 @@ Tính năng: Vòng đời ApiVersion, Plan, Subscription (mức aggregate, dữ 
 
 ### 7.3. Kịch bản sẵn có
 
-[Thư mục Gherkin PH-02](../../04-kiem-thu-mien/gherkin/ph02): 29 tệp (28 TS `ts-02-01…28` và một tệp nghiệm thu người dùng tương đương), 184 kịch bản. Tiêu biểu: TS-02-11 gửi duyệt, duyệt bốn mắt và công bố; TS-02-14 ngừng khuyến nghị, ngừng hẳn, xóa; TS-02-16 đăng ký sử dụng; TS-02-17 cấp phạm vi; TS-02-22 giao diện nội bộ và đối soát gateway.
+[Thư mục Gherkin PH-02](../../tai-lieu-goc/05-kiem-thu/test-case/ph02/gherkin): 29 tệp (28 TS `ts-02-01…28` và một tệp nghiệm thu người dùng tương đương), 184 kịch bản. Tiêu biểu: TS-02-11 gửi duyệt, duyệt bốn mắt và công bố; TS-02-14 ngừng khuyến nghị, ngừng hẳn, xóa; TS-02-16 đăng ký sử dụng; TS-02-17 cấp phạm vi; TS-02-22 giao diện nội bộ và đối soát gateway.
 
 ## 8. Bắt đầu phát triển
 

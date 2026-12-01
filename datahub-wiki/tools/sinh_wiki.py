@@ -39,12 +39,11 @@ def ten_ph(ph):
     return TEN_PH[ph]
 
 
-# Bản chép trong wiki để wiki tự chứa: nguồn -> nơi chép (sinh, không sửa tay)
-CHEP = [
-    (os.path.join(API, 'ph{ph}'), '*.yaml', os.path.join(WIKI, '03-hop-dong', 'ph{ph}')),
-    (os.path.join(DOCS, '05-kiem-thu', 'test-case', 'ph{ph}', 'gherkin'), '*.feature',
-     os.path.join(WIKI, '04-kiem-thu-mien', 'gherkin', 'ph{ph}')),
-]
+# Bản chép trong wiki để wiki tự chứa (sinh, không sửa tay):
+# - toàn bộ datahub-docs/ chép nguyên cấu trúc vào datahub-wiki/tai-lieu-goc/
+# - tệp Gherkin chạy được mẫu của gói đặc tả PH-07
+GUONG = os.path.join(WIKI, 'tai-lieu-goc')
+BO_QUA = ('node_modules', '__pycache__')
 CHEP_LE = [(os.path.join(GOC, 'datahub', 'spec', 'PH07', 'gherkin', 'F-07-010.feature'),
             os.path.join(WIKI, '04-kiem-thu-mien', 'mau', 'F-07-010.feature'))]
 
@@ -52,21 +51,24 @@ CHEP_LE = [(os.path.join(GOC, 'datahub', 'spec', 'PH07', 'gherkin', 'F-07-010.fe
 def cap_chep():
     """Danh sách cặp (nguồn, bản chép)."""
     cap = list(CHEP_LE)
-    for ph in PHS:
-        for nguon, mau, dich in CHEP:
-            for f in sorted(glob.glob(os.path.join(nguon.format(ph=ph), mau))):
-                cap.append((f, os.path.join(dich.format(ph=ph), os.path.basename(f))))
+    for d, ds, fs in os.walk(DOCS):
+        ds[:] = sorted(x for x in ds if x not in BO_QUA and not x.startswith('.'))
+        for f in sorted(fs):
+            if f.endswith(('.pyc',)) or f.startswith('.'):
+                continue
+            n = os.path.join(d, f)
+            cap.append((n, os.path.join(GUONG, os.path.relpath(n, DOCS))))
     return cap
 
 
 def ban_sao(f):
-    """Đường bản chép trong wiki của một tệp nguồn (hoặc thư mục nguồn)."""
+    """Đường bản chép trong wiki của một tệp hoặc thư mục nguồn, None nếu không chép."""
     f = os.path.normpath(f)
-    for ph in PHS:
-        for nguon, _, dich in CHEP:
-            n = os.path.normpath(nguon.format(ph=ph))
-            if f == n or f.startswith(n + os.sep):
-                return os.path.join(dich.format(ph=ph), os.path.relpath(f, n)).rstrip('/.')
+    if f == DOCS or f.startswith(DOCS + os.sep):
+        r = os.path.relpath(f, DOCS)
+        if any(x in BO_QUA for x in r.split(os.sep)):
+            return None
+        return os.path.normpath(os.path.join(GUONG, r))
     for n, d in CHEP_LE:
         if f == os.path.normpath(n):
             return d
@@ -84,9 +86,8 @@ def dong_bo_ban_chep(kiem):
             if not kiem:
                 os.makedirs(os.path.dirname(dich), exist_ok=True)
                 shutil.copyfile(nguon, dich)
-    thua = [f for goc in (os.path.join(WIKI, '03-hop-dong'), os.path.join(WIKI, '04-kiem-thu-mien'))
-            for f in glob.glob(os.path.join(goc, '**', '*'), recursive=True)
-            if f.endswith(('.yaml', '.feature')) and os.path.normpath(f) not in dich_hop_le]
+    thua = [f for f in glob.glob(os.path.join(GUONG, '**', '*'), recursive=True) + glob.glob(os.path.join(WIKI, '04-kiem-thu-mien', 'mau', '*'))
+            if os.path.isfile(f) and os.path.normpath(f) not in dich_hop_le]
     for f in thua:
         lech.append(f)
         if not kiem:
@@ -258,7 +259,7 @@ def trang_kich_ban():
             so_kb += n
             ten = re.search(r'^(?:Tính năng|Feature):\s*(.*)$', t, re.M)
             dong.append(f'| [{os.path.basename(f)}]({link(p, f)}) | {o(ten.group(1) if ten else "")[:110]} | {n} |')
-        tcl = f'`{os.path.basename(tc[0])}`' if tc else '—'
+        tcl = f'[{os.path.basename(tc[0])}]({link(p, tc[0])})' if tc else '—'
         gl = f'[ph{ph}/gherkin]({link(p, thu_muc)})' if fs else '—'
         L.append(f'| [PH-{ph}](../01-mien/bc/PH{ph}-{TEN[ph]}.md) | {tcl} | {gl} | {len(fs)} | {so_kb} |')
         chi_tiet += [f'### PH-{ph} · {ten_ph(ph)}', '', '<details><summary>Danh sách tệp</summary>', '',
@@ -318,7 +319,7 @@ def main():
             print('Trang sinh đã cũ, chạy: python3 datahub-wiki/tools/sinh_wiki.py')
             print('\n'.join('  ' + x for x in cu_doi))
             sys.exit(1)
-    print('Đã sinh: ' + ', '.join(os.path.relpath(f, GOC) for f in ra) + f'; chép {len(lech)} tệp hợp đồng, Gherkin')
+    print('Đã sinh: ' + ', '.join(os.path.relpath(f, GOC) for f in ra) + f'; chép {len(lech)} tệp tài liệu gốc')
 
 
 if __name__ == '__main__':

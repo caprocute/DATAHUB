@@ -43,12 +43,16 @@ def main():
     for f in doc_tep(DOCS, ('.md', '.yaml', '.yml', '.feature', '.csv')):
         ma_docs.update(RE_MA.findall(open(f, encoding='utf-8', errors='ignore').read()))
     loi = []
-    tep_wiki = sorted(doc_tep(WIKI, '.md'))
+    # tai-lieu-goc/ là bản chép datahub-docs/ (sinh_wiki.py), đã được kiem_tra_ma.py soát ở nguồn
+    tep_wiki = sorted(f for f in doc_tep(WIKI, '.md') if os.sep + 'tai-lieu-goc' + os.sep not in f)
     neo_cua = {}
     for f in tep_wiki:
         t = open(f, encoding='utf-8').read()
         ds = [neo(h) for h in re.findall(r'^#{1,6} (.+)$', re.sub(r'```.*?```', '', t, flags=re.S), re.M)]
         neo_cua[os.path.normpath(f)] = set(ds)
+    for f in doc_tep(os.path.join(WIKI, 'tai-lieu-goc'), '.md'):
+        t = open(f, encoding='utf-8').read()
+        neo_cua[os.path.normpath(f)] = {neo(h) for h in re.findall(r'^#{1,6} (.+)$', re.sub(r'```.*?```', '', t, flags=re.S), re.M)}
     so_ma = 0
     for f in tep_wiki:
         rel = os.path.relpath(f, GOC)
