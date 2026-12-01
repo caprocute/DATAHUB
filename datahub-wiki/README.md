@@ -23,7 +23,7 @@ Wiki này là **cửa vào cho người viết mã và kiểm thử** Datahub (L
 
 | Phần | Nội dung |
 |---|---|
-| [00 Nhập môn](00-nhap-mon/01-cach-dung.md) | Cách dùng wiki, ngôn ngữ chung toàn hệ, quy trình từ yêu cầu tới mã |
+| [00 Nhập môn](00-nhap-mon/01-cach-dung.md) | Cách dùng wiki, ngôn ngữ chung toàn hệ, quy trình từ yêu cầu tới mã, [điểm cần đồng bộ](00-nhap-mon/04-diem-can-dong-bo.md) |
 | [01 Miền](01-mien/01-ban-do-mien.md) | Bản đồ miền con, bản đồ ngữ cảnh, 20 trang bounded context trong `01-mien/bc/` |
 | [02 Luồng](02-luong/README.md) | 14 luồng end-to-end L01…L14 |
 | [03 Hợp đồng](03-hop-dong/01-nguyen-tac.md) | Nguyên tắc, danh mục OpenAPI và sự kiện (sinh tự động), kiểm thử hợp đồng |

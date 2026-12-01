@@ -46,7 +46,7 @@ flowchart LR
   C09["PH-09 Riêng tư"] -->|"chính sách che, mục đích OHS"| C04
   C09 -->|"OHS"| C14
   C09 -->|"OHS"| C17["PH-17 Trợ lý AI"]
-  C11["PH-11 Quy trình"] -->|"việc đã duyệt OHS"| C04
+  C11["PH-11 Quy trình"] -.->|"việc đã duyệt, đợt 2"| C04
   C19["PH-19 Thanh toán"] -->|"ACL"| PG
   C18M["PH-18 công cụ di trú"] -->|"ACL"| CU
   C04 -->|"bản tin lỗi, Conformist"| O18
@@ -69,7 +69,7 @@ Hình chỉ vẽ quan hệ chính; ba phân hệ nền (PH-20, PH-12, PH-18) là
 | PH-02 | PH-03 | Customer–Supplier, PH-02 thượng nguồn | API đã công bố, gói, đăng ký sử dụng | PH-03 dịch thành route, consumer, plugin APISIX ([L03](../02-luong/L03-cong-bo-va-dang-ky-api.md)) |
 | PH-02 | PH-15 | OHS/PL, PH-15 Conformist | Sự kiện công bố API, phiên bản, gói | PH-15 là mô hình đọc cho nhà phát triển |
 | PH-05 | PH-04 | Customer–Supplier | Kết nối, Kamelet được duyệt | Luồng chỉ ra ngoài qua Kamelet đã duyệt (D04-01 CC-CAMEL-07) |
-| PH-11 | PH-04, PH-01 | OHS | Khởi động quy trình, sự kiện việc đã quyết | Bước người duyệt của phát hành luồng, kết nạp |
+| PH-11 | PH-04, PH-01 | OHS | Khởi động quy trình, sự kiện việc đã quyết | Chỉ từ đợt 2. MVP: PH-01 tự điều phối duyệt bằng máy trạng thái (Q01-14), PH-04 duyệt bốn mắt bằng dịch vụ duyệt của mình; xem [L02](../02-luong/L02-ket-nap-httt.md), [L06](../02-luong/L06-thiet-ke-phat-hanh-luong.md) |
 | PH-09 | PH-04, PH-14, PH-17, PH-08 | OHS, bên dùng Conformist | Chính sách che, mục đích khai thác, nhãn phân loại | Bên dùng thực thi chính sách, PH-09 không nằm trên đường dữ liệu |
 | NDXP, CSDL quốc gia | PH-14 | ACL | SOAP, REST của bên ngoài | Giả lập Microcks trong CI ([L05](../02-luong/L05-tra-cuu-csdl-quoc-gia.md)) |
 | PH-14 | PH-07, PH-03, PH-05 | Customer–Supplier | Dịch vụ quốc gia đóng gói lại | PH-07 đồng bộ danh mục quốc gia qua PH-14 ([L08](../02-luong/L08-dong-bo-danh-muc.md)) |
