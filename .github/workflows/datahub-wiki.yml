@@ -1,0 +1,23 @@
+name: datahub-wiki
+
+# Soát wiki phát triển: trang sinh còn mới, không có mã lạ, liên kết hỏng, ';' trong sequence.
+on:
+  push:
+    branches: [main]
+    paths: ['datahub-wiki/**', 'datahub-docs/03-thiet-ke/api/**', '.github/workflows/datahub-wiki.yml']
+  pull_request:
+    paths: ['datahub-wiki/**', 'datahub-docs/03-thiet-ke/api/**', '.github/workflows/datahub-wiki.yml']
+
+jobs:
+  kiem-tra-wiki:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pyyaml==6.0.2
+      - name: Trang sinh còn mới
+        run: python3 datahub-wiki/tools/sinh_wiki.py --kiem
+      - name: Mã lạ, liên kết hỏng, sơ đồ
+        run: python3 datahub-wiki/tools/kiem_tra_wiki.py
