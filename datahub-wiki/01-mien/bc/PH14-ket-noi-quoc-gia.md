@@ -9,7 +9,7 @@ cap_nhat: 2026-12-01
 
 # PH-14 · Kết nối quốc gia (bounded context `NationalGateway`)
 
-> Trang điều hướng. Nguồn sự thật: [FRS](../../../datahub-docs/02-yeu-cau/frs/D02-03-PH14-frs-ket-noi-quoc-gia.md) · [SDD](../../../datahub-docs/03-thiet-ke/sdd/D03-02-PH14-sdd-ket-noi-quoc-gia.md) · [CSDL](../../../datahub-docs/03-thiet-ke/csdl/D03-03-PH14-csdl-ket-noi-quoc-gia.md) · [API](../../../datahub-docs/03-thiet-ke/api/D03-04-PH14-api-ket-noi-quoc-gia.md) · [OpenAPI](../../../datahub-docs/03-thiet-ke/api/ph14/openapi-national.yaml) · [AsyncAPI](../../../datahub-docs/03-thiet-ke/api/ph14/asyncapi-national.yaml). Khi lệch, tài liệu gốc đúng.
+> Trang điều hướng. Nguồn sự thật: FRS (`datahub-docs/02-yeu-cau/frs/D02-03-PH14-frs-ket-noi-quoc-gia.md`) · SDD (`datahub-docs/03-thiet-ke/sdd/D03-02-PH14-sdd-ket-noi-quoc-gia.md`) · CSDL (`datahub-docs/03-thiet-ke/csdl/D03-03-PH14-csdl-ket-noi-quoc-gia.md`) · API (`datahub-docs/03-thiet-ke/api/D03-04-PH14-api-ket-noi-quoc-gia.md`) · [OpenAPI](../../03-hop-dong/ph14/openapi-national.yaml) · [AsyncAPI](../../03-hop-dong/ph14/asyncapi-national.yaml). Khi lệch, tài liệu gốc đúng.
 
 ## 1. Tóm tắt
 
@@ -241,8 +241,8 @@ Xem [bản đồ ngữ cảnh](../02-ban-do-ngu-canh.md).
 
 ## 6. Hợp đồng
 
-- OpenAPI: [`openapi-national.yaml`](../../../datahub-docs/03-thiet-ke/api/ph14/openapi-national.yaml), quản trị `/api/national/v1`, nội bộ `/internal/national/v1`, chiều vào `/inbound/v1/...`.
-- AsyncAPI: [`asyncapi-national.yaml`](../../../datahub-docs/03-thiet-ke/api/ph14/asyncapi-national.yaml), 17 sự kiện công bố, lược đồ Avro BACKWARD qua Apicurio.
+- OpenAPI: [`openapi-national.yaml`](../../03-hop-dong/ph14/openapi-national.yaml), quản trị `/api/national/v1`, nội bộ `/internal/national/v1`, chiều vào `/inbound/v1/...`.
+- AsyncAPI: [`asyncapi-national.yaml`](../../03-hop-dong/ph14/asyncapi-national.yaml), 17 sự kiện công bố, lược đồ Avro BACKWARD qua Apicurio.
 - ERR: dải `ERR-14-001…039` cho API quản trị; `ERR-14-101…133` cho đường gọi, ký, chiều vào. Lỗi trả RFC 9457 với `type = https://datahub.gov.vn/errors/ERR-14-104`; `detail` không chứa nội dung kỹ thuật của trung ương hay dữ liệu cá nhân.
 - Quy tắc riêng: thao tác ghi ra quốc gia bắt buộc `Idempotency-Key`, không đệm, không thử lại tự động khi kết quả chưa rõ (BR-14-030). Hết hạn mức trả `429` kèm `resetAt` và thông tin đệm khả dụng (ERR-14-104). Nền tảng hoặc dịch vụ tạm ngừng từ chối lượt mới trong 30 giây (BR-14-032). Địa chỉ, mã dịch vụ, cách xác thực là cấu hình theo tenant, không ghi cứng (BR-14-025). Duyệt bốn mắt bằng `approval_request` (API-14-094).
 - Mã lỗi ERR-14-004 gộp cả 409 và 412 (`If-Match` lệch); xem §9.
@@ -308,7 +308,7 @@ NDXP và các hệ quốc gia được **giả lập**, không gọi thật tron
 
 ### 7.3. Kịch bản sẵn có
 
-[`test-case/ph14/gherkin`](../../../datahub-docs/05-kiem-thu/test-case/ph14/gherkin/) có 39 tệp. Tiêu biểu: TS-14-01 nền tảng quốc gia, TS-14-06 đối chiếu danh mục dịch vụ với NDXP, TS-14-10 mục đích khai thác và ủy quyền theo mục đích, TS-14-14 hồ sơ cấp mã ĐVQHNS, đăng ký doanh nghiệp, văn bản quy phạm, TS-14-20 sự cố chữ ký như sự cố an ninh, TS-14-25 thông báo thay đổi từ quốc gia, TS-14-30 tham số theo tenant.
+[`test-case/ph14/gherkin`](../../04-kiem-thu-mien/gherkin/ph14) có 39 tệp. Tiêu biểu: TS-14-01 nền tảng quốc gia, TS-14-06 đối chiếu danh mục dịch vụ với NDXP, TS-14-10 mục đích khai thác và ủy quyền theo mục đích, TS-14-14 hồ sơ cấp mã ĐVQHNS, đăng ký doanh nghiệp, văn bản quy phạm, TS-14-20 sự cố chữ ký như sự cố an ninh, TS-14-25 thông báo thay đổi từ quốc gia, TS-14-30 tham số theo tenant.
 
 ## 8. Bắt đầu phát triển
 

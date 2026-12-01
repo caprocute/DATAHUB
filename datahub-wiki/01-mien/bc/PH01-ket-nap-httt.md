@@ -9,7 +9,7 @@ cap_nhat: 2026-12-01
 
 # PH-01 · Kết nạp hệ thống thông tin (bounded context `Onboarding`)
 
-> Trang điều hướng. Nguồn sự thật: [FRS](../../../datahub-docs/02-yeu-cau/frs/D02-03-PH01-frs-ket-nap-httt.md) · [SDD](../../../datahub-docs/03-thiet-ke/sdd/D03-02-PH01-sdd-ket-nap-httt.md) · [CSDL](../../../datahub-docs/03-thiet-ke/csdl/D03-03-PH01-csdl-ket-nap-httt.md) · [API](../../../datahub-docs/03-thiet-ke/api/D03-04-PH01-api-ket-nap-httt.md) · [OpenAPI](../../../datahub-docs/03-thiet-ke/api/ph01/openapi-onboarding.yaml) · [AsyncAPI](../../../datahub-docs/03-thiet-ke/api/ph01/asyncapi-onboarding.yaml). Khi lệch, tài liệu gốc đúng.
+> Trang điều hướng. Nguồn sự thật: FRS (`datahub-docs/02-yeu-cau/frs/D02-03-PH01-frs-ket-nap-httt.md`) · SDD (`datahub-docs/03-thiet-ke/sdd/D03-02-PH01-sdd-ket-nap-httt.md`) · CSDL (`datahub-docs/03-thiet-ke/csdl/D03-03-PH01-csdl-ket-nap-httt.md`) · API (`datahub-docs/03-thiet-ke/api/D03-04-PH01-api-ket-nap-httt.md`) · [OpenAPI](../../03-hop-dong/ph01/openapi-onboarding.yaml) · [AsyncAPI](../../03-hop-dong/ph01/asyncapi-onboarding.yaml). Khi lệch, tài liệu gốc đúng.
 
 ## 1. Tóm tắt
 
@@ -209,7 +209,7 @@ Khóa phân vùng là `systemCode`, trừ EVT-01-12 (mã kỳ) và EVT-01-14 (m�
 | EVT-01-11 | `{tenant}.connect.scope-ceiling.changed.v1` | Trần tạo, mở rộng, thu hẹp, tạm ngừng, thu hồi | `systemCode` | PH-02, PH-13 |
 | EVT-01-15 | `{tenant}.connect.emergency-action.recorded.v1` | Thao tác khẩn, xác nhận, quá hạn | `systemCode` | PH-13, TA, PO |
 
-Sáu sự kiện còn lại: EVT-01-08 (sắp hết hạn 30, 14, 7 ngày), 09 (mở bàn giao), 10 (cảnh báo bàn giao), 12 (kỳ rà soát đóng), 13 (đầu mối đổi), 14 (thiếu đầu mối kỹ thuật); xem [AsyncAPI](../../../datahub-docs/03-thiet-ke/api/ph01/asyncapi-onboarding.yaml).
+Sáu sự kiện còn lại: EVT-01-08 (sắp hết hạn 30, 14, 7 ngày), 09 (mở bàn giao), 10 (cảnh báo bàn giao), 12 (kỳ rà soát đóng), 13 (đầu mối đổi), 14 (thiếu đầu mối kỹ thuật); xem [AsyncAPI](../../03-hop-dong/ph01/asyncapi-onboarding.yaml).
 
 ### 4.4. Chính sách phản ứng
 
@@ -265,8 +265,8 @@ Xem [bản đồ ngữ cảnh](../02-ban-do-ngu-canh.md). Luồng liên quan: [L
 
 ## 6. Hợp đồng
 
-- OpenAPI: [openapi-onboarding.yaml](../../../datahub-docs/03-thiet-ke/api/ph01/openapi-onboarding.yaml); đường gốc `https://console.{tenantHost}.datahub.example.vn/api/onboarding/v1`, 88 API.
-- AsyncAPI: [asyncapi-onboarding.yaml](../../../datahub-docs/03-thiet-ke/api/ph01/asyncapi-onboarding.yaml), EVT-01-01…15, CloudEvents nhị phân, Apicurio BACKWARD.
+- OpenAPI: [openapi-onboarding.yaml](../../03-hop-dong/ph01/openapi-onboarding.yaml); đường gốc `https://console.{tenantHost}.datahub.example.vn/api/onboarding/v1`, 88 API.
+- AsyncAPI: [asyncapi-onboarding.yaml](../../03-hop-dong/ph01/asyncapi-onboarding.yaml), EVT-01-01…15, CloudEvents nhị phân, Apicurio BACKWARD.
 - Dải lỗi `ERR-01-001…054`; lỗi nền ERR-00-*.
 - Quy tắc riêng: tạo và lệnh có tác dụng phụ nhận `Idempotency-Key` (trùng thân khác trả ERR-01-051, đang xử lý ERR-01-054); sửa và đổi trạng thái bắt buộc `If-Match`; hậu tố `:{hành-động}`; phân trang `page`, `size` (API đọc bản sao dùng con trỏ); tenant lấy từ token. Chỉ một operation (API-01-040) trả bí mật, một lần, `no-store`. HTTT thành viên không gọi API này.
 
@@ -332,7 +332,7 @@ Tính năng: Vòng đời MemberSystem và định danh (mức aggregate, dữ l
 
 ### 7.3. Kịch bản sẵn có
 
-[Thư mục Gherkin PH-01](../../../datahub-docs/05-kiem-thu/test-case/ph01/gherkin/): 35 tệp `ts-01-01…35.feature` cộng `uat-tuong-duong-he-cu.feature`, 162 kịch bản. Tiêu biểu: TS-01-12 phê duyệt hoặc từ chối, TS-01-18 xoay vòng thông tin xác thực, TS-01-20 tạm ngừng và phân tích tác động, TS-01-22 thao tác khẩn của Cán bộ ATTT. SDD §12 yêu cầu thêm jqwik trên `TransitionTable`, kiểm thử canary `DH-CANARY-…` (NFR-01-009), PIT ≥ 70% ở `lifecycle`, `credential`, `handover`, `enforcement`.
+[Thư mục Gherkin PH-01](../../04-kiem-thu-mien/gherkin/ph01): 35 tệp `ts-01-01…35.feature` cộng `uat-tuong-duong-he-cu.feature`, 162 kịch bản. Tiêu biểu: TS-01-12 phê duyệt hoặc từ chối, TS-01-18 xoay vòng thông tin xác thực, TS-01-20 tạm ngừng và phân tích tác động, TS-01-22 thao tác khẩn của Cán bộ ATTT. SDD §12 yêu cầu thêm jqwik trên `TransitionTable`, kiểm thử canary `DH-CANARY-…` (NFR-01-009), PIT ≥ 70% ở `lifecycle`, `credential`, `handover`, `enforcement`.
 
 ## 8. Bắt đầu phát triển
 

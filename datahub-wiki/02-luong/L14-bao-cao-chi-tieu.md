@@ -278,9 +278,9 @@ Cổng CI-1…9 (D04-02), RG-1…5 (D05-01).
 
 ## 8. Nguồn và trang liên quan
 
-- [D02-06 mục 4.4](../../datahub-docs/02-yeu-cau/D02-06-dfd-phan-loai-du-lieu.md) DFD mức 1 báo cáo chỉ tiêu
-- [D03-02-PH16 SDD](../../datahub-docs/03-thiet-ke/sdd/D03-02-PH16-sdd-bao-cao-chi-tieu.md) mục 4.3, 4.7 đến 4.9, 4.12, 4.14, 5.1 đến 5.7
-- [D02-03-PH16 FRS](../../datahub-docs/02-yeu-cau/frs/D02-03-PH16-frs-bao-cao-chi-tieu.md); [D03-04-PH16 API](../../datahub-docs/03-thiet-ke/api/D03-04-PH16-api-bao-cao-chi-tieu.md)
+- D02-06 mục 4.4 (`datahub-docs/02-yeu-cau/D02-06-dfd-phan-loai-du-lieu.md`) DFD mức 1 báo cáo chỉ tiêu
+- D03-02-PH16 SDD (`datahub-docs/03-thiet-ke/sdd/D03-02-PH16-sdd-bao-cao-chi-tieu.md`) mục 4.3, 4.7 đến 4.9, 4.12, 4.14, 5.1 đến 5.7
+- D02-03-PH16 FRS (`datahub-docs/02-yeu-cau/frs/D02-03-PH16-frs-bao-cao-chi-tieu.md`); D03-04-PH16 API (`datahub-docs/03-thiet-ke/api/D03-04-PH16-api-bao-cao-chi-tieu.md`)
 - Trang bc: [PH-16](../01-mien/bc/PH16-bao-cao-chi-tieu.md), [PH-14](../01-mien/bc/PH14-ket-noi-quoc-gia.md), [PH-13](../01-mien/bc/PH13-giam-sat-kiem-toan.md), [PH-18](../01-mien/bc/PH18-van-hanh.md)
 - Luồng liên quan: [L08 Đồng bộ danh mục](L08-dong-bo-danh-muc.md), [L09 Dữ liệu chủ và chất lượng](L09-du-lieu-chu-va-chat-luong.md), [L10 Thanh toán, đối soát](L10-thanh-toan-doi-soat.md), [L01 Khởi tạo tenant](L01-khoi-tao-tenant.md)
 - [Bản đồ ngữ cảnh](../01-mien/02-ban-do-ngu-canh.md), [Nguyên tắc hợp đồng](../03-hop-dong/01-nguyen-tac.md), [Chiến lược kiểm thử](../04-kiem-thu-mien/01-chien-luoc.md)

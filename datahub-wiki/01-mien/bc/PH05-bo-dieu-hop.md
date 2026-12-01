@@ -9,7 +9,7 @@ cap_nhat: 2026-12-01
 
 # PH-05 · Bộ điều hợp và kết nối (bounded context `Adapter`)
 
-> Trang điều hướng. Nguồn sự thật: [FRS](../../../datahub-docs/02-yeu-cau/frs/D02-03-PH05-frs-bo-dieu-hop.md) · [SDD](../../../datahub-docs/03-thiet-ke/sdd/D03-02-PH05-sdd-bo-dieu-hop.md) · [CSDL](../../../datahub-docs/03-thiet-ke/csdl/D03-03-PH05-csdl-bo-dieu-hop.md) · [API](../../../datahub-docs/03-thiet-ke/api/D03-04-PH05-api-bo-dieu-hop.md) · [OpenAPI](../../../datahub-docs/03-thiet-ke/api/ph05/openapi-adapter.yaml) · [AsyncAPI](../../../datahub-docs/03-thiet-ke/api/ph05/asyncapi-adapter.yaml). Khi lệch, tài liệu gốc đúng.
+> Trang điều hướng. Nguồn sự thật: FRS (`datahub-docs/02-yeu-cau/frs/D02-03-PH05-frs-bo-dieu-hop.md`) · SDD (`datahub-docs/03-thiet-ke/sdd/D03-02-PH05-sdd-bo-dieu-hop.md`) · CSDL (`datahub-docs/03-thiet-ke/csdl/D03-03-PH05-csdl-bo-dieu-hop.md`) · API (`datahub-docs/03-thiet-ke/api/D03-04-PH05-api-bo-dieu-hop.md`) · [OpenAPI](../../03-hop-dong/ph05/openapi-adapter.yaml) · [AsyncAPI](../../03-hop-dong/ph05/asyncapi-adapter.yaml). Khi lệch, tài liệu gốc đúng.
 
 ## 1. Tóm tắt
 
@@ -246,8 +246,8 @@ Xem [bản đồ ngữ cảnh](../02-ban-do-ngu-canh.md). Luồng: [L06 Thiết 
 
 ## 6. Hợp đồng
 
-- OpenAPI: [openapi-adapter.yaml](../../../datahub-docs/03-thiet-ke/api/ph05/openapi-adapter.yaml), đường gốc `https://console.{tenantHost}.datahub.example.vn/api/adapter/v1`; API `/internal` (như API-05-031) bằng token dịch vụ.
-- AsyncAPI: [asyncapi-adapter.yaml](../../../datahub-docs/03-thiet-ke/api/ph05/asyncapi-adapter.yaml), EVT-05-01…15 cùng hai topic thăm dò.
+- OpenAPI: [openapi-adapter.yaml](../../03-hop-dong/ph05/openapi-adapter.yaml), đường gốc `https://console.{tenantHost}.datahub.example.vn/api/adapter/v1`; API `/internal` (như API-05-031) bằng token dịch vụ.
+- AsyncAPI: [asyncapi-adapter.yaml](../../03-hop-dong/ph05/asyncapi-adapter.yaml), EVT-05-01…15 cùng hai topic thăm dò.
 - Dải lỗi: control plane `ERR-05-001…040`; runtime `ERR-05-101…120` (không có mã HTTP, như ERR-05-102 hệ đích từ chối xác thực, ERR-05-116 CDC dừng do lược đồ phá vỡ).
 - Quy tắc riêng: lệnh tạo nhận `Idempotency-Key` (ERR-05-039); sửa dùng `If-Match` (ERR-05-007); ghi bí mật chỉ qua `PUT …/secret`, không API nào trả bí mật; xác minh tham chiếu bằng API nội bộ; đối tượng `COMMON` chỉ PA ghi (ERR-05-040); đóng băng PROD thì ERR-05-031 (423).
 
@@ -310,7 +310,7 @@ Tính năng: Vòng đời Connection, AdapterVersion, FlowDbAccount (mức aggre
 
 ### 7.3. Kịch bản sẵn có
 
-[Thư mục Gherkin PH-05](../../../datahub-docs/05-kiem-thu/test-case/ph05/gherkin/): 37 tệp (36 TS `ts-05-01…36` và một tệp nghiệm thu tương đương Bus tích hợp, Productivity Tooling), 165 kịch bản. Tiêu biểu: TS-05-04 bật môi trường và duyệt PROD, TS-05-05 xoay vòng bí mật, TS-05-11 và TS-05-12 tài khoản CSDL chỉ đọc và quyền ghi, TS-05-25 và TS-05-26 CDC, TS-05-29 runtime phân giải kết nối, TS-05-31 không lộ bí mật, TS-05-32 cách ly tenant.
+[Thư mục Gherkin PH-05](../../04-kiem-thu-mien/gherkin/ph05): 37 tệp (36 TS `ts-05-01…36` và một tệp nghiệm thu tương đương Bus tích hợp, Productivity Tooling), 165 kịch bản. Tiêu biểu: TS-05-04 bật môi trường và duyệt PROD, TS-05-05 xoay vòng bí mật, TS-05-11 và TS-05-12 tài khoản CSDL chỉ đọc và quyền ghi, TS-05-25 và TS-05-26 CDC, TS-05-29 runtime phân giải kết nối, TS-05-31 không lộ bí mật, TS-05-32 cách ly tenant.
 
 ## 8. Bắt đầu phát triển
 

@@ -8,7 +8,7 @@ cap_nhat: 2026-12-01
 
 # L04 · Tra cứu đồng bộ giữa hai HTTT qua cổng
 
-> Trang điều hướng. Nguồn sự thật: [D02-06 §6.1](../../datahub-docs/02-yeu-cau/D02-06-dfd-phan-loai-du-lieu.md), [SAD §7.4.1](../../datahub-docs/03-thiet-ke/D03-01-sad.md), [SDD PH-03](../../datahub-docs/03-thiet-ke/sdd/D03-02-PH03-sdd-cong-api.md). Khi lệch, tài liệu gốc đúng.
+> Trang điều hướng. Nguồn sự thật: D02-06 §6.1 (`datahub-docs/02-yeu-cau/D02-06-dfd-phan-loai-du-lieu.md`), SAD §7.4.1 (`datahub-docs/03-thiet-ke/D03-01-sad.md`), SDD PH-03 (`datahub-docs/03-thiet-ke/sdd/D03-02-PH03-sdd-cong-api.md`). Khi lệch, tài liệu gốc đúng.
 
 ## 1. Mục tiêu và phạm vi
 
@@ -172,13 +172,13 @@ Tính năng: Tra cứu đồng bộ giữa hai HTTT qua cổng
 | PH-03 ↔ PH-02 | Cấu hình công bố (xem L03) | Pact | PH-02 |
 | Sự kiện an ninh, ngưỡng | `ph03/asyncapi-gateway.yaml` EVT-03-07, EVT-03-09, EVT-03-12 | Apicurio BACKWARD | PH-03 |
 
-Kiểm thử miền: TC-03-030 (token tenant khác), TC-03-042 và TC-03-043 (hạn mức theo HTTT), TC-03-047 (hạn mức tenant và cách ly) trong [D05-02-PH03](../../datahub-docs/05-kiem-thu/test-case/D05-02-PH03-test-case.md). Kiểm tải và kiểm tổng hợp theo kế hoạch hiệu năng của PH-03.
+Kiểm thử miền: TC-03-030 (token tenant khác), TC-03-042 và TC-03-043 (hạn mức theo HTTT), TC-03-047 (hạn mức tenant và cách ly) trong D05-02-PH03 (`datahub-docs/05-kiem-thu/test-case/D05-02-PH03-test-case.md`). Kiểm tải và kiểm tổng hợp theo kế hoạch hiệu năng của PH-03.
 
 ## 8. Nguồn và trang liên quan
 
-- [D02-06 §6.1](../../datahub-docs/02-yeu-cau/D02-06-dfd-phan-loai-du-lieu.md); [SAD §7.4.1](../../datahub-docs/03-thiet-ke/D03-01-sad.md)
-- [SDD PH-03](../../datahub-docs/03-thiet-ke/sdd/D03-02-PH03-sdd-cong-api.md): bảng thứ tự plugin, `dh-auth` 12 bước, §5.1 đến §5.3, §5.11
-- [SDD PH-09](../../datahub-docs/03-thiet-ke/sdd/D03-02-PH09-sdd-quyen-rieng-tu.md): §5.1 quyết định mục đích, §5.2 áp che; [SDD PH-04](../../datahub-docs/03-thiet-ke/sdd/D03-02-PH04-sdd-tich-hop.md) §4.6 khung chín chặng
+- D02-06 §6.1 (`datahub-docs/02-yeu-cau/D02-06-dfd-phan-loai-du-lieu.md`); SAD §7.4.1 (`datahub-docs/03-thiet-ke/D03-01-sad.md`)
+- SDD PH-03 (`datahub-docs/03-thiet-ke/sdd/D03-02-PH03-sdd-cong-api.md`): bảng thứ tự plugin, `dh-auth` 12 bước, §5.1 đến §5.3, §5.11
+- SDD PH-09 (`datahub-docs/03-thiet-ke/sdd/D03-02-PH09-sdd-quyen-rieng-tu.md`): §5.1 quyết định mục đích, §5.2 áp che; SDD PH-04 (`datahub-docs/03-thiet-ke/sdd/D03-02-PH04-sdd-tich-hop.md`) §4.6 khung chín chặng
 - Trang bc: [PH-03](../01-mien/bc/PH03-cong-api.md), [PH-12](../01-mien/bc/PH12-dinh-danh-phan-quyen.md), [PH-09](../01-mien/bc/PH09-quyen-rieng-tu.md), [PH-04](../01-mien/bc/PH04-tich-hop.md), [PH-13](../01-mien/bc/PH13-giam-sat-kiem-toan.md)
 - Luồng liên quan: [L03](L03-cong-bo-va-dang-ky-api.md) (cấp quyền), [L05 Tra cứu CSDL quốc gia](L05-tra-cuu-csdl-quoc-gia.md) (backend là adapter PH-14), [L11](L11-xu-ly-ban-tin-loi.md) (DLQ)
 

@@ -9,7 +9,7 @@ cap_nhat: 2026-12-01
 
 # PH-07 · Danh mục dùng chung (bounded context `ReferenceData`)
 
-> Trang điều hướng. Nguồn sự thật: [FRS](../../../datahub-docs/02-yeu-cau/frs/D02-03-PH07-frs-danh-muc.md) · [SDD](../../../datahub-docs/03-thiet-ke/sdd/D03-02-PH07-sdd-danh-muc.md) · [CSDL](../../../datahub-docs/03-thiet-ke/csdl/D03-03-PH07-csdl-danh-muc.md) · [API](../../../datahub-docs/03-thiet-ke/api/D03-04-PH07-api-danh-muc.md) · [OpenAPI](../../../datahub-docs/03-thiet-ke/api/ph07/openapi-rdm.yaml) · [AsyncAPI](../../../datahub-docs/03-thiet-ke/api/ph07/asyncapi-rdm.yaml). Khi lệch, tài liệu gốc đúng.
+> Trang điều hướng. Nguồn sự thật: FRS (`datahub-docs/02-yeu-cau/frs/D02-03-PH07-frs-danh-muc.md`) · SDD (`datahub-docs/03-thiet-ke/sdd/D03-02-PH07-sdd-danh-muc.md`) · CSDL (`datahub-docs/03-thiet-ke/csdl/D03-03-PH07-csdl-danh-muc.md`) · API (`datahub-docs/03-thiet-ke/api/D03-04-PH07-api-danh-muc.md`) · [OpenAPI](../../03-hop-dong/ph07/openapi-rdm.yaml) · [AsyncAPI](../../03-hop-dong/ph07/asyncapi-rdm.yaml). Khi lệch, tài liệu gốc đúng.
 
 ## 1. Tóm tắt
 
@@ -229,8 +229,8 @@ Xem [bản đồ ngữ cảnh](../02-ban-do-ngu-canh.md). PH-07 là thượng ng
 
 ## 6. Hợp đồng
 
-- OpenAPI: [`ph07/openapi-rdm.yaml`](../../../datahub-docs/03-thiet-ke/api/ph07/openapi-rdm.yaml); gốc `/api/rdm/v1` và `/api/platform/rdm/v1` (chỉ PH-20).
-- AsyncAPI: [`ph07/asyncapi-rdm.yaml`](../../../datahub-docs/03-thiet-ke/api/ph07/asyncapi-rdm.yaml), 10 kênh. HTTT ngoài cụm đăng ký qua PH-10, không nối thẳng Kafka.
+- OpenAPI: [`ph07/openapi-rdm.yaml`](../../03-hop-dong/ph07/openapi-rdm.yaml); gốc `/api/rdm/v1` và `/api/platform/rdm/v1` (chỉ PH-20).
+- AsyncAPI: [`ph07/asyncapi-rdm.yaml`](../../03-hop-dong/ph07/asyncapi-rdm.yaml), 10 kênh. HTTT ngoài cụm đăng ký qua PH-10, không nối thẳng Kafka.
 - Dải lỗi ERR-07-001…048 (RFC 9457, `code` `ERR-07-nnn`, `type` `https://datahub.gov.vn/problems/rdm/{slug}`).
 - Quy tắc riêng: lệnh tạo trả `201` kèm `Location`, `ETag`, nhận `Idempotency-Key` (gửi lại cùng thân trả `Idempotent-Replayed: true`, khác thân ERR-07-022); sửa và xóa bắt buộc `If-Match` (thiếu ERR-07-040, lệch ERR-07-018); hành động hậu tố `:{hành-động}`; thân có trường lạ trả 422 ERR-07-009 (chống gán hàng loạt); tenant khác luôn 404, danh mục `COMMON` mà tỉnh sửa trả 403 ERR-07-003.
 - Phân quyền: PERM-07-read, create, update, submit, publish, export (D02-08); `publish` tách khỏi `submit` để giữ bốn mắt.
@@ -294,7 +294,7 @@ Lát cắt mẫu đã có kịch bản chạy được cho nhóm danh mục (m�
 
 ### 7.3. Kịch bản sẵn có
 
-[`05-kiem-thu/test-case/ph07/gherkin/`](../../../datahub-docs/05-kiem-thu/test-case/ph07/gherkin/): 29 tệp TS-07-01…29 và một tệp nghiệm thu tương đương hệ Aita. Tiêu biểu: TS-07-02 (nhóm danh mục, đã viết lại thành chạy được ở lát cắt), TS-07-07 (trình, duyệt, phát hành), TS-07-08 (nhập tệp), TS-07-15 (đồng bộ quốc gia), TS-07-17 (ĐVHC), TS-07-19 (rò rỉ chéo tenant), TS-07-25 (bộ đệm, ảnh chụp, chịu lỗi). Chú ý: tệp nguồn có bước văn xuôi, chưa chạy trực tiếp được (xem SS-07-quyết định ở mục 8).
+[`05-kiem-thu/test-case/ph07/gherkin/`](../../04-kiem-thu-mien/gherkin/ph07): 29 tệp TS-07-01…29 và một tệp nghiệm thu tương đương hệ Aita. Tiêu biểu: TS-07-02 (nhóm danh mục, đã viết lại thành chạy được ở lát cắt), TS-07-07 (trình, duyệt, phát hành), TS-07-08 (nhập tệp), TS-07-15 (đồng bộ quốc gia), TS-07-17 (ĐVHC), TS-07-19 (rò rỉ chéo tenant), TS-07-25 (bộ đệm, ảnh chụp, chịu lỗi). Chú ý: tệp nguồn có bước văn xuôi, chưa chạy trực tiếp được (xem SS-07-quyết định ở mục 8).
 
 ## 8. Bắt đầu phát triển
 
@@ -319,7 +319,7 @@ PH-07 là phân hệ **đã có lát cắt mã mẫu** F-07-010 (quản lý nhó
 
 ADR liên quan: ADR-001, 003, 004, 006, 008, 013 (nền); ADR-050 (jsonb thuộc tính động), 051 (phiên bản ảnh chụp bất biến), 052 (COMMON và HYBRID), 053 (bộ đệm hai tầng), 054 (DSL), 055 (ĐVHC kế thừa), 056 (nhập tệp hai pha), 057 (đồng bộ qua PH-14), 058 (máy trạng thái duyệt nội bộ).
 
-Task đầu tiên (D04-03): TK-SPEC-07-001 (gói đặc tả), TK-SPEC-07-002 (khóa hợp đồng), TK-SPEC-07-003 (DDL và Liquibase), TK-DB-07-001 (khung schema, RLS phiên), TK-DB-07-002 (bảng `catalog_group`, `catalog`, `catalog_version`, `attribute_def`, `catalog_item`), TK-SEC-07-001 (chính sách PERM-07-*). Lane khác theo [danh sách task](../../../datahub-docs/04-lap-trinh/D04-03-01-danh-sach-task.md) (`grep "TK-BE-07-"`). Cổng: G1 đặc tả, G2 đến G4 (`mvn verify`, `npm run check`, E2E), G5 bảo mật (`datahub/tools/cong.sh PH07`); cổng CI-1…9 của D04-02 áp dụng khi lên CI.
+Task đầu tiên (D04-03): TK-SPEC-07-001 (gói đặc tả), TK-SPEC-07-002 (khóa hợp đồng), TK-SPEC-07-003 (DDL và Liquibase), TK-DB-07-001 (khung schema, RLS phiên), TK-DB-07-002 (bảng `catalog_group`, `catalog`, `catalog_version`, `attribute_def`, `catalog_item`), TK-SEC-07-001 (chính sách PERM-07-*). Lane khác theo danh sách task (`datahub-docs/04-lap-trinh/D04-03-01-danh-sach-task.md`) (`grep "TK-BE-07-"`). Cổng: G1 đặc tả, G2 đến G4 (`mvn verify`, `npm run check`, E2E), G5 bảo mật (`datahub/tools/cong.sh PH07`); cổng CI-1…9 của D04-02 áp dụng khi lên CI.
 
 ## 9. Giả định và điểm cần đồng bộ
 

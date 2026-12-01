@@ -266,9 +266,9 @@ Cổng CI-1…9 (D04-02), RG-1…5 (D05-01). Kiểm thử đồng hồ (72 giờ
 
 ## 8. Nguồn và trang liên quan
 
-- [D02-06](../../datahub-docs/02-yeu-cau/D02-06-dfd-phan-loai-du-lieu.md) §2.2 căn cứ pháp lý, §2.4 quy tắc nhóm CN1, CN2, §4.4 miền Dữ liệu dùng chung
-- [D03-02-PH09 SDD](../../datahub-docs/03-thiet-ke/sdd/D03-02-PH09-sdd-quyen-rieng-tu.md) §4.10, §4.11, §4.14, §5.3, §5.8, §5.9
-- [D02-03-PH09 FRS](../../datahub-docs/02-yeu-cau/frs/D02-03-PH09-frs-quyen-rieng-tu.md), [D02-03-PH06 FRS](../../datahub-docs/02-yeu-cau/frs/D02-03-PH06-frs-du-lieu-chu.md) FR-06-058, [D02-08 ma trận phân quyền](../../datahub-docs/02-yeu-cau/D02-08-ma-tran-phan-quyen.md)
+- D02-06 (`datahub-docs/02-yeu-cau/D02-06-dfd-phan-loai-du-lieu.md`) §2.2 căn cứ pháp lý, §2.4 quy tắc nhóm CN1, CN2, §4.4 miền Dữ liệu dùng chung
+- D03-02-PH09 SDD (`datahub-docs/03-thiet-ke/sdd/D03-02-PH09-sdd-quyen-rieng-tu.md`) §4.10, §4.11, §4.14, §5.3, §5.8, §5.9
+- D02-03-PH09 FRS (`datahub-docs/02-yeu-cau/frs/D02-03-PH09-frs-quyen-rieng-tu.md`), D02-03-PH06 FRS (`datahub-docs/02-yeu-cau/frs/D02-03-PH06-frs-du-lieu-chu.md`) FR-06-058, D02-08 ma trận phân quyền (`datahub-docs/02-yeu-cau/D02-08-ma-tran-phan-quyen.md`)
 - Trang bc: [PH-09](../01-mien/bc/PH09-quyen-rieng-tu.md), [PH-06](../01-mien/bc/PH06-du-lieu-chu.md), [PH-14](../01-mien/bc/PH14-ket-noi-quoc-gia.md), [PH-13](../01-mien/bc/PH13-giam-sat-kiem-toan.md), [PH-19](../01-mien/bc/PH19-thanh-toan.md), [PH-18](../01-mien/bc/PH18-van-hanh.md)
 - Luồng liên quan: [L05 Tra cứu CSDL quốc gia](L05-tra-cuu-csdl-quoc-gia.md), [L09 Dữ liệu chủ và chất lượng](L09-du-lieu-chu-va-chat-luong.md), [L10 Thanh toán, đối soát](L10-thanh-toan-doi-soat.md), [L11 Xử lý bản tin lỗi](L11-xu-ly-ban-tin-loi.md)
 - [Bản đồ ngữ cảnh](../01-mien/02-ban-do-ngu-canh.md), [Nguyên tắc hợp đồng](../03-hop-dong/01-nguyen-tac.md), [Chiến lược kiểm thử](../04-kiem-thu-mien/01-chien-luoc.md)

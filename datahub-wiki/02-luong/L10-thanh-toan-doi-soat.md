@@ -246,9 +246,9 @@ Cổng CI-1…9 (D04-02), RG-1…5 (D05-01). Kiểm thử hợp đồng trên Pa
 
 ## 8. Nguồn và trang liên quan
 
-- [D02-06 §6.5](../../datahub-docs/02-yeu-cau/D02-06-dfd-phan-loai-du-lieu.md) DFD mức 2 thanh toán và đối soát; §2.4 quy tắc nhóm TC
-- [D03-02-PH19 SDD](../../datahub-docs/03-thiet-ke/sdd/D03-02-PH19-sdd-thanh-toan.md) §5, §6, §10, §11, §12, §14
-- [D02-03-PH19 FRS](../../datahub-docs/02-yeu-cau/frs/D02-03-PH19-frs-thanh-toan.md), [D03-04-PH19 API](../../datahub-docs/03-thiet-ke/api/D03-04-PH19-api-thanh-toan.md)
+- D02-06 §6.5 (`datahub-docs/02-yeu-cau/D02-06-dfd-phan-loai-du-lieu.md`) DFD mức 2 thanh toán và đối soát; §2.4 quy tắc nhóm TC
+- D03-02-PH19 SDD (`datahub-docs/03-thiet-ke/sdd/D03-02-PH19-sdd-thanh-toan.md`) §5, §6, §10, §11, §12, §14
+- D02-03-PH19 FRS (`datahub-docs/02-yeu-cau/frs/D02-03-PH19-frs-thanh-toan.md`), D03-04-PH19 API (`datahub-docs/03-thiet-ke/api/D03-04-PH19-api-thanh-toan.md`)
 - Trang bc: [PH-19](../01-mien/bc/PH19-thanh-toan.md), [PH-03](../01-mien/bc/PH03-cong-api.md), [PH-13](../01-mien/bc/PH13-giam-sat-kiem-toan.md), [PH-16](../01-mien/bc/PH16-bao-cao-chi-tieu.md), [PH-12](../01-mien/bc/PH12-dinh-danh-phan-quyen.md)
 - Luồng liên quan: [L11 Xử lý bản tin lỗi](L11-xu-ly-ban-tin-loi.md), [L13 Di trú hệ cũ](L13-di-tru-he-cu.md), [L14 Báo cáo chỉ tiêu](L14-bao-cao-chi-tieu.md)
 - [Bản đồ ngữ cảnh](../01-mien/02-ban-do-ngu-canh.md), [Nguyên tắc hợp đồng](../03-hop-dong/01-nguyen-tac.md), [Chiến lược kiểm thử](../04-kiem-thu-mien/01-chien-luoc.md)

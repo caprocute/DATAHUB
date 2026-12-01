@@ -9,7 +9,7 @@ cap_nhat: 2026-12-01
 
 # PH-10 · Sự kiện (bounded context `EventGovernance`)
 
-> Trang điều hướng. Nguồn sự thật: [FRS](../../../datahub-docs/02-yeu-cau/frs/D02-03-PH10-frs-su-kien.md) · [SDD](../../../datahub-docs/03-thiet-ke/sdd/D03-02-PH10-sdd-su-kien.md) · [CSDL](../../../datahub-docs/03-thiet-ke/csdl/D03-03-PH10-csdl-su-kien.md) · [API](../../../datahub-docs/03-thiet-ke/api/D03-04-PH10-api-su-kien.md) · [OpenAPI](../../../datahub-docs/03-thiet-ke/api/ph10/openapi-event.yaml) · [AsyncAPI](../../../datahub-docs/03-thiet-ke/api/ph10/asyncapi-event.yaml). Khi lệch, tài liệu gốc đúng.
+> Trang điều hướng. Nguồn sự thật: FRS (`datahub-docs/02-yeu-cau/frs/D02-03-PH10-frs-su-kien.md`) · SDD (`datahub-docs/03-thiet-ke/sdd/D03-02-PH10-sdd-su-kien.md`) · CSDL (`datahub-docs/03-thiet-ke/csdl/D03-03-PH10-csdl-su-kien.md`) · API (`datahub-docs/03-thiet-ke/api/D03-04-PH10-api-su-kien.md`) · [OpenAPI](../../03-hop-dong/ph10/openapi-event.yaml) · [AsyncAPI](../../03-hop-dong/ph10/asyncapi-event.yaml). Khi lệch, tài liệu gốc đúng.
 
 ## 1. Tóm tắt
 
@@ -265,8 +265,8 @@ Xem [bản đồ ngữ cảnh](../02-ban-do-ngu-canh.md).
 
 ## 6. Hợp đồng
 
-- OpenAPI: [`ph10/openapi-event.yaml`](../../../datahub-docs/03-thiet-ke/api/ph10/openapi-event.yaml); gốc `/api/event/v1`, trong cụm `dh-integration.dh-control.svc:8080`. Cổng sự kiện của data plane đứng sau APISIX và định tuyến theo tiền tố `topicName` hoặc `subscriptionCode`.
-- AsyncAPI: [`ph10/asyncapi-event.yaml`](../../../datahub-docs/03-thiet-ke/api/ph10/asyncapi-event.yaml), 16 kênh sự kiện, listener `internal` (mTLS, ACL tiền tố tenant) và `external` (khi bật `10.external-kafka.enabled`, SASL OAUTHBEARER hoặc mTLS), kênh webhook giả lập cho HTTT.
+- OpenAPI: [`ph10/openapi-event.yaml`](../../03-hop-dong/ph10/openapi-event.yaml); gốc `/api/event/v1`, trong cụm `dh-integration.dh-control.svc:8080`. Cổng sự kiện của data plane đứng sau APISIX và định tuyến theo tiền tố `topicName` hoặc `subscriptionCode`.
+- AsyncAPI: [`ph10/asyncapi-event.yaml`](../../03-hop-dong/ph10/asyncapi-event.yaml), 16 kênh sự kiện, listener `internal` (mTLS, ACL tiền tố tenant) và `external` (khi bật `10.external-kafka.enabled`, SASL OAUTHBEARER hoặc mTLS), kênh webhook giả lập cho HTTT.
 - Dải lỗi: ERR-10-001…054 (control plane), ERR-10-101…121 (data plane; ERR-10-111…119 chỉ ghi ở lượt lỗi, DLQ).
 - Quy tắc riêng: lệnh tạo nhận `Idempotency-Key` (khác thân trả ERR-10-037); lệnh sửa dùng `If-Match`, lệch trả `412` ERR-10-007; bí mật ký (API-10-054, 100, 120) bắt buộc tiêu đề `Cache-Control` không lưu đệm (BR-10-027); webhook ký HMAC-SHA256 kèm `Webhook-Id` để bên nhận chống trùng (BR-10-009, ADR-044); phát sự kiện qua API và kéo có giới hạn hạn mức (ERR-10-107); phân quyền PERM-10-* (ví dụ `PERM-10-operate`).
 
@@ -335,7 +335,7 @@ Tính năng: Quản trị topic, lược đồ và quan hệ phát, nhận
 
 ### 7.3. Kịch bản sẵn có
 
-[`05-kiem-thu/test-case/ph10/gherkin/`](../../../datahub-docs/05-kiem-thu/test-case/ph10/gherkin/): 35 tệp TS-10-01…35 và một tệp nghiệm thu người dùng. Tiêu biểu: TS-10-01 (dự án), TS-10-04 (đổi cấu hình topic đang hoạt động), TS-10-07 (tương thích lược đồ Apicurio và topic `.v{n+1}`), TS-10-10 (publication: duyệt, scope, ACL), TS-10-13 (subscription, xác minh endpoint), TS-10-19 (giao nhận nội bộ và hợp đồng PH-04), TS-10-22 (độ trễ tiêu thụ), TS-10-25 (hợp đồng PH-05, CDC tự duyệt), TS-10-28 (di trú Pulsar), TS-10-34 (chịu lỗi, hỗn loạn).
+[`05-kiem-thu/test-case/ph10/gherkin/`](../../04-kiem-thu-mien/gherkin/ph10): 35 tệp TS-10-01…35 và một tệp nghiệm thu người dùng. Tiêu biểu: TS-10-01 (dự án), TS-10-04 (đổi cấu hình topic đang hoạt động), TS-10-07 (tương thích lược đồ Apicurio và topic `.v{n+1}`), TS-10-10 (publication: duyệt, scope, ACL), TS-10-13 (subscription, xác minh endpoint), TS-10-19 (giao nhận nội bộ và hợp đồng PH-04), TS-10-22 (độ trễ tiêu thụ), TS-10-25 (hợp đồng PH-05, CDC tự duyệt), TS-10-28 (di trú Pulsar), TS-10-34 (chịu lỗi, hỗn loạn).
 
 ## 8. Bắt đầu phát triển
 

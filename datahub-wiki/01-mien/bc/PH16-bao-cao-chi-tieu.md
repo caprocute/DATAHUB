@@ -9,7 +9,7 @@ cap_nhat: 2026-12-01
 
 # PH-16 · Báo cáo chỉ tiêu và sổ kiến trúc (bounded context `KpiReporting`)
 
-> Trang điều hướng. Nguồn sự thật: [FRS](../../../datahub-docs/02-yeu-cau/frs/D02-03-PH16-frs-bao-cao-chi-tieu.md) · [SDD](../../../datahub-docs/03-thiet-ke/sdd/D03-02-PH16-sdd-bao-cao-chi-tieu.md) · [CSDL](../../../datahub-docs/03-thiet-ke/csdl/D03-03-PH16-csdl-bao-cao-chi-tieu.md) · [API](../../../datahub-docs/03-thiet-ke/api/D03-04-PH16-api-bao-cao-chi-tieu.md) · [OpenAPI](../../../datahub-docs/03-thiet-ke/api/ph16/openapi-kpi.yaml) · [AsyncAPI](../../../datahub-docs/03-thiet-ke/api/ph16/asyncapi-kpi.yaml). Khi lệch, tài liệu gốc đúng.
+> Trang điều hướng. Nguồn sự thật: FRS (`datahub-docs/02-yeu-cau/frs/D02-03-PH16-frs-bao-cao-chi-tieu.md`) · SDD (`datahub-docs/03-thiet-ke/sdd/D03-02-PH16-sdd-bao-cao-chi-tieu.md`) · CSDL (`datahub-docs/03-thiet-ke/csdl/D03-03-PH16-csdl-bao-cao-chi-tieu.md`) · API (`datahub-docs/03-thiet-ke/api/D03-04-PH16-api-bao-cao-chi-tieu.md`) · [OpenAPI](../../03-hop-dong/ph16/openapi-kpi.yaml) · [AsyncAPI](../../03-hop-dong/ph16/asyncapi-kpi.yaml). Khi lệch, tài liệu gốc đúng.
 
 ## 1. Tóm tắt
 
@@ -227,8 +227,8 @@ Xem [bản đồ ngữ cảnh](../02-ban-do-ngu-canh.md).
 
 ## 6. Hợp đồng
 
-- OpenAPI: [`openapi-kpi.yaml`](../../../datahub-docs/03-thiet-ke/api/ph16/openapi-kpi.yaml); máy chủ `https://console.{tenantHost}.datahub.example.vn/api/kpi/v1`, `https://api.{tenantHost}.datahub.example.vn/api/kpi/v1` và nội bộ `http://dh-platform.dh-platform.svc:8080/api/kpi/v1`.
-- AsyncAPI: [`asyncapi-kpi.yaml`](../../../datahub-docs/03-thiet-ke/api/ph16/asyncapi-kpi.yaml), 14 kênh EVT-16-01…14.
+- OpenAPI: [`openapi-kpi.yaml`](../../03-hop-dong/ph16/openapi-kpi.yaml); máy chủ `https://console.{tenantHost}.datahub.example.vn/api/kpi/v1`, `https://api.{tenantHost}.datahub.example.vn/api/kpi/v1` và nội bộ `http://dh-platform.dh-platform.svc:8080/api/kpi/v1`.
+- AsyncAPI: [`asyncapi-kpi.yaml`](../../03-hop-dong/ph16/asyncapi-kpi.yaml), 14 kênh EVT-16-01…14.
 - Dải lỗi: ERR-16-001…061 (FRS) và ERR-16-101…114 (runtime: 101 đến 105 tiếp nhận, 106 hết lượt gọi API chỉ số, 107 nguồn lặng, 109 công thức quá giới hạn, 110 quá thời gian tổng hợp, 113 dựng PDF, 114 lưu WORM).
 - Scope máy: `kpi.ingest`, `kpi.read`, `arch.register`. API đẩy `POST /ingest/observations` trả `202` khi nhận hết, `207` khi có phần tử lỗi; cùng `idempotencyRef` khác giá trị trả ERR-16-103. Phân trang con trỏ cho danh sách; lọc sai trả ERR-16-057.
 - Bốn mắt, tham số `16.*` (24 khóa) và cờ `16.national.enabled` (mặc định tắt) quyết định ứng xử; chỉnh ở FR-16-055.
@@ -291,7 +291,7 @@ Tính năng: Aggregate Report và ReportingPeriod của PH-16
 
 ### 7.3. Kịch bản sẵn có
 
-Thư mục [`gherkin`](../../../datahub-docs/05-kiem-thu/test-case/ph16/gherkin/): 36 tệp `ts-16-01…36.feature` và `uat-bao-cao-chi-tieu.feature`. Tiêu biểu: TS-16-14 (gửi duyệt và duyệt báo cáo bốn mắt, gồm TC-16-058 và TC-16-059). Bộ ca tổng hợp ở [D05-02-PH16](../../../datahub-docs/05-kiem-thu/test-case/ph16/D05-02-PH16-test-case.xlsx).
+Thư mục [`gherkin`](../../04-kiem-thu-mien/gherkin/ph16): 36 tệp `ts-16-01…36.feature` và `uat-bao-cao-chi-tieu.feature`. Tiêu biểu: TS-16-14 (gửi duyệt và duyệt báo cáo bốn mắt, gồm TC-16-058 và TC-16-059). Bộ ca tổng hợp ở D05-02-PH16 (`datahub-docs/05-kiem-thu/test-case/ph16/D05-02-PH16-test-case.xlsx`).
 
 ## 8. Bắt đầu phát triển
 

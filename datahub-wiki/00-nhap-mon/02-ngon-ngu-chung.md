@@ -1,6 +1,6 @@
 # Ngôn ngữ chung toàn hệ
 
-Trang này gom các thuật ngữ **đi qua ranh giới phân hệ**: một từ mà hai đội trở lên cùng dùng, nên phải hiểu giống nhau. Thuật ngữ chỉ có nghĩa trong một phân hệ nằm ở mục 2 của trang bounded context tương ứng. Định nghĩa chính thức ở [D00-01 Thuật ngữ và quy ước](../../datahub-docs/00-chung/D00-01-thuat-ngu-quy-uoc.md) và [D02-07 Từ điển dữ liệu](../../datahub-docs/02-yeu-cau/D02-07-tu-dien-du-lieu.md); khi lệch, hai tài liệu đó đúng.
+Trang này gom các thuật ngữ **đi qua ranh giới phân hệ**: một từ mà hai đội trở lên cùng dùng, nên phải hiểu giống nhau. Thuật ngữ chỉ có nghĩa trong một phân hệ nằm ở mục 2 của trang bounded context tương ứng. Định nghĩa chính thức ở D00-01 Thuật ngữ và quy ước (`datahub-docs/00-chung/D00-01-thuat-ngu-quy-uoc.md`) và D02-07 Từ điển dữ liệu (`datahub-docs/02-yeu-cau/D02-07-tu-dien-du-lieu.md`); khi lệch, hai tài liệu đó đúng.
 
 ## 1. Nguyên tắc đặt tên
 
