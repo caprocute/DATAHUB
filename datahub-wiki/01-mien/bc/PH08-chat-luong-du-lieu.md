@@ -9,7 +9,7 @@ cap_nhat: 2026-12-01
 
 # PH-08 · Chất lượng dữ liệu (bounded context `DataQuality`)
 
-> Trang điều hướng. Nguồn sự thật: [FRS](../../../datahub-docs/02-yeu-cau/frs/D02-03-PH08-frs-chat-luong-du-lieu.md) · [SDD](../../../datahub-docs/03-thiet-ke/sdd/D03-02-PH08-sdd-chat-luong-du-lieu.md) · [CSDL](../../../datahub-docs/03-thiet-ke/csdl/D03-03-PH08-csdl-chat-luong-du-lieu.md) · [API](../../../datahub-docs/03-thiet-ke/api/D03-04-PH08-api-chat-luong-du-lieu.md) · [OpenAPI](../../../datahub-docs/03-thiet-ke/api/ph08/openapi-dq.yaml) · [AsyncAPI](../../../datahub-docs/03-thiet-ke/api/ph08/asyncapi-dq.yaml). Khi lệch, tài liệu gốc đúng.
+> Trang điều hướng. Nguồn sự thật: [FRS](../../tai-lieu-goc/02-yeu-cau/frs/D02-03-PH08-frs-chat-luong-du-lieu.md) · [SDD](../../tai-lieu-goc/03-thiet-ke/sdd/D03-02-PH08-sdd-chat-luong-du-lieu.md) · [CSDL](../../tai-lieu-goc/03-thiet-ke/csdl/D03-03-PH08-csdl-chat-luong-du-lieu.md) · [API](../../tai-lieu-goc/03-thiet-ke/api/D03-04-PH08-api-chat-luong-du-lieu.md) · [OpenAPI](../../tai-lieu-goc/03-thiet-ke/api/ph08/openapi-dq.yaml) · [AsyncAPI](../../tai-lieu-goc/03-thiet-ke/api/ph08/asyncapi-dq.yaml). Khi lệch, tài liệu gốc đúng.
 
 ## 1. Tóm tắt
 
@@ -238,8 +238,8 @@ Xem [bản đồ ngữ cảnh](../02-ban-do-ngu-canh.md).
 
 ## 6. Hợp đồng
 
-- OpenAPI: [`ph08/openapi-dq.yaml`](../../../datahub-docs/03-thiet-ke/api/ph08/openapi-dq.yaml); gốc `/api/dq/v1` (console qua BFF, cổng API cho HTTT và PH-04 bằng token máy, trong cụm `dh-data.dh-data.svc:8080`).
-- AsyncAPI: [`ph08/asyncapi-dq.yaml`](../../../datahub-docs/03-thiet-ke/api/ph08/asyncapi-dq.yaml), 14 kênh phát và các kênh nhận EVT-06, EVT-07.
+- OpenAPI: [`ph08/openapi-dq.yaml`](../../tai-lieu-goc/03-thiet-ke/api/ph08/openapi-dq.yaml); gốc `/api/dq/v1` (console qua BFF, cổng API cho HTTT và PH-04 bằng token máy, trong cụm `dh-data.dh-data.svc:8080`).
+- AsyncAPI: [`ph08/asyncapi-dq.yaml`](../../tai-lieu-goc/03-thiet-ke/api/ph08/asyncapi-dq.yaml), 14 kênh phát và các kênh nhận EVT-06, EVT-07.
 - Dải lỗi ERR-08-001…056 (nghiệp vụ), 101…104 (trực tuyến), 105 trở lên (vận hành, ví dụ ERR-08-105, 106, 107, 108, 112).
 - Quy tắc riêng: lệnh tạo nhận `Idempotency-Key` hai tầng (Valkey 24 giờ và ràng buộc CSDL; cùng khóa khác thân trả ERR-08-055); lệnh sửa dùng `If-Match` (ERR-08-004); mọi lệnh ghi cần kiểm toán PH-13 ghi được, không thì ERR-08-054; kiểm tra trực tuyến p95 ≤ 50 ms, lô ≤ 100 bản ghi, bản ghi ≤ 64 KB (ERR-08-101).
 - Phân quyền: PERM-08-* (D02-08); DO giới hạn tổ chức mình (BR-08-026).
@@ -302,7 +302,7 @@ Tính năng: Bất biến của bộ quy tắc, lần đo và bản ghi lỗi
 
 ### 7.3. Kịch bản sẵn có
 
-[`05-kiem-thu/test-case/ph08/gherkin/`](../../../datahub-docs/05-kiem-thu/test-case/ph08/gherkin/): 35 tệp TS-08-01…35 và một tệp nghiệm thu người dùng. Tiêu biểu: TS-08-07 (duyệt, kích hoạt bộ quy tắc), TS-08-11 (đo lô, đối chiếu danh mục, ghi lỗi), TS-08-12 (điểm có trọng số), TS-08-15 (kiểm tra trực tuyến), TS-08-21 (đo lại kiểm chứng), TS-08-28 (cô lập tenant), TS-08-30 (dấu vân tay, che giá trị), TS-08-32 (hiệu năng trực tuyến).
+[`05-kiem-thu/test-case/ph08/gherkin/`](../../tai-lieu-goc/05-kiem-thu/test-case/ph08/gherkin): 35 tệp TS-08-01…35 và một tệp nghiệm thu người dùng. Tiêu biểu: TS-08-07 (duyệt, kích hoạt bộ quy tắc), TS-08-11 (đo lô, đối chiếu danh mục, ghi lỗi), TS-08-12 (điểm có trọng số), TS-08-15 (kiểm tra trực tuyến), TS-08-21 (đo lại kiểm chứng), TS-08-28 (cô lập tenant), TS-08-30 (dấu vân tay, che giá trị), TS-08-32 (hiệu năng trực tuyến).
 
 ## 8. Bắt đầu phát triển
 

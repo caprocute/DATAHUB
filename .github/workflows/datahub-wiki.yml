@@ -4,9 +4,9 @@ name: datahub-wiki
 on:
   push:
     branches: [main]
-    paths: ['datahub-wiki/**', 'datahub-docs/03-thiet-ke/api/**', '.github/workflows/datahub-wiki.yml']
+    paths: ['datahub-wiki/**', 'datahub-docs/**', 'datahub/spec/**', '.github/workflows/datahub-wiki.yml']
   pull_request:
-    paths: ['datahub-wiki/**', 'datahub-docs/03-thiet-ke/api/**', '.github/workflows/datahub-wiki.yml']
+    paths: ['datahub-wiki/**', 'datahub-docs/**', 'datahub/spec/**', '.github/workflows/datahub-wiki.yml']
 
 jobs:
   kiem-tra-wiki:

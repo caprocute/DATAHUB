@@ -9,7 +9,7 @@ cap_nhat: 2026-12-01
 
 # PH-11 · Quy trình liên thông (bounded context `Workflow`)
 
-> Trang điều hướng. Nguồn sự thật: [FRS](../../../datahub-docs/02-yeu-cau/frs/D02-03-PH11-frs-quy-trinh.md) · [SDD](../../../datahub-docs/03-thiet-ke/sdd/D03-02-PH11-sdd-quy-trinh.md) · [CSDL](../../../datahub-docs/03-thiet-ke/csdl/D03-03-PH11-csdl-quy-trinh.md) · [API](../../../datahub-docs/03-thiet-ke/api/D03-04-PH11-api-quy-trinh.md) · [OpenAPI](../../../datahub-docs/03-thiet-ke/api/ph11/openapi-bpm.yaml) · [AsyncAPI](../../../datahub-docs/03-thiet-ke/api/ph11/asyncapi-bpm.yaml). Khi lệch, tài liệu gốc đúng.
+> Trang điều hướng. Nguồn sự thật: [FRS](../../tai-lieu-goc/02-yeu-cau/frs/D02-03-PH11-frs-quy-trinh.md) · [SDD](../../tai-lieu-goc/03-thiet-ke/sdd/D03-02-PH11-sdd-quy-trinh.md) · [CSDL](../../tai-lieu-goc/03-thiet-ke/csdl/D03-03-PH11-csdl-quy-trinh.md) · [API](../../tai-lieu-goc/03-thiet-ke/api/D03-04-PH11-api-quy-trinh.md) · [OpenAPI](../../tai-lieu-goc/03-thiet-ke/api/ph11/openapi-bpm.yaml) · [AsyncAPI](../../tai-lieu-goc/03-thiet-ke/api/ph11/asyncapi-bpm.yaml). Khi lệch, tài liệu gốc đúng.
 
 ## 1. Tóm tắt
 
@@ -236,8 +236,8 @@ Xem [bản đồ ngữ cảnh](../02-ban-do-ngu-canh.md).
 
 ## 6. Hợp đồng
 
-- OpenAPI: [`openapi-bpm.yaml`](../../../datahub-docs/03-thiet-ke/api/ph11/openapi-bpm.yaml), 137 operation (`API-11-001…137`). Đường gốc `/api/bpm/v1`.
-- AsyncAPI: [`asyncapi-bpm.yaml`](../../../datahub-docs/03-thiet-ke/api/ph11/asyncapi-bpm.yaml), 21 kênh, CloudEvents, tương thích BACKWARD (ADR-070).
+- OpenAPI: [`openapi-bpm.yaml`](../../tai-lieu-goc/03-thiet-ke/api/ph11/openapi-bpm.yaml), 137 operation (`API-11-001…137`). Đường gốc `/api/bpm/v1`.
+- AsyncAPI: [`asyncapi-bpm.yaml`](../../tai-lieu-goc/03-thiet-ke/api/ph11/asyncapi-bpm.yaml), 21 kênh, CloudEvents, tương thích BACKWARD (ADR-070).
 - Ba mặt giao tiếp: người dùng qua BFF (OIDC + PKCE, quyền `PERM-11-*`); máy công khai trong TTDL (`client_credentials`, scope `bpm.*`, client nằm trong `allowedStarters`); Kafka (mTLS, ACL theo tiền tố tenant, scope `bpm.service.worker`).
 - ERR: dải 001…051 trả qua API, dải 101…125 là lỗi runtime ghi nhật ký, không trả cho người gọi. Lỗi nền dùng ERR-00-401, 403, 428.
 - Quy tắc riêng: `Idempotency-Key` (UUID, giữ 24 giờ) cho tạo, khởi tạo, hoàn thành việc, xuất, giao lại hàng loạt; cùng khóa khác thân trả ERR-11-051. `If-Match` bắt buộc trên `PUT`, `PATCH` và hành động có phiên bản. Phân trang `page`/`size` (≤ 100), không phải con trỏ. Tác vụ dài trả `202` kèm `jobId`.
@@ -300,7 +300,7 @@ Tính năng: Vòng đời mô hình và phiên (mức aggregate)
 
 ### 7.3. Kịch bản sẵn có
 
-[`test-case/ph11/gherkin`](../../../datahub-docs/05-kiem-thu/test-case/ph11/gherkin/) có 35 tệp `ts-11-01…35.feature` và `uat-quy-trinh.feature` (tệp sinh từ D05-02-PH11, không sửa tay). Tiêu biểu: TS-11-05 phát hành bốn mắt, TS-11-07 thực thi bước tự động qua PH-04, TS-11-18 điều phối bù trừ Saga, TS-11-25 cô lập tenant, TS-11-28 idempotency, TS-11-31 hạn theo lịch (bộ 200 ca), TS-11-35 nghiệm thu đầu cuối `LT_KHAI_SINH` và `DUYET_KET_NAP_HTTT`.
+[`test-case/ph11/gherkin`](../../tai-lieu-goc/05-kiem-thu/test-case/ph11/gherkin) có 35 tệp `ts-11-01…35.feature` và `uat-quy-trinh.feature` (tệp sinh từ D05-02-PH11, không sửa tay). Tiêu biểu: TS-11-05 phát hành bốn mắt, TS-11-07 thực thi bước tự động qua PH-04, TS-11-18 điều phối bù trừ Saga, TS-11-25 cô lập tenant, TS-11-28 idempotency, TS-11-31 hạn theo lịch (bộ 200 ca), TS-11-35 nghiệm thu đầu cuối `LT_KHAI_SINH` và `DUYET_KET_NAP_HTTT`.
 
 ## 8. Bắt đầu phát triển
 

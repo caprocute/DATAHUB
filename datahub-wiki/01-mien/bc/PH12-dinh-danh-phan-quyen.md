@@ -9,7 +9,7 @@ cap_nhat: 2026-12-01
 
 # PH-12 · Định danh và phân quyền (bounded context `IdentityAccess`)
 
-> Trang điều hướng. Nguồn sự thật: [FRS](../../../datahub-docs/02-yeu-cau/frs/D02-03-PH12-frs-dinh-danh-phan-quyen.md) · [SDD](../../../datahub-docs/03-thiet-ke/sdd/D03-02-PH12-sdd-dinh-danh-phan-quyen.md) · [CSDL](../../../datahub-docs/03-thiet-ke/csdl/D03-03-PH12-csdl-dinh-danh-phan-quyen.md) · [API](../../../datahub-docs/03-thiet-ke/api/D03-04-PH12-api-dinh-danh-phan-quyen.md) · [OpenAPI](../../../datahub-docs/03-thiet-ke/api/ph12/openapi-iam.yaml) · [AsyncAPI](../../../datahub-docs/03-thiet-ke/api/ph12/asyncapi-iam.yaml). Khi lệch, tài liệu gốc đúng.
+> Trang điều hướng. Nguồn sự thật: [FRS](../../tai-lieu-goc/02-yeu-cau/frs/D02-03-PH12-frs-dinh-danh-phan-quyen.md) · [SDD](../../tai-lieu-goc/03-thiet-ke/sdd/D03-02-PH12-sdd-dinh-danh-phan-quyen.md) · [CSDL](../../tai-lieu-goc/03-thiet-ke/csdl/D03-03-PH12-csdl-dinh-danh-phan-quyen.md) · [API](../../tai-lieu-goc/03-thiet-ke/api/D03-04-PH12-api-dinh-danh-phan-quyen.md) · [OpenAPI](../../tai-lieu-goc/03-thiet-ke/api/ph12/openapi-iam.yaml) · [AsyncAPI](../../tai-lieu-goc/03-thiet-ke/api/ph12/asyncapi-iam.yaml). Khi lệch, tài liệu gốc đúng.
 
 ## 1. Tóm tắt
 
@@ -248,8 +248,8 @@ Xem [bản đồ ngữ cảnh](../02-ban-do-ngu-canh.md).
 
 ## 6. Hợp đồng
 
-- OpenAPI: [`openapi-iam.yaml`](../../../datahub-docs/03-thiet-ke/api/ph12/openapi-iam.yaml), nhóm `/api/iam/v1`, `/api/authz/v1`; điểm cuối OIDC của Keycloak được mô tả (API-12-074, 076, 077).
-- AsyncAPI: [`asyncapi-iam.yaml`](../../../datahub-docs/03-thiet-ke/api/ph12/asyncapi-iam.yaml), 16 sự kiện.
+- OpenAPI: [`openapi-iam.yaml`](../../tai-lieu-goc/03-thiet-ke/api/ph12/openapi-iam.yaml), nhóm `/api/iam/v1`, `/api/authz/v1`; điểm cuối OIDC của Keycloak được mô tả (API-12-074, 076, 077).
+- AsyncAPI: [`asyncapi-iam.yaml`](../../tai-lieu-goc/03-thiet-ke/api/ph12/asyncapi-iam.yaml), 16 sự kiện.
 - ERR: `ERR-12-001…047`; mã `ERR-12-044` (412) cho `If-Match` lệch và `ERR-12-045` (422) cho `Idempotency-Key` dùng với thân khác là mã riêng của PH-12.
 - Quy tắc riêng: lệnh từ API mang `If-Match`; lệnh hệ thống thử lại tối đa 3 lần khi xung đột. Quyết định ủy quyền dùng hợp đồng PEP, thời gian chờ 50 ms, không thử lại. Tenant lấy từ token đã xác minh (BR-12-004). Bí mật client không bao giờ có trong phản hồi API, log hay CSDL quản trị (BR-12-023).
 
@@ -311,7 +311,7 @@ Tính năng: Định danh và phân quyền (mức aggregate)
 
 ### 7.3. Kịch bản sẵn có
 
-[`test-case/ph12/gherkin`](../../../datahub-docs/05-kiem-thu/test-case/ph12/gherkin/) có 38 tệp. Tiêu biểu: TS-12-01 danh sách, chi tiết, danh bạ người dùng; TS-12-05 nhập hàng loạt; TS-12-10 vai trò tùy biến (Đợt 2); TS-12-15 chống dò mật khẩu và khóa tài khoản; TS-12-20 quản lý phiên.
+[`test-case/ph12/gherkin`](../../tai-lieu-goc/05-kiem-thu/test-case/ph12/gherkin) có 38 tệp. Tiêu biểu: TS-12-01 danh sách, chi tiết, danh bạ người dùng; TS-12-05 nhập hàng loạt; TS-12-10 vai trò tùy biến (Đợt 2); TS-12-15 chống dò mật khẩu và khóa tài khoản; TS-12-20 quản lý phiên.
 
 ## 8. Bắt đầu phát triển
 

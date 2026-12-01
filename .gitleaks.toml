@@ -38,6 +38,8 @@ regexes = [
   '''PERM-[0-9]{2}-[a-z-]+''',
   # PH-09: khóa tham số 09.*, tên topic privacy.*.v1, trạng thái SUBMITTED_A05, tên khóa OpenBao giả trong bài kiểm; không phải bí mật (henry duyệt 26/11/2026)
   '''09\.[a-z]+\.[a-z0-9-]+''',
+  # Tên artifact Apicurio (tên topic) trong hợp đồng PH-10 và bản chép ở wiki, không phải bí mật (henry duyệt 01/12/2026)
+  '''apicurioArtifactId: [a-z0-9.-]+''',
   '''privacy\.[a-z-]+\.[a-z-]+\.v1''',
   '''SUBMITTED_A05''',
   '''dh-t90-pseudo-[a-z0-9-]+''',

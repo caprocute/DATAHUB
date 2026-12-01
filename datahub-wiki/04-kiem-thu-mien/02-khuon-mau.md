@@ -64,7 +64,7 @@ Sự kiện nguồn là `platform.tenant.module-enabled.v1` (EVT-20-07). Test ki
 
 ## 3. Kịch bản tính năng chạy được (tầng 3)
 
-Khuôn đầy đủ ở [K-GOI-DAC-TA](../../datahub-docs/00-chung/khuon/K-GOI-DAC-TA.md) §4 bước 6; mẫu thật [F-07-010.feature](../../datahub/spec/PH07/gherkin/F-07-010.feature). Bộ khung tối thiểu:
+Khuôn đầy đủ ở [K-GOI-DAC-TA](../tai-lieu-goc/00-chung/khuon/K-GOI-DAC-TA.md) §4 bước 6; mẫu thật [F-07-010.feature](mau/F-07-010.feature). Bộ khung tối thiểu:
 
 ```gherkin
 # language: vi

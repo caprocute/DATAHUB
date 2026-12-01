@@ -6,7 +6,7 @@ Toàn hệ có **419 kênh** sự kiện. Cột "Bên nghe khai báo" lấy từ
 
 ## PH-01 · Kết nạp HTTT
 
-Tệp: [asyncapi-onboarding.yaml](../../datahub-docs/03-thiet-ke/api/ph01/asyncapi-onboarding.yaml) (AsyncAPI 3.0.0).
+Tệp: [asyncapi-onboarding.yaml](../tai-lieu-goc/03-thiet-ke/api/ph01/asyncapi-onboarding.yaml) (AsyncAPI 3.0.0).
 
 | Mã | Topic | Tóm tắt | Bên nghe khai báo | Bên nhắc tới |
 |---|---|---|---|---|
@@ -30,7 +30,7 @@ Tệp: [asyncapi-onboarding.yaml](../../datahub-docs/03-thiet-ke/api/ph01/asynca
 
 ## PH-02 · Danh mục dịch vụ
 
-Tệp: [asyncapi-catalog.yaml](../../datahub-docs/03-thiet-ke/api/ph02/asyncapi-catalog.yaml) (AsyncAPI 3.0.0).
+Tệp: [asyncapi-catalog.yaml](../tai-lieu-goc/03-thiet-ke/api/ph02/asyncapi-catalog.yaml) (AsyncAPI 3.0.0).
 
 | Mã | Topic | Tóm tắt | Bên nghe khai báo | Bên nhắc tới |
 |---|---|---|---|---|
@@ -61,7 +61,7 @@ Tệp: [asyncapi-catalog.yaml](../../datahub-docs/03-thiet-ke/api/ph02/asyncapi-
 
 ## PH-03 · Cổng API
 
-Tệp: [asyncapi-gateway.yaml](../../datahub-docs/03-thiet-ke/api/ph03/asyncapi-gateway.yaml) (AsyncAPI 3.0.0).
+Tệp: [asyncapi-gateway.yaml](../tai-lieu-goc/03-thiet-ke/api/ph03/asyncapi-gateway.yaml) (AsyncAPI 3.0.0).
 
 | Mã | Topic | Tóm tắt | Bên nghe khai báo | Bên nhắc tới |
 |---|---|---|---|---|
@@ -82,7 +82,7 @@ Tệp: [asyncapi-gateway.yaml](../../datahub-docs/03-thiet-ke/api/ph03/asyncapi-
 
 ## PH-04 · Lõi tích hợp và trình thiết kế luồng
 
-Tệp: [asyncapi-integration.yaml](../../datahub-docs/03-thiet-ke/api/ph04/asyncapi-integration.yaml) (AsyncAPI 3.0.0).
+Tệp: [asyncapi-integration.yaml](../tai-lieu-goc/03-thiet-ke/api/ph04/asyncapi-integration.yaml) (AsyncAPI 3.0.0).
 
 | Mã | Topic | Tóm tắt | Bên nghe khai báo | Bên nhắc tới |
 |---|---|---|---|---|
@@ -105,7 +105,7 @@ Tệp: [asyncapi-integration.yaml](../../datahub-docs/03-thiet-ke/api/ph04/async
 
 ## PH-05 · Bộ điều hợp
 
-Tệp: [asyncapi-adapter.yaml](../../datahub-docs/03-thiet-ke/api/ph05/asyncapi-adapter.yaml) (AsyncAPI 3.0.0).
+Tệp: [asyncapi-adapter.yaml](../tai-lieu-goc/03-thiet-ke/api/ph05/asyncapi-adapter.yaml) (AsyncAPI 3.0.0).
 
 | Mã | Topic | Tóm tắt | Bên nghe khai báo | Bên nhắc tới |
 |---|---|---|---|---|
@@ -131,7 +131,7 @@ Tệp: [asyncapi-adapter.yaml](../../datahub-docs/03-thiet-ke/api/ph05/asyncapi-
 
 ## PH-06 · Dữ liệu chủ
 
-Tệp: [asyncapi-mdm.yaml](../../datahub-docs/03-thiet-ke/api/ph06/asyncapi-mdm.yaml) (AsyncAPI 3.0.0).
+Tệp: [asyncapi-mdm.yaml](../tai-lieu-goc/03-thiet-ke/api/ph06/asyncapi-mdm.yaml) (AsyncAPI 3.0.0).
 
 | Mã | Topic | Tóm tắt | Bên nghe khai báo | Bên nhắc tới |
 |---|---|---|---|---|
@@ -155,7 +155,7 @@ Tệp: [asyncapi-mdm.yaml](../../datahub-docs/03-thiet-ke/api/ph06/asyncapi-mdm.
 
 ## PH-07 · Danh mục dùng chung
 
-Tệp: [asyncapi-rdm.yaml](../../datahub-docs/03-thiet-ke/api/ph07/asyncapi-rdm.yaml) (AsyncAPI 3.0.0).
+Tệp: [asyncapi-rdm.yaml](../tai-lieu-goc/03-thiet-ke/api/ph07/asyncapi-rdm.yaml) (AsyncAPI 3.0.0).
 
 | Mã | Topic | Tóm tắt | Bên nghe khai báo | Bên nhắc tới |
 |---|---|---|---|---|
@@ -174,7 +174,7 @@ Tệp: [asyncapi-rdm.yaml](../../datahub-docs/03-thiet-ke/api/ph07/asyncapi-rdm.
 
 ## PH-08 · Chất lượng dữ liệu
 
-Tệp: [asyncapi-dq.yaml](../../datahub-docs/03-thiet-ke/api/ph08/asyncapi-dq.yaml) (AsyncAPI 3.0.0).
+Tệp: [asyncapi-dq.yaml](../tai-lieu-goc/03-thiet-ke/api/ph08/asyncapi-dq.yaml) (AsyncAPI 3.0.0).
 
 | Mã | Topic | Tóm tắt | Bên nghe khai báo | Bên nhắc tới |
 |---|---|---|---|---|
@@ -205,7 +205,7 @@ Tệp: [asyncapi-dq.yaml](../../datahub-docs/03-thiet-ke/api/ph08/asyncapi-dq.ya
 
 ## PH-09 · Quyền riêng tư
 
-Tệp: [asyncapi-privacy.yaml](../../datahub-docs/03-thiet-ke/api/ph09/asyncapi-privacy.yaml) (AsyncAPI 3.0.0).
+Tệp: [asyncapi-privacy.yaml](../tai-lieu-goc/03-thiet-ke/api/ph09/asyncapi-privacy.yaml) (AsyncAPI 3.0.0).
 
 | Mã | Topic | Tóm tắt | Bên nghe khai báo | Bên nhắc tới |
 |---|---|---|---|---|
@@ -247,7 +247,7 @@ Tệp: [asyncapi-privacy.yaml](../../datahub-docs/03-thiet-ke/api/ph09/asyncapi-
 
 ## PH-10 · Sự kiện
 
-Tệp: [asyncapi-event.yaml](../../datahub-docs/03-thiet-ke/api/ph10/asyncapi-event.yaml) (AsyncAPI 3.0.0).
+Tệp: [asyncapi-event.yaml](../tai-lieu-goc/03-thiet-ke/api/ph10/asyncapi-event.yaml) (AsyncAPI 3.0.0).
 
 | Mã | Topic | Tóm tắt | Bên nghe khai báo | Bên nhắc tới |
 |---|---|---|---|---|
@@ -276,7 +276,7 @@ Tệp: [asyncapi-event.yaml](../../datahub-docs/03-thiet-ke/api/ph10/asyncapi-ev
 
 ## PH-11 · Quy trình liên thông
 
-Tệp: [asyncapi-bpm.yaml](../../datahub-docs/03-thiet-ke/api/ph11/asyncapi-bpm.yaml) (AsyncAPI 3.0.0).
+Tệp: [asyncapi-bpm.yaml](../tai-lieu-goc/03-thiet-ke/api/ph11/asyncapi-bpm.yaml) (AsyncAPI 3.0.0).
 
 | Mã | Topic | Tóm tắt | Bên nghe khai báo | Bên nhắc tới |
 |---|---|---|---|---|
@@ -306,7 +306,7 @@ Tệp: [asyncapi-bpm.yaml](../../datahub-docs/03-thiet-ke/api/ph11/asyncapi-bpm.
 
 ## PH-12 · Định danh và phân quyền
 
-Tệp: [asyncapi-iam.yaml](../../datahub-docs/03-thiet-ke/api/ph12/asyncapi-iam.yaml) (AsyncAPI 3.0.0).
+Tệp: [asyncapi-iam.yaml](../tai-lieu-goc/03-thiet-ke/api/ph12/asyncapi-iam.yaml) (AsyncAPI 3.0.0).
 
 | Mã | Topic | Tóm tắt | Bên nghe khai báo | Bên nhắc tới |
 |---|---|---|---|---|
@@ -331,7 +331,7 @@ Tệp: [asyncapi-iam.yaml](../../datahub-docs/03-thiet-ke/api/ph12/asyncapi-iam.
 
 ## PH-13 · Giám sát và kiểm toán
 
-Tệp: [asyncapi-giam-sat-kiem-toan.yaml](../../datahub-docs/03-thiet-ke/api/ph13/asyncapi-giam-sat-kiem-toan.yaml) (AsyncAPI 3.0.0).
+Tệp: [asyncapi-giam-sat-kiem-toan.yaml](../tai-lieu-goc/03-thiet-ke/api/ph13/asyncapi-giam-sat-kiem-toan.yaml) (AsyncAPI 3.0.0).
 
 | Mã | Topic | Tóm tắt | Bên nghe khai báo | Bên nhắc tới |
 |---|---|---|---|---|
@@ -356,7 +356,7 @@ Tệp: [asyncapi-giam-sat-kiem-toan.yaml](../../datahub-docs/03-thiet-ke/api/ph1
 
 ## PH-14 · Kết nối quốc gia
 
-Tệp: [asyncapi-national.yaml](../../datahub-docs/03-thiet-ke/api/ph14/asyncapi-national.yaml) (AsyncAPI 3.0.0).
+Tệp: [asyncapi-national.yaml](../tai-lieu-goc/03-thiet-ke/api/ph14/asyncapi-national.yaml) (AsyncAPI 3.0.0).
 
 | Mã | Topic | Tóm tắt | Bên nghe khai báo | Bên nhắc tới |
 |---|---|---|---|---|
@@ -385,7 +385,7 @@ Tệp: [asyncapi-national.yaml](../../datahub-docs/03-thiet-ke/api/ph14/asyncapi
 
 ## PH-15 · Cổng nhà phát triển
 
-Tệp: [asyncapi-portal.yaml](../../datahub-docs/03-thiet-ke/api/ph15/asyncapi-portal.yaml) (AsyncAPI 3.0.0).
+Tệp: [asyncapi-portal.yaml](../tai-lieu-goc/03-thiet-ke/api/ph15/asyncapi-portal.yaml) (AsyncAPI 3.0.0).
 
 | Mã | Topic | Tóm tắt | Bên nghe khai báo | Bên nhắc tới |
 |---|---|---|---|---|
@@ -418,7 +418,7 @@ Tệp: [asyncapi-portal.yaml](../../datahub-docs/03-thiet-ke/api/ph15/asyncapi-p
 
 ## PH-16 · Báo cáo chỉ tiêu và sổ kiến trúc
 
-Tệp: [asyncapi-kpi.yaml](../../datahub-docs/03-thiet-ke/api/ph16/asyncapi-kpi.yaml) (AsyncAPI 3.0.0).
+Tệp: [asyncapi-kpi.yaml](../tai-lieu-goc/03-thiet-ke/api/ph16/asyncapi-kpi.yaml) (AsyncAPI 3.0.0).
 
 | Mã | Topic | Tóm tắt | Bên nghe khai báo | Bên nhắc tới |
 |---|---|---|---|---|
@@ -459,7 +459,7 @@ Tệp: [asyncapi-kpi.yaml](../../datahub-docs/03-thiet-ke/api/ph16/asyncapi-kpi.
 
 ## PH-17 · Trợ lý AI
 
-Tệp: [asyncapi-assist.yaml](../../datahub-docs/03-thiet-ke/api/ph17/asyncapi-assist.yaml) (AsyncAPI 3.0.0).
+Tệp: [asyncapi-assist.yaml](../tai-lieu-goc/03-thiet-ke/api/ph17/asyncapi-assist.yaml) (AsyncAPI 3.0.0).
 
 | Mã | Topic | Tóm tắt | Bên nghe khai báo | Bên nhắc tới |
 |---|---|---|---|---|
@@ -496,7 +496,7 @@ Tệp: [asyncapi-assist.yaml](../../datahub-docs/03-thiet-ke/api/ph17/asyncapi-a
 
 ## PH-18 · Vận hành và xử lý lỗi
 
-Tệp: [asyncapi-ops.yaml](../../datahub-docs/03-thiet-ke/api/ph18/asyncapi-ops.yaml) (AsyncAPI 3.0.0).
+Tệp: [asyncapi-ops.yaml](../tai-lieu-goc/03-thiet-ke/api/ph18/asyncapi-ops.yaml) (AsyncAPI 3.0.0).
 
 | Mã | Topic | Tóm tắt | Bên nghe khai báo | Bên nhắc tới |
 |---|---|---|---|---|
@@ -547,7 +547,7 @@ Tệp: [asyncapi-ops.yaml](../../datahub-docs/03-thiet-ke/api/ph18/asyncapi-ops.
 
 ## PH-19 · Thanh toán
 
-Tệp: [asyncapi-payment.yaml](../../datahub-docs/03-thiet-ke/api/ph19/asyncapi-payment.yaml) (AsyncAPI 3.0.0).
+Tệp: [asyncapi-payment.yaml](../tai-lieu-goc/03-thiet-ke/api/ph19/asyncapi-payment.yaml) (AsyncAPI 3.0.0).
 
 | Mã | Topic | Tóm tắt | Bên nghe khai báo | Bên nhắc tới |
 |---|---|---|---|---|
@@ -574,7 +574,7 @@ Tệp: [asyncapi-payment.yaml](../../datahub-docs/03-thiet-ke/api/ph19/asyncapi-
 
 ## PH-20 · Quản trị tenant
 
-Tệp: [asyncapi-ph20.yaml](../../datahub-docs/03-thiet-ke/api/ph20/asyncapi-ph20.yaml) (AsyncAPI 3.0.0).
+Tệp: [asyncapi-ph20.yaml](../tai-lieu-goc/03-thiet-ke/api/ph20/asyncapi-ph20.yaml) (AsyncAPI 3.0.0).
 
 | Mã | Topic | Tóm tắt | Bên nghe khai báo | Bên nhắc tới |
 |---|---|---|---|---|

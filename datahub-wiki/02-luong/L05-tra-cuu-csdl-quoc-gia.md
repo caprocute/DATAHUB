@@ -8,7 +8,7 @@ cap_nhat: 2026-12-01
 
 # L05 · Tra cứu CSDL quốc gia qua NDXP
 
-> Trang điều hướng. Nguồn sự thật: [D02-06 §6.2](../../datahub-docs/02-yeu-cau/D02-06-dfd-phan-loai-du-lieu.md), [FRS PH-14](../../datahub-docs/02-yeu-cau/frs/D02-03-PH14-frs-ket-noi-quoc-gia.md), [SDD PH-14](../../datahub-docs/03-thiet-ke/sdd/D03-02-PH14-sdd-ket-noi-quoc-gia.md). Khi lệch, tài liệu gốc đúng.
+> Trang điều hướng. Nguồn sự thật: [D02-06 §6.2](../tai-lieu-goc/02-yeu-cau/D02-06-dfd-phan-loai-du-lieu.md), [FRS PH-14](../tai-lieu-goc/02-yeu-cau/frs/D02-03-PH14-frs-ket-noi-quoc-gia.md), [SDD PH-14](../tai-lieu-goc/03-thiet-ke/sdd/D03-02-PH14-sdd-ket-noi-quoc-gia.md). Khi lệch, tài liệu gốc đúng.
 
 ## 1. Mục tiêu và phạm vi
 
@@ -179,13 +179,13 @@ Tính năng: Tra cứu CSDL quốc gia qua PH-14
 | PH-14, PH-03 → sự kiện | `ph14/asyncapi-national.yaml` EVT-14-01, 06, 07, 10, 11, 13 | Apicurio BACKWARD | PH-14 |
 | PH-13, PH-16 ← PH-14 | EVT-14-01, EVT-14-11, EVT-14-12 | Apicurio BACKWARD | PH-14 |
 
-Kiểm thử miền: TC-14-028 (gọi dịch vụ DLCN đủ mục đích), TC-14-029 (từ chối), TC-14-044 (chữ ký phản hồi sai), TC-14-115 (xác minh chữ ký theo chế độ) trong [D05-02-PH14](../../datahub-docs/05-kiem-thu/test-case/D05-02-PH14-test-case.md). NDXP là hệ ngoài nên mọi kiểm thử dùng giả lập, không gọi NDXP thật trong CI.
+Kiểm thử miền: TC-14-028 (gọi dịch vụ DLCN đủ mục đích), TC-14-029 (từ chối), TC-14-044 (chữ ký phản hồi sai), TC-14-115 (xác minh chữ ký theo chế độ) trong [D05-02-PH14](../tai-lieu-goc/05-kiem-thu/test-case/D05-02-PH14-test-case.md). NDXP là hệ ngoài nên mọi kiểm thử dùng giả lập, không gọi NDXP thật trong CI.
 
 ## 8. Nguồn và trang liên quan
 
-- [D02-06 §6.2](../../datahub-docs/02-yeu-cau/D02-06-dfd-phan-loai-du-lieu.md) và bảng chặng 6.2-a…h
-- [FRS PH-14](../../datahub-docs/02-yeu-cau/frs/D02-03-PH14-frs-ket-noi-quoc-gia.md) FR-14-010, 011, 024…038; [SDD PH-14](../../datahub-docs/03-thiet-ke/sdd/D03-02-PH14-sdd-ket-noi-quoc-gia.md) §4.4, §4.5, §4.8, §4.10 đến §4.12, §5.1, §5.2
-- [SDD PH-09](../../datahub-docs/03-thiet-ke/sdd/D03-02-PH09-sdd-quyen-rieng-tu.md) §5.1
+- [D02-06 §6.2](../tai-lieu-goc/02-yeu-cau/D02-06-dfd-phan-loai-du-lieu.md) và bảng chặng 6.2-a…h
+- [FRS PH-14](../tai-lieu-goc/02-yeu-cau/frs/D02-03-PH14-frs-ket-noi-quoc-gia.md) FR-14-010, 011, 024…038; [SDD PH-14](../tai-lieu-goc/03-thiet-ke/sdd/D03-02-PH14-sdd-ket-noi-quoc-gia.md) §4.4, §4.5, §4.8, §4.10 đến §4.12, §5.1, §5.2
+- [SDD PH-09](../tai-lieu-goc/03-thiet-ke/sdd/D03-02-PH09-sdd-quyen-rieng-tu.md) §5.1
 - Trang bc: [PH-14](../01-mien/bc/PH14-ket-noi-quoc-gia.md), [PH-09](../01-mien/bc/PH09-quyen-rieng-tu.md), [PH-05](../01-mien/bc/PH05-bo-dieu-hop.md), [PH-12](../01-mien/bc/PH12-dinh-danh-phan-quyen.md), [PH-03](../01-mien/bc/PH03-cong-api.md)
 - Luồng liên quan: [L04](L04-tra-cuu-dong-bo-qua-cong.md) (chuỗi chốt của cổng), [L08](L08-dong-bo-danh-muc.md) (cổng tiếp hợp danh mục cho PH-07)
 

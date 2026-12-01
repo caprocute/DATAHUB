@@ -9,7 +9,7 @@ cap_nhat: 2026-12-01
 
 # PH-18 · Vận hành và xử lý lỗi (bounded context `Operations`)
 
-> Trang điều hướng. Nguồn sự thật: [FRS](../../../datahub-docs/02-yeu-cau/frs/D02-03-PH18-frs-van-hanh.md) · [SDD](../../../datahub-docs/03-thiet-ke/sdd/D03-02-PH18-sdd-van-hanh.md) · [CSDL](../../../datahub-docs/03-thiet-ke/csdl/D03-03-PH18-csdl-van-hanh.md) · [API](../../../datahub-docs/03-thiet-ke/api/D03-04-PH18-api-van-hanh.md) · [OpenAPI](../../../datahub-docs/03-thiet-ke/api/ph18/openapi-ops.yaml) · [AsyncAPI](../../../datahub-docs/03-thiet-ke/api/ph18/asyncapi-ops.yaml). Khi lệch, tài liệu gốc đúng.
+> Trang điều hướng. Nguồn sự thật: [FRS](../../tai-lieu-goc/02-yeu-cau/frs/D02-03-PH18-frs-van-hanh.md) · [SDD](../../tai-lieu-goc/03-thiet-ke/sdd/D03-02-PH18-sdd-van-hanh.md) · [CSDL](../../tai-lieu-goc/03-thiet-ke/csdl/D03-03-PH18-csdl-van-hanh.md) · [API](../../tai-lieu-goc/03-thiet-ke/api/D03-04-PH18-api-van-hanh.md) · [OpenAPI](../../tai-lieu-goc/03-thiet-ke/api/ph18/openapi-ops.yaml) · [AsyncAPI](../../tai-lieu-goc/03-thiet-ke/api/ph18/asyncapi-ops.yaml). Khi lệch, tài liệu gốc đúng.
 
 ## 1. Tóm tắt
 
@@ -241,8 +241,8 @@ Xem [bản đồ ngữ cảnh](../02-ban-do-ngu-canh.md).
 
 ## 6. Hợp đồng
 
-- OpenAPI: [`openapi-ops.yaml`](../../../datahub-docs/03-thiet-ke/api/ph18/openapi-ops.yaml); gốc `https://api.{tenantHost}.datahub.example.vn`, nội bộ `https://dh-platform.dh-platform.svc:8443`. Hai nhóm đường: `/api/ops/v1` (người dùng) và `/ops/internal/v1` (danh tính dịch vụ của phân hệ).
-- AsyncAPI: [`asyncapi-ops.yaml`](../../../datahub-docs/03-thiet-ke/api/ph18/asyncapi-ops.yaml); EVT-18-01…29, kênh `{tenant}.ops.dlq.v1` và các kênh `{tenant}.event.*` của PH-10 chỉ để tham chiếu.
+- OpenAPI: [`openapi-ops.yaml`](../../tai-lieu-goc/03-thiet-ke/api/ph18/openapi-ops.yaml); gốc `https://api.{tenantHost}.datahub.example.vn`, nội bộ `https://dh-platform.dh-platform.svc:8443`. Hai nhóm đường: `/api/ops/v1` (người dùng) và `/ops/internal/v1` (danh tính dịch vụ của phân hệ).
+- AsyncAPI: [`asyncapi-ops.yaml`](../../tai-lieu-goc/03-thiet-ke/api/ph18/asyncapi-ops.yaml); EVT-18-01…29, kênh `{tenant}.ops.dlq.v1` và các kênh `{tenant}.event.*` của PH-10 chỉ để tham chiếu.
 - Dải lỗi: ERR-18-001…124 (FRS).
 - Quy tắc riêng: `Idempotency-Key` cho mọi `POST` đổi dữ liệu, `If-Match` cho `PUT`, `PATCH`, chuyển trạng thái (BR-18-049); lô DLQ tối đa 500 mục, bỏ qua và phân loại hàng loạt tối đa 1.000 mục; bí mật chỉ là tham chiếu OpenBao `kv/dh/{tenant}/...` (BR-18-048); API-18-187 `POST /api/ops/v1/degraded-mode` là API ghi duy nhất còn dùng được ở chế độ chỉ đọc; sự kiện và báo cáo của PH-18 không chứa payload hay dữ liệu cá nhân (BR-18-050).
 
@@ -306,7 +306,7 @@ Tính năng: Aggregate ParamDefinition, DlqMessage, ReplayJob của PH-18
 
 ### 7.3. Kịch bản sẵn có
 
-Thư mục [`gherkin`](../../../datahub-docs/05-kiem-thu/test-case/ph18/gherkin/): `ts-18-01…46.feature` và `uat-van-hanh.feature` (47 tệp). Ma trận ca trong thư mục [`ph18`](../../../datahub-docs/05-kiem-thu/test-case/ph18/).
+Thư mục [`gherkin`](../../tai-lieu-goc/05-kiem-thu/test-case/ph18/gherkin): `ts-18-01…46.feature` và `uat-van-hanh.feature` (47 tệp). Ma trận ca trong thư mục [`ph18`](../../tai-lieu-goc/05-kiem-thu/test-case/ph18).
 
 ## 8. Bắt đầu phát triển
 

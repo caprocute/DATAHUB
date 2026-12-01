@@ -9,7 +9,7 @@ cap_nhat: 2026-12-01
 
 # PH-15 · Cổng nhà phát triển (bounded context `DeveloperPortal`)
 
-> Trang điều hướng. Nguồn sự thật: [FRS](../../../datahub-docs/02-yeu-cau/frs/D02-03-PH15-frs-cong-nha-phat-trien.md) · [SDD](../../../datahub-docs/03-thiet-ke/sdd/D03-02-PH15-sdd-cong-nha-phat-trien.md) · [CSDL](../../../datahub-docs/03-thiet-ke/csdl/D03-03-PH15-csdl-cong-nha-phat-trien.md) · [API](../../../datahub-docs/03-thiet-ke/api/D03-04-PH15-api-cong-nha-phat-trien.md) · [OpenAPI](../../../datahub-docs/03-thiet-ke/api/ph15/openapi-portal.yaml) · [AsyncAPI](../../../datahub-docs/03-thiet-ke/api/ph15/asyncapi-portal.yaml). Khi lệch, tài liệu gốc đúng.
+> Trang điều hướng. Nguồn sự thật: [FRS](../../tai-lieu-goc/02-yeu-cau/frs/D02-03-PH15-frs-cong-nha-phat-trien.md) · [SDD](../../tai-lieu-goc/03-thiet-ke/sdd/D03-02-PH15-sdd-cong-nha-phat-trien.md) · [CSDL](../../tai-lieu-goc/03-thiet-ke/csdl/D03-03-PH15-csdl-cong-nha-phat-trien.md) · [API](../../tai-lieu-goc/03-thiet-ke/api/D03-04-PH15-api-cong-nha-phat-trien.md) · [OpenAPI](../../tai-lieu-goc/03-thiet-ke/api/ph15/openapi-portal.yaml) · [AsyncAPI](../../tai-lieu-goc/03-thiet-ke/api/ph15/asyncapi-portal.yaml). Khi lệch, tài liệu gốc đúng.
 
 ## 1. Tóm tắt
 
@@ -230,8 +230,8 @@ Xem [bản đồ ngữ cảnh](../02-ban-do-ngu-canh.md).
 
 ## 6. Hợp đồng
 
-- OpenAPI: [`openapi-portal.yaml`](../../../datahub-docs/03-thiet-ke/api/ph15/openapi-portal.yaml); máy chủ giả lập `https://developer.{tenantHost}.datahub.example.vn/api/portal/v1` qua BFF `dh-portal`.
-- AsyncAPI: [`asyncapi-portal.yaml`](../../../datahub-docs/03-thiet-ke/api/ph15/asyncapi-portal.yaml), 14 sự kiện `{tenant}.portal.*`; PH-15 cũng là bên nghe 9 sự kiện `EVT-02-*` của PH-02.
+- OpenAPI: [`openapi-portal.yaml`](../../tai-lieu-goc/03-thiet-ke/api/ph15/openapi-portal.yaml); máy chủ giả lập `https://developer.{tenantHost}.datahub.example.vn/api/portal/v1` qua BFF `dh-portal`.
+- AsyncAPI: [`asyncapi-portal.yaml`](../../tai-lieu-goc/03-thiet-ke/api/ph15/asyncapi-portal.yaml), 14 sự kiện `{tenant}.portal.*`; PH-15 cũng là bên nghe 9 sự kiện `EVT-02-*` của PH-02.
 - ERR: `ERR-15-001…040`; `ERR-15-006` (412) cho `If-Match` lệch.
 - Quy tắc riêng: mọi thao tác ghi dùng `Idempotency-Key` và `If-Match`, xóa là xóa mềm (BR-15-034). Bí mật sandbox hiện một lần (ERR-15-019 khi xem lại), không lưu trong SPA ngoài bộ nhớ (`SecretOnce`). Khu `/quan-tri-cong` chỉ từ mạng quản trị (ERR-15-036) với MFA (BR-15-031). Hạn mức sandbox trả `429` hoặc `413` kèm `Retry-After` (BR-15-025). Phân trang theo `page`/`size`.
 
@@ -294,7 +294,7 @@ Tính năng: Cổng nhà phát triển (mức aggregate)
 
 ### 7.3. Kịch bản sẵn có
 
-[`test-case/ph15/gherkin`](../../../datahub-docs/05-kiem-thu/test-case/ph15/gherkin/) có 38 tệp. Tiêu biểu: TS-15-01 đồng bộ danh mục từ PH-02, TS-15-05 chi tiết dịch vụ, đường dẫn sử dụng, lộ trình ngừng, TS-15-10 đăng nhập, phiên và hồ sơ, TS-15-15 xoay vòng, thu hồi, hết hạn thông tin xác thực, TS-15-20 lịch sử thử, bộ sưu tập, xuất, TS-15-25 theo dõi thay đổi API và hộp thông báo.
+[`test-case/ph15/gherkin`](../../tai-lieu-goc/05-kiem-thu/test-case/ph15/gherkin) có 38 tệp. Tiêu biểu: TS-15-01 đồng bộ danh mục từ PH-02, TS-15-05 chi tiết dịch vụ, đường dẫn sử dụng, lộ trình ngừng, TS-15-10 đăng nhập, phiên và hồ sơ, TS-15-15 xoay vòng, thu hồi, hết hạn thông tin xác thực, TS-15-20 lịch sử thử, bộ sưu tập, xuất, TS-15-25 theo dõi thay đổi API và hộp thông báo.
 
 ## 8. Bắt đầu phát triển
 

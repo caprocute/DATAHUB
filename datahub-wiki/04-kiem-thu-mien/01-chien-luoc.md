@@ -56,7 +56,7 @@ Một quy tắc nghiệp vụ đi qua các tầng theo chuỗi sau. Ví dụ dù
 
 Bộ tài liệu đã có Gherkin cho cả 20 phân hệ ([Bản đồ kịch bản](03-ban-do-kich-ban.md)), nhưng đó là **văn xuôi có cấu trúc** sinh từ test case D05-02: bước viết tự do, nhiều lệnh trong một kịch bản, chưa có step definition. Chúng là nguồn ý, không chạy trực tiếp.
 
-Gherkin chạy được nằm trong gói đặc tả `datahub/spec/PHnn/gherkin/F-nn-nnn.feature`, viết lại theo khuôn [K-GOI-DAC-TA](../../datahub-docs/00-chung/khuon/K-GOI-DAC-TA.md) §4 bước 6: mỗi TC một kịch bản, bước cụ thể, khối "Quy ước bước" ở đầu tệp, thêm kịch bản `@bo-sung` cho an toàn bắt buộc. Tệp mẫu đã chạy thật: [F-07-010.feature](../../datahub/spec/PH07/gherkin/F-07-010.feature), step definition ở `datahub/services/dh-data/src/test/java/` (`GroupSteps.java`, `CrossTenantLeakIT.java`, `RlsIT.java`, `GroupRulesTest.java` cho tầng 1).
+Gherkin chạy được nằm trong gói đặc tả `datahub/spec/PHnn/gherkin/F-nn-nnn.feature`, viết lại theo khuôn [K-GOI-DAC-TA](../tai-lieu-goc/00-chung/khuon/K-GOI-DAC-TA.md) §4 bước 6: mỗi TC một kịch bản, bước cụ thể, khối "Quy ước bước" ở đầu tệp, thêm kịch bản `@bo-sung` cho an toàn bắt buộc. Tệp mẫu đã chạy thật: [F-07-010.feature](mau/F-07-010.feature), step definition ở `datahub/services/dh-data/src/test/java/` (`GroupSteps.java`, `CrossTenantLeakIT.java`, `RlsIT.java`, `GroupRulesTest.java` cho tầng 1).
 
 ## 5. Kiểm thử chính sách và saga
 

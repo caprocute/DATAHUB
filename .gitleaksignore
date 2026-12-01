@@ -6,3 +6,8 @@
 # henry duyệt bằng thẻ chọn 27/11/2026; dòng đã viết lại ở commit đồng bộ 0.2.
 8fa490739cab1192b3a4c33e144f44160d25dc05:datahub-docs/05-kiem-thu/test-case/ph18/gherkin/ts-18-34.feature:generic-api-key:11
 8fa490739cab1192b3a4c33e144f44160d25dc05:datahub-docs/05-kiem-thu/test-case/D05-02-PH18-test-case.md:generic-api-key:3347
+# Dương tính giả generic-api-key ở bản chép tài liệu gốc trong wiki (khóa Idempotency-Key ví dụ, đã có sẵn trong datahub-docs).
+# henry duyệt bằng thẻ chọn 01/12/2026.
+95c2e340a4a897b93d83c93ca951ff164ee8e3fd:datahub-wiki/tai-lieu-goc/03-thiet-ke/api/D03-04-PH10-api-su-kien.md:generic-api-key:496
+95c2e340a4a897b93d83c93ca951ff164ee8e3fd:datahub-wiki/tai-lieu-goc/03-thiet-ke/api/D03-04-PH10-api-su-kien.md:generic-api-key:546
+95c2e340a4a897b93d83c93ca951ff164ee8e3fd:datahub-wiki/tai-lieu-goc/03-thiet-ke/api/ph04/tools/bo_sung.py:generic-api-key:22

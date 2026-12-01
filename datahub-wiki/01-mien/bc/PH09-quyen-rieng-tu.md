@@ -9,7 +9,7 @@ cap_nhat: 2026-12-01
 
 # PH-09 · Quyền riêng tư (bounded context `Privacy`)
 
-> Trang điều hướng. Nguồn sự thật: [FRS](../../../datahub-docs/02-yeu-cau/frs/D02-03-PH09-frs-quyen-rieng-tu.md) · [SDD](../../../datahub-docs/03-thiet-ke/sdd/D03-02-PH09-sdd-quyen-rieng-tu.md) · [CSDL](../../../datahub-docs/03-thiet-ke/csdl/D03-03-PH09-csdl-quyen-rieng-tu.md) · [API](../../../datahub-docs/03-thiet-ke/api/D03-04-PH09-api-quyen-rieng-tu.md) · [OpenAPI](../../../datahub-docs/03-thiet-ke/api/ph09/openapi-privacy.yaml) · [AsyncAPI](../../../datahub-docs/03-thiet-ke/api/ph09/asyncapi-privacy.yaml). Khi lệch, tài liệu gốc đúng.
+> Trang điều hướng. Nguồn sự thật: [FRS](../../tai-lieu-goc/02-yeu-cau/frs/D02-03-PH09-frs-quyen-rieng-tu.md) · [SDD](../../tai-lieu-goc/03-thiet-ke/sdd/D03-02-PH09-sdd-quyen-rieng-tu.md) · [CSDL](../../tai-lieu-goc/03-thiet-ke/csdl/D03-03-PH09-csdl-quyen-rieng-tu.md) · [API](../../tai-lieu-goc/03-thiet-ke/api/D03-04-PH09-api-quyen-rieng-tu.md) · [OpenAPI](../../tai-lieu-goc/03-thiet-ke/api/ph09/openapi-privacy.yaml) · [AsyncAPI](../../tai-lieu-goc/03-thiet-ke/api/ph09/asyncapi-privacy.yaml). Khi lệch, tài liệu gốc đúng.
 
 ## 1. Tóm tắt
 
@@ -268,8 +268,8 @@ Xem [bản đồ ngữ cảnh](../02-ban-do-ngu-canh.md). PH-09 là thượng ng
 
 ## 6. Hợp đồng
 
-- OpenAPI: [`ph09/openapi-privacy.yaml`](../../../datahub-docs/03-thiet-ke/api/ph09/openapi-privacy.yaml); gốc `/api/privacy/v1` cho control plane; data plane ở máy chủ nội bộ `privacy-decide.dh-data.svc:8443` (mTLS, API-09-227…237).
-- AsyncAPI: [`ph09/asyncapi-privacy.yaml`](../../../datahub-docs/03-thiet-ke/api/ph09/asyncapi-privacy.yaml), 32 kênh sự kiện và kênh kiểm toán.
+- OpenAPI: [`ph09/openapi-privacy.yaml`](../../tai-lieu-goc/03-thiet-ke/api/ph09/openapi-privacy.yaml); gốc `/api/privacy/v1` cho control plane; data plane ở máy chủ nội bộ `privacy-decide.dh-data.svc:8443` (mTLS, API-09-227…237).
+- AsyncAPI: [`ph09/asyncapi-privacy.yaml`](../../tai-lieu-goc/03-thiet-ke/api/ph09/asyncapi-privacy.yaml), 32 kênh sự kiện và kênh kiểm toán.
 - Dải lỗi ERR-09-001…081 (control plane), ERR-09-101…113 (data plane); các mã ERR-09-009, 010 (phụ thuộc, kiểm toán) dùng chung.
 - Quy tắc riêng: lệnh tạo và chuyển trạng thái nhận `Idempotency-Key`, khác thân trả ERR-09-081; sửa dùng `If-Match` (ERR-09-004); data plane không đòi `Idempotency-Key` và đệm quyết định ≤ 15 giây; lỗi trả không nêu trường mang nhãn `STATE_SECRET` (BR-09-005); phân quyền PERM-09-* kèm `PERM-09-unmask`, `PERM-09-reidentify` (D02-08).
 
@@ -337,7 +337,7 @@ Tính năng: Chính sách quyền riêng tư giữ bất biến
 
 ### 7.3. Kịch bản sẵn có
 
-[`05-kiem-thu/test-case/ph09/gherkin/`](../../../datahub-docs/05-kiem-thu/test-case/ph09/gherkin/): 42 tệp TS-09-nn và một tệp nghiệm thu người dùng. Tiêu biểu: TS-09-01 (danh mục mức phân loại), TS-09-04 (quét trường nghi DLCN), TS-09-07 (sổ hoạt động xử lý), TS-09-10 (thẩm định chấp thuận), TS-09-13 (quyết định mục đích trực tuyến), TS-09-16 (kiểu che, chính sách che), TS-09-19 (áp che bản tin PH-04), TS-09-22 (miền giả danh, vòng đời khóa), TS-09-25 (ẩn danh hóa, k ≥ 10), TS-09-28 (giữ pháp lý, xóa mật mã), TS-09-37 (không lộ DLCN ở sự kiện, tệp xuất), TS-09-40 (hiệu năng).
+[`05-kiem-thu/test-case/ph09/gherkin/`](../../tai-lieu-goc/05-kiem-thu/test-case/ph09/gherkin): 42 tệp TS-09-nn và một tệp nghiệm thu người dùng. Tiêu biểu: TS-09-01 (danh mục mức phân loại), TS-09-04 (quét trường nghi DLCN), TS-09-07 (sổ hoạt động xử lý), TS-09-10 (thẩm định chấp thuận), TS-09-13 (quyết định mục đích trực tuyến), TS-09-16 (kiểu che, chính sách che), TS-09-19 (áp che bản tin PH-04), TS-09-22 (miền giả danh, vòng đời khóa), TS-09-25 (ẩn danh hóa, k ≥ 10), TS-09-28 (giữ pháp lý, xóa mật mã), TS-09-37 (không lộ DLCN ở sự kiện, tệp xuất), TS-09-40 (hiệu năng).
 
 ## 8. Bắt đầu phát triển
 

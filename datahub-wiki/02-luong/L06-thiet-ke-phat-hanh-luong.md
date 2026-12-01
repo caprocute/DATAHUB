@@ -8,7 +8,7 @@ cap_nhat: 2026-12-01
 
 # L06 · Thiết kế và phát hành luồng tích hợp
 
-> Trang điều hướng. Nguồn sự thật: [SAD §7.4.2](../../datahub-docs/03-thiet-ke/D03-01-sad.md), [FRS PH-04](../../datahub-docs/02-yeu-cau/frs/D02-03-PH04-frs-tich-hop.md), [SDD PH-04](../../datahub-docs/03-thiet-ke/sdd/D03-02-PH04-sdd-tich-hop.md). Khi lệch, tài liệu gốc đúng.
+> Trang điều hướng. Nguồn sự thật: [SAD §7.4.2](../tai-lieu-goc/03-thiet-ke/D03-01-sad.md), [FRS PH-04](../tai-lieu-goc/02-yeu-cau/frs/D02-03-PH04-frs-tich-hop.md), [SDD PH-04](../tai-lieu-goc/03-thiet-ke/sdd/D03-02-PH04-sdd-tich-hop.md). Khi lệch, tài liệu gốc đúng.
 
 ## 1. Mục tiêu và phạm vi
 
@@ -177,13 +177,13 @@ Tính năng: Thiết kế và phát hành luồng tích hợp
 | PH-04 → Git, Argo CD | Cấu trúc kho, `flow.dh.yaml` (SDD §5.1, §5.2), chữ ký tệp | Kiểm lược đồ YAML, kiểm thử `FlowLoader` bằng Testcontainers K3s | PH-04 |
 | Sự kiện | `ph04/asyncapi-integration.yaml` EVT-04-03, 04, 06, 07 | Apicurio BACKWARD | PH-04 |
 
-Kiểm thử miền: TC-04-082 đến TC-04-087 (gửi duyệt), TC-04-091 (tự duyệt), TC-04-096 đến TC-04-104 (phát hành, thứ tự, lỗi Git, quá hạn đồng bộ, đóng băng, lệch băm, quay lui), TC-04-193 và TC-04-196 (đầu cuối) trong [D05-02-PH04](../../datahub-docs/05-kiem-thu/test-case/D05-02-PH04-test-case.md). Giả lập Git và Argo CD bằng Gitea và Argo CD thật trong K3s, hoặc WireMock cho lớp hẹp.
+Kiểm thử miền: TC-04-082 đến TC-04-087 (gửi duyệt), TC-04-091 (tự duyệt), TC-04-096 đến TC-04-104 (phát hành, thứ tự, lỗi Git, quá hạn đồng bộ, đóng băng, lệch băm, quay lui), TC-04-193 và TC-04-196 (đầu cuối) trong [D05-02-PH04](../tai-lieu-goc/05-kiem-thu/test-case/D05-02-PH04-test-case.md). Giả lập Git và Argo CD bằng Gitea và Argo CD thật trong K3s, hoặc WireMock cho lớp hẹp.
 
 ## 8. Nguồn và trang liên quan
 
-- [SAD §7.4.2](../../datahub-docs/03-thiet-ke/D03-01-sad.md)
-- [FRS PH-04](../../datahub-docs/02-yeu-cau/frs/D02-03-PH04-frs-tich-hop.md) FR-04-042, 044, 045, 075; BR-04-002…022
-- [SDD PH-04](../../datahub-docs/03-thiet-ke/sdd/D03-02-PH04-sdd-tich-hop.md): §5.3 từ Git tới pod, §5.4 `FlowLoader`, §5.5 phát hành, §8.4 điều kiện gửi duyệt, §9 máy trạng thái
+- [SAD §7.4.2](../tai-lieu-goc/03-thiet-ke/D03-01-sad.md)
+- [FRS PH-04](../tai-lieu-goc/02-yeu-cau/frs/D02-03-PH04-frs-tich-hop.md) FR-04-042, 044, 045, 075; BR-04-002…022
+- [SDD PH-04](../tai-lieu-goc/03-thiet-ke/sdd/D03-02-PH04-sdd-tich-hop.md): §5.3 từ Git tới pod, §5.4 `FlowLoader`, §5.5 phát hành, §8.4 điều kiện gửi duyệt, §9 máy trạng thái
 - Trang bc: [PH-04](../01-mien/bc/PH04-tich-hop.md), [PH-05](../01-mien/bc/PH05-bo-dieu-hop.md), [PH-18](../01-mien/bc/PH18-van-hanh.md), [PH-13](../01-mien/bc/PH13-giam-sat-kiem-toan.md), [PH-10](../01-mien/bc/PH10-su-kien.md)
 - Luồng liên quan: [L01](L01-khoi-tao-tenant.md) (kho `dh-flows-{tenant}` và namespace `DEFAULT` tạo lúc khởi tạo), [L04](L04-tra-cuu-dong-bo-qua-cong.md) (luồng là backend của API), [L11](L11-xu-ly-ban-tin-loi.md) (DLQ)
 

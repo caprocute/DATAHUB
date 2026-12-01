@@ -9,7 +9,7 @@ cap_nhat: 2026-12-01
 
 # PH-03 · Cổng API (bounded context `ApiGateway`)
 
-> Trang điều hướng. Nguồn sự thật: [FRS](../../../datahub-docs/02-yeu-cau/frs/D02-03-PH03-frs-cong-api.md) · [SDD](../../../datahub-docs/03-thiet-ke/sdd/D03-02-PH03-sdd-cong-api.md) · [CSDL](../../../datahub-docs/03-thiet-ke/csdl/D03-03-PH03-csdl-cong-api.md) · [API](../../../datahub-docs/03-thiet-ke/api/D03-04-PH03-api-cong-api.md) · [OpenAPI](../../../datahub-docs/03-thiet-ke/api/ph03/openapi-gateway.yaml) · [AsyncAPI](../../../datahub-docs/03-thiet-ke/api/ph03/asyncapi-gateway.yaml). Khi lệch, tài liệu gốc đúng.
+> Trang điều hướng. Nguồn sự thật: [FRS](../../tai-lieu-goc/02-yeu-cau/frs/D02-03-PH03-frs-cong-api.md) · [SDD](../../tai-lieu-goc/03-thiet-ke/sdd/D03-02-PH03-sdd-cong-api.md) · [CSDL](../../tai-lieu-goc/03-thiet-ke/csdl/D03-03-PH03-csdl-cong-api.md) · [API](../../tai-lieu-goc/03-thiet-ke/api/D03-04-PH03-api-cong-api.md) · [OpenAPI](../../tai-lieu-goc/03-thiet-ke/api/ph03/openapi-gateway.yaml) · [AsyncAPI](../../tai-lieu-goc/03-thiet-ke/api/ph03/asyncapi-gateway.yaml). Khi lệch, tài liệu gốc đúng.
 
 ## 1. Tóm tắt
 
@@ -235,8 +235,8 @@ Xem [bản đồ ngữ cảnh](../02-ban-do-ngu-canh.md). Luồng: [L04 Tra cứ
 
 ## 6. Hợp đồng
 
-- OpenAPI: [openapi-gateway.yaml](../../../datahub-docs/03-thiet-ke/api/ph03/openapi-gateway.yaml); đường gốc `https://console.{tenantHost}.datahub.example.vn/api/gateway/v1`; API `/internal` bằng token dịch vụ với scope `gateway:sync`, `gateway:revoke`.
-- AsyncAPI: [asyncapi-gateway.yaml](../../../datahub-docs/03-thiet-ke/api/ph03/asyncapi-gateway.yaml), EVT-03-01…12.
+- OpenAPI: [openapi-gateway.yaml](../../tai-lieu-goc/03-thiet-ke/api/ph03/openapi-gateway.yaml); đường gốc `https://console.{tenantHost}.datahub.example.vn/api/gateway/v1`; API `/internal` bằng token dịch vụ với scope `gateway:sync`, `gateway:revoke`.
+- AsyncAPI: [asyncapi-gateway.yaml](../../tai-lieu-goc/03-thiet-ke/api/ph03/asyncapi-gateway.yaml), EVT-03-01…12.
 - Dải lỗi: control plane `ERR-03-001…027`; data plane `ERR-03-101…123` và hơn (như ERR-03-124, 129 trong SDD), luôn RFC 9457 kèm `X-Trace-Id` (BR-03-023).
 - Quy tắc riêng: `Idempotency-Key` cho lệnh ghi consumer; `If-Match` cho sửa (ERR-03-004); mọi phản hồi có hạn mức mang `X-RateLimit-Limit`, `X-RateLimit-Remaining`, `X-RateLimit-Reset` (BR-03-024); lệnh khẩn cấp trả `202` kèm `effectiveBy`. Lượt gọi dữ liệu không thuộc OpenAPI này: hợp đồng là OpenAPI của từng dịch vụ ở PH-02.
 
@@ -299,7 +299,7 @@ Tính năng: Cổng API: route, consumer, ảnh chụp (mức aggregate, dữ li
 
 ### 7.3. Kịch bản sẵn có
 
-[Thư mục Gherkin PH-03](../../../datahub-docs/05-kiem-thu/test-case/ph03/gherkin/): 33 tệp (32 TS `ts-03-01…32` và một tệp nghiệm thu tương đương API Management cũ), 147 kịch bản. Tiêu biểu: TS-03-08 thu hồi token nhanh và tạm ngừng khẩn cấp, TS-03-11 suy giảm khi Valkey mất, TS-03-16 tổng hợp, kiểm tra, ký ảnh chụp, TS-03-17 phát, nạp nóng và quay lui, TS-03-24 duyệt bốn mắt xuyên suốt, TS-03-27 cách ly tenant.
+[Thư mục Gherkin PH-03](../../tai-lieu-goc/05-kiem-thu/test-case/ph03/gherkin): 33 tệp (32 TS `ts-03-01…32` và một tệp nghiệm thu tương đương API Management cũ), 147 kịch bản. Tiêu biểu: TS-03-08 thu hồi token nhanh và tạm ngừng khẩn cấp, TS-03-11 suy giảm khi Valkey mất, TS-03-16 tổng hợp, kiểm tra, ký ảnh chụp, TS-03-17 phát, nạp nóng và quay lui, TS-03-24 duyệt bốn mắt xuyên suốt, TS-03-27 cách ly tenant.
 
 ## 8. Bắt đầu phát triển
 

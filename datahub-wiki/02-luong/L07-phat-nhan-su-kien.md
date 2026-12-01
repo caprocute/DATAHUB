@@ -8,7 +8,7 @@ cap_nhat: 2026-12-01
 
 # L07 · Phát và nhận sự kiện qua PH-10
 
-> Trang điều hướng. Nguồn sự thật: [D02-06 §6.3](../../datahub-docs/02-yeu-cau/D02-06-dfd-phan-loai-du-lieu.md), [SAD §7.4.3](../../datahub-docs/03-thiet-ke/D03-01-sad.md), [FRS PH-10](../../datahub-docs/02-yeu-cau/frs/D02-03-PH10-frs-su-kien.md), [SDD PH-10](../../datahub-docs/03-thiet-ke/sdd/D03-02-PH10-sdd-su-kien.md). Khi lệch, tài liệu gốc đúng.
+> Trang điều hướng. Nguồn sự thật: [D02-06 §6.3](../tai-lieu-goc/02-yeu-cau/D02-06-dfd-phan-loai-du-lieu.md), [SAD §7.4.3](../tai-lieu-goc/03-thiet-ke/D03-01-sad.md), [FRS PH-10](../tai-lieu-goc/02-yeu-cau/frs/D02-03-PH10-frs-su-kien.md), [SDD PH-10](../tai-lieu-goc/03-thiet-ke/sdd/D03-02-PH10-sdd-su-kien.md). Khi lệch, tài liệu gốc đúng.
 
 ## 1. Mục tiêu và phạm vi
 
@@ -182,12 +182,12 @@ Tính năng: Phát và nhận sự kiện qua PH-10
 | PH-10 → PH-18, PH-13, PH-02 | EVT-10-01, 03, 04, 07, 09, 10, 11, 12 (`ph10/asyncapi-event.yaml`) | Apicurio BACKWARD | PH-10 |
 | Kafka | ACL theo tiền tố tenant (THR-25) | Testcontainers Kafka kiểm ACL | PH-10 |
 
-Kiểm thử miền: TC-10-012 (duyệt tạo topic), TC-10-050 (chống trùng), TC-10-056, TC-10-061, TC-10-062, TC-10-067, TC-10-068, TC-10-071 (giao PUSH, thử lại, DLQ) trong [D05-02-PH10](../../datahub-docs/05-kiem-thu/test-case/D05-02-PH10-test-case.md). Dùng Testcontainers Kafka và Apicurio, đầu nhận giả bằng WireMock.
+Kiểm thử miền: TC-10-012 (duyệt tạo topic), TC-10-050 (chống trùng), TC-10-056, TC-10-061, TC-10-062, TC-10-067, TC-10-068, TC-10-071 (giao PUSH, thử lại, DLQ) trong [D05-02-PH10](../tai-lieu-goc/05-kiem-thu/test-case/D05-02-PH10-test-case.md). Dùng Testcontainers Kafka và Apicurio, đầu nhận giả bằng WireMock.
 
 ## 8. Nguồn và trang liên quan
 
-- [D02-06 §6.3](../../datahub-docs/02-yeu-cau/D02-06-dfd-phan-loai-du-lieu.md); [SAD §7.3, §7.4.3](../../datahub-docs/03-thiet-ke/D03-01-sad.md)
-- [FRS PH-10](../../datahub-docs/02-yeu-cau/frs/D02-03-PH10-frs-su-kien.md) FR-10-033, 036…053; [SDD PH-10](../../datahub-docs/03-thiet-ke/sdd/D03-02-PH10-sdd-su-kien.md) §4.5, §4.6, §4.8, §4.9, §5.1, §5.3 đến §5.5, §8
+- [D02-06 §6.3](../tai-lieu-goc/02-yeu-cau/D02-06-dfd-phan-loai-du-lieu.md); [SAD §7.3, §7.4.3](../tai-lieu-goc/03-thiet-ke/D03-01-sad.md)
+- [FRS PH-10](../tai-lieu-goc/02-yeu-cau/frs/D02-03-PH10-frs-su-kien.md) FR-10-033, 036…053; [SDD PH-10](../tai-lieu-goc/03-thiet-ke/sdd/D03-02-PH10-sdd-su-kien.md) §4.5, §4.6, §4.8, §4.9, §5.1, §5.3 đến §5.5, §8
 - Trang bc: [PH-10](../01-mien/bc/PH10-su-kien.md), [PH-03](../01-mien/bc/PH03-cong-api.md), [PH-09](../01-mien/bc/PH09-quyen-rieng-tu.md), [PH-18](../01-mien/bc/PH18-van-hanh.md), [PH-12](../01-mien/bc/PH12-dinh-danh-phan-quyen.md)
 - Luồng liên quan: [L01](L01-khoi-tao-tenant.md) (S06 khai báo nền cho tenant), [L06](L06-thiet-ke-phat-hanh-luong.md) (luồng PH-04 là bên phát, nhận), [L11](L11-xu-ly-ban-tin-loi.md) (DLQ, phát lại), [L08](L08-dong-bo-danh-muc.md)
 

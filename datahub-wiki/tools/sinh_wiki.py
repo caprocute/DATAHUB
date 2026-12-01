@@ -9,7 +9,7 @@ Trang sinh (không sửa tay, chạy lại khi hợp đồng đổi):
 
 Dùng: python3 datahub-wiki/tools/sinh_wiki.py [--kiem]   (--kiem: chỉ báo lỗi nếu trang sinh đã cũ)
 """
-import collections, glob, os, re, sys
+import collections, filecmp, glob, os, re, shutil, sys
 
 import yaml
 
@@ -39,7 +39,64 @@ def ten_ph(ph):
     return TEN_PH[ph]
 
 
+# Bản chép trong wiki để wiki tự chứa (sinh, không sửa tay):
+# - toàn bộ datahub-docs/ chép nguyên cấu trúc vào datahub-wiki/tai-lieu-goc/
+# - tệp Gherkin chạy được mẫu của gói đặc tả PH-07
+GUONG = os.path.join(WIKI, 'tai-lieu-goc')
+BO_QUA = ('node_modules', '__pycache__')
+CHEP_LE = [(os.path.join(GOC, 'datahub', 'spec', 'PH07', 'gherkin', 'F-07-010.feature'),
+            os.path.join(WIKI, '04-kiem-thu-mien', 'mau', 'F-07-010.feature'))]
+
+
+def cap_chep():
+    """Danh sách cặp (nguồn, bản chép)."""
+    cap = list(CHEP_LE)
+    for d, ds, fs in os.walk(DOCS):
+        ds[:] = sorted(x for x in ds if x not in BO_QUA and not x.startswith('.'))
+        for f in sorted(fs):
+            if f.endswith(('.pyc',)) or f.startswith('.'):
+                continue
+            n = os.path.join(d, f)
+            cap.append((n, os.path.join(GUONG, os.path.relpath(n, DOCS))))
+    return cap
+
+
+def ban_sao(f):
+    """Đường bản chép trong wiki của một tệp hoặc thư mục nguồn, None nếu không chép."""
+    f = os.path.normpath(f)
+    if f == DOCS or f.startswith(DOCS + os.sep):
+        r = os.path.relpath(f, DOCS)
+        if any(x in BO_QUA for x in r.split(os.sep)):
+            return None
+        return os.path.normpath(os.path.join(GUONG, r))
+    for n, d in CHEP_LE:
+        if f == os.path.normpath(n):
+            return d
+    return None
+
+
+def dong_bo_ban_chep(kiem):
+    """Chép nguồn vào wiki; --kiem: chỉ báo lệch. Trả danh sách tệp lệch."""
+    cap = cap_chep()
+    lech = []
+    dich_hop_le = {os.path.normpath(d) for _, d in cap}
+    for nguon, dich in cap:
+        if not os.path.exists(dich) or not filecmp.cmp(nguon, dich, shallow=False):
+            lech.append(dich)
+            if not kiem:
+                os.makedirs(os.path.dirname(dich), exist_ok=True)
+                shutil.copyfile(nguon, dich)
+    thua = [f for f in glob.glob(os.path.join(GUONG, '**', '*'), recursive=True) + glob.glob(os.path.join(WIKI, '04-kiem-thu-mien', 'mau', '*'))
+            if os.path.isfile(f) and os.path.normpath(f) not in dich_hop_le]
+    for f in thua:
+        lech.append(f)
+        if not kiem:
+            os.remove(f)
+    return lech
+
+
 def link(tu_trang, dich):
+    dich = ban_sao(dich) or dich
     return os.path.relpath(dich, os.path.dirname(tu_trang)).replace(os.sep, '/')
 
 
@@ -250,17 +307,19 @@ def main():
     if kiem:
         for f in glob.glob(os.path.join(WIKI, '**', '*.md'), recursive=True):
             cu[f] = open(f, encoding='utf-8').read()
+    lech = dong_bo_ban_chep(kiem)
     hd = doc_hop_dong()
     dung = tham_chieu_cheo()
     ra = [trang_openapi(hd), trang_su_kien(hd, dung, ben_nghe_khai_bao()), trang_kich_ban(), khoi_ban_do(dung)]
     ra = [x for x in ra if x]
     if kiem:
         cu_doi = [os.path.relpath(f, GOC) for f in ra if cu.get(f) != open(f, encoding='utf-8').read()]
+        cu_doi += [os.path.relpath(f, GOC) for f in lech]
         if cu_doi:
             print('Trang sinh đã cũ, chạy: python3 datahub-wiki/tools/sinh_wiki.py')
             print('\n'.join('  ' + x for x in cu_doi))
             sys.exit(1)
-    print('Đã sinh: ' + ', '.join(os.path.relpath(f, GOC) for f in ra))
+    print('Đã sinh: ' + ', '.join(os.path.relpath(f, GOC) for f in ra) + f'; chép {len(lech)} tệp tài liệu gốc')
 
 
 if __name__ == '__main__':

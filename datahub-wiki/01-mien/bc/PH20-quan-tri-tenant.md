@@ -9,7 +9,7 @@ cap_nhat: 2026-12-01
 
 # PH-20 · Quản trị tenant (bounded context `TenantAdministration`)
 
-> Trang điều hướng. Nguồn sự thật: [FRS](../../../datahub-docs/02-yeu-cau/frs/D02-03-PH20-frs-quan-tri-tenant.md) · [SDD](../../../datahub-docs/03-thiet-ke/sdd/D03-02-PH20-sdd-quan-tri-tenant.md) · [CSDL](../../../datahub-docs/03-thiet-ke/csdl/D03-03-PH20-csdl-quan-tri-tenant.md) · [API](../../../datahub-docs/03-thiet-ke/api/D03-04-PH20-api-quan-tri-tenant.md) · OpenAPI [platform](../../../datahub-docs/03-thiet-ke/api/ph20/openapi-platform.yaml), [tenant](../../../datahub-docs/03-thiet-ke/api/ph20/openapi-tenant.yaml), [internal](../../../datahub-docs/03-thiet-ke/api/ph20/openapi-internal.yaml) · [AsyncAPI](../../../datahub-docs/03-thiet-ke/api/ph20/asyncapi-ph20.yaml). Khi lệch, tài liệu gốc đúng.
+> Trang điều hướng. Nguồn sự thật: [FRS](../../tai-lieu-goc/02-yeu-cau/frs/D02-03-PH20-frs-quan-tri-tenant.md) · [SDD](../../tai-lieu-goc/03-thiet-ke/sdd/D03-02-PH20-sdd-quan-tri-tenant.md) · [CSDL](../../tai-lieu-goc/03-thiet-ke/csdl/D03-03-PH20-csdl-quan-tri-tenant.md) · [API](../../tai-lieu-goc/03-thiet-ke/api/D03-04-PH20-api-quan-tri-tenant.md) · OpenAPI [platform](../../tai-lieu-goc/03-thiet-ke/api/ph20/openapi-platform.yaml), [tenant](../../tai-lieu-goc/03-thiet-ke/api/ph20/openapi-tenant.yaml), [internal](../../tai-lieu-goc/03-thiet-ke/api/ph20/openapi-internal.yaml) · [AsyncAPI](../../tai-lieu-goc/03-thiet-ke/api/ph20/asyncapi-ph20.yaml). Khi lệch, tài liệu gốc đúng.
 
 ## 1. Tóm tắt
 
@@ -227,8 +227,8 @@ Xem [bản đồ ngữ cảnh](../02-ban-do-ngu-canh.md).
 
 ## 6. Hợp đồng
 
-- OpenAPI: [`openapi-platform.yaml`](../../../datahub-docs/03-thiet-ke/api/ph20/openapi-platform.yaml) (`/api/platform/v1`, cho PA, PO), [`openapi-tenant.yaml`](../../../datahub-docs/03-thiet-ke/api/ph20/openapi-tenant.yaml) (`/api/tenant/v1`, cho tỉnh), [`openapi-internal.yaml`](../../../datahub-docs/03-thiet-ke/api/ph20/openapi-internal.yaml) (`/internal/tenant/v1`, cho phân hệ; máy chủ nội bộ `http://dh-platform.dh-control.svc:8080`); tệp [`openapi-ph20.yaml`](../../../datahub-docs/03-thiet-ke/api/ph20/openapi-ph20.yaml) gộp ba nhóm.
-- AsyncAPI: [`asyncapi-ph20.yaml`](../../../datahub-docs/03-thiet-ke/api/ph20/asyncapi-ph20.yaml), EVT-20-01…16.
+- OpenAPI: [`openapi-platform.yaml`](../../tai-lieu-goc/03-thiet-ke/api/ph20/openapi-platform.yaml) (`/api/platform/v1`, cho PA, PO), [`openapi-tenant.yaml`](../../tai-lieu-goc/03-thiet-ke/api/ph20/openapi-tenant.yaml) (`/api/tenant/v1`, cho tỉnh), [`openapi-internal.yaml`](../../tai-lieu-goc/03-thiet-ke/api/ph20/openapi-internal.yaml) (`/internal/tenant/v1`, cho phân hệ; máy chủ nội bộ `http://dh-platform.dh-control.svc:8080`); tệp [`openapi-ph20.yaml`](../../tai-lieu-goc/03-thiet-ke/api/ph20/openapi-ph20.yaml) gộp ba nhóm.
+- AsyncAPI: [`asyncapi-ph20.yaml`](../../tai-lieu-goc/03-thiet-ke/api/ph20/asyncapi-ph20.yaml), EVT-20-01…16.
 - Dải lỗi: ERR-20-001…118; riêng ERR-20-101 (đang khởi tạo hoặc lỗi), ERR-20-102 (đã chấm dứt), ERR-20-115 (tenant `MERGED` chỉ đọc).
 - Quy tắc riêng: lệnh tạo nhận `Idempotency-Key`, sửa dùng `If-Match`; tenant của lời gọi lấy từ token, riêng nhóm `platform` do PA, PO thao tác trên tenant khác nên cần lý do và mã phiếu (BR-20-009); phản hồi chuyển tiếp sáp nhập mang header `Deprecation`, `Sunset` (BR-20-025); lô tra tổ chức tối đa 500 mã.
 
@@ -293,7 +293,7 @@ Tính năng: Aggregate Tenant, ProvisioningRun và MergePlan của PH-20
 
 ### 7.3. Kịch bản sẵn có
 
-Thư mục [`gherkin`](../../../datahub-docs/05-kiem-thu/test-case/ph20/gherkin/): 45 tệp. Ma trận ca trong thư mục [`ph20`](../../../datahub-docs/05-kiem-thu/test-case/ph20/).
+Thư mục [`gherkin`](../../tai-lieu-goc/05-kiem-thu/test-case/ph20/gherkin): 45 tệp. Ma trận ca trong thư mục [`ph20`](../../tai-lieu-goc/05-kiem-thu/test-case/ph20).
 
 ## 8. Bắt đầu phát triển
 
